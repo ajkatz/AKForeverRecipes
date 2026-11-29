@@ -36,7 +36,7 @@ import source
 CACHE = os.path.join(source.PAGES, "research")
 BASE = "https://foreverchanges.pro"
 WAGO = "https://wago.tools/db2/%s/csv?build=%s"
-CLIENT_BUILD = "1.60.1.70938"
+CLIENT_BUILD = "1.60.1.71091"
 DECODER = json.JSONDecoder()
 ALLIANCE, HORDE = 77, 178          # race masks: human dwarf night-elf gnome / orc undead tauren troll
 MANY_DROPPERS = 25                 # an item more creatures than this drop is a world drop

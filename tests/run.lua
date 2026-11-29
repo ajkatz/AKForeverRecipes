@@ -69,7 +69,7 @@ local function cardNamed(ns, name)
     error("no card " .. name)
 end
 
-local WESTFALL_STEW, CHARRED_WOLF, CRISPY_BAT_WING, FLANK_AU_POIVRE, FLANK_RECIPE = 2543, 2538, 15935, 1250146, 250177 -- the flank: a recipe nobody has a source for (the steak had none until 2026-11-16)
+local WESTFALL_STEW, CHARRED_WOLF, CRISPY_BAT_WING, SOARING_PAMPLONA, PAMPLONA_RECIPE = 2543, 2538, 15935, 1250143, 250174 -- the pamplona: a recipe nobody has a source for (the steak had none until 2026-11-16, the flank until 2026-11-28)
 local BRIGHT_YELLOW_SHIRT = 3869 -- Tailoring: the Alliance's vendor alone, and the pattern binds when picked up
 local SHARPENING_STONE, COPPER_CHAIN_VEST = 2660, 3321 -- Blacksmithing
 local BLACKSMITHING, TAILORING, ALCHEMY, ENGINEERING, LEATHERWORKING = 164, 197, 171, 202, 165
@@ -790,7 +790,7 @@ scenario("a reputation recipe's vendor goes by the faction's name: on the tag an
     -- several vendors: the first, and how many more
     local essence = card("alchemy", "Essence of Fire")
     equal(Mock.plain(essence.tags), "Argent Dawn  Honored   BoP")
-    equal(Mock.plain(essence.right), "Argent Dawn: Quartermaster Miranda Breechlock, Eastern Plaguelands  (+2 more) - needs Honored")
+    equal(Mock.plain(essence.right), "Argent Dawn: Quartermaster Miranda Breechlock, Eastern Plaguelands, 1g 50s  (+2 more) - needs Honored")
     -- a specialization's recipe: the faction and its standing stay together, the specialization after them
     local bracers = card("blacksmithing", "Dark Iron Bracers")
     equal(Mock.plain(bracers.tags), "Thorium Brotherhood  Friendly  Armorsmith   BoP")
@@ -1168,8 +1168,8 @@ scenario("the other professions' sources read in words: world drops, chests, tra
     local force
     -- new in Forever, no recipe item: a guess - until a trainer's list was read with it in (Mana Well: Ainethil's)
     force, rows = open("alchemy", "Mana Well")
-    equal(Mock.plain(force.right), "Any Alchemy trainer, 1s 5c")
-    check(has(rows, "Any Alchemy trainer teaches it. | 1s 5c"))
+    equal(Mock.plain(force.right), "Any Alchemy trainer, 1s") -- 1s, not Wowhead's 1s 5c: its 5% taken back out (2026-11-28)
+    check(has(rows, "Any Alchemy trainer teaches it. | 1s"))
     force, rows = open("alchemy", "Lesser Discolored Healing Potion")
     check(Mock.plain(force.right):find("Probably any Alchemy trainer", 1, true) == 1, Mock.plain(force.right))
     check(has(rows, "Probably any Alchemy trainer: no recipe item exists for it. (Not confirmed.)"))
@@ -1249,8 +1249,8 @@ scenario("sources the research found elsewhere say where they were found; a kind
     end
     check(found and found.spell == 7428, "the enchants the page named without a spell id are missing")
     -- and what nobody knows is still said plainly
-    Mock.slash("find flank au poivre")
-    check(printed("Flank au Poivre (Cooking 275, missing, BoP): source not known yet."), table.concat(Mock.printed, "\n"))
+    Mock.slash("find soaring pamplona")
+    check(printed("Soaring Pamplona (Cooking 275, missing, BoP): source not known yet."), table.concat(Mock.printed, "\n"))
 end)
 
 scenario("Wowhead's lists read again (2026-11-16): a recipe that is fished says 'Fished in Mount Hyjal'; creatures, a vendor and a quest newly named; a chance only where enough were counted", function()
@@ -1293,19 +1293,19 @@ scenario("Wowhead's lists read again (2026-11-16): a recipe that is fished says 
     machine, rows = open("leatherworking", "Sewing Machine")
     equal(Mock.plain(machine.right), "Drop: Vectus, Scholomance")
     check(has(rows, "Drop: Vectus (60), Scholomance"), table.concat(rows, "\n", 1, 14))
-    -- looted often enough (3 of 23): the chance is said
+    -- Questie names this one itself since its database of 2026-11-28: the creature and its level, no count
     local helm
     helm, rows = open("leatherworking", "Black Dragonscale Helm")
-    equal(Mock.plain(helm.right), "Drop: Blackhand Assassin, Blackrock Spire, 13.04%")
-    check(has(rows, "Drop: Blackhand Assassin (60-61), Blackrock Spire | 13.04%"), table.concat(rows, "\n", 1, 14))
-    -- two creatures of one camp
+    equal(Mock.plain(helm.right), "Drop: Blackhand Assassin, Blackrock Spire")
+    check(has(rows, "Drop: Blackhand Assassin (60-61), Blackrock Spire"), table.concat(rows, "\n", 1, 14))
+    -- looted often enough: the chance is said - two creatures of one camp
     local cloak
     cloak, rows = open("leatherworking", "Nightscape Cloak")
     check(has(rows, "Drop: Bristleback Skullcrusher (42-43), Shen'dralas | 1.46%") and has(rows, "Drop: Bristleback Nomad (42-43), Shen'dralas | 0.99%"))
-    -- a vendor both factions can buy from; no price was read
+    -- a vendor both factions can buy from; the pages of 2026-11-28 have his price
     local carver
     carver, rows = open("blacksmithing", "Stormcarver")
-    equal(Mock.plain(carver.right), "Timbermaw Hold: Meilosh, Felwood - needs Revered") -- the standing: 2026-11-20
+    equal(Mock.plain(carver.right), "Timbermaw Hold: Meilosh, Felwood, 10g - needs Revered") -- the standing: 2026-11-20
     check(ns.Lookup.Sources(ns.Lookup.BySpell(1252366), "H").any, "Meilosh sells to the Horde too")
     -- the steak the tests used as "nobody knows" has its creature
     local steak = ns.Lookup.Sources(ns.Lookup.BySpell(1250149), "A")
@@ -1523,10 +1523,10 @@ scenario("a recipe one faction's vendor sells and creatures drop is in the other
     Mock.slash("show all")
     ns.Window.widgets.tabs.leatherworking:Click()
     local card = cardNamed(ns, "Red Whelp Gloves")
-    equal(Mock.plain(card.right), "Drop: Dragonmaw Scout, Wetlands, 0.81%")
+    equal(Mock.plain(card.right), "Drop: Dragonmaw Scout, Wetlands, 0.87%")
     card.click()
     local rows = Mock.rows()
-    check(has(rows, "Drop: Dragonmaw Scout (19-20), Wetlands | 0.81%"), table.concat(rows, "\n", 1, 12))
+    check(has(rows, "Drop: Dragonmaw Scout (19-20), Wetlands | 0.87%"), table.concat(rows, "\n", 1, 12))
     check(not has(rows, "Wenna Silkbeard"), "the Alliance's vendor is shown to the Horde")
     check(not has(rows, "as in Classic"), "a drop counted on Forever reads as a Classic one")
     -- the Alliance has the vendor and the drop
@@ -1572,7 +1572,7 @@ scenario("a recipe opens onto its trainer, vendors with prices, quests and drops
     Mock.clickRow(Mock.rowIndex("Spiced Wolf Meat"))
     check(has(Mock.rows(), "Any Cooking trainer teaches it."))
     Mock.clickRow(Mock.rowIndex("Peace Tea"))
-    check(has(Mock.rows(), "Drop: Frostmane Seer, Dun Morogh | 7.29%"))
+    check(has(Mock.rows(), "Drop: Frostmane Seer, Dun Morogh | 7.59%"))
     Mock.clickRow(Mock.rowIndex("Venomous Smoothie"))
     check(has(Mock.rows(), "Vendor: Kalsey Sanden, Redridge Mountains | 30 Merchant's Favor"))
     Mock.clickRow(Mock.rowIndex("Goldthorn Tea"))
@@ -1590,7 +1590,7 @@ scenario("a card's third line says known, or the first source: gold when learnab
     check(cardNamed(ns, "Charred Wolf Meat").right:find("|cff60ff60Known", 1, true), "known is green")
     local stew = cardNamed(ns, "Westfall Stew").right
     check(stew:find("|cffffd100Vendor: Kendor Kabonka, Stormwind City, 2s  (+1 more)", 1, true), "skill 100 can learn a 75 recipe: gold, " .. stew)
-    check(cardNamed(ns, "Flank au Poivre").right:find("|cffff8080Source unknown", 1, true), "an unknown source is red")
+    check(cardNamed(ns, "Soaring Pamplona").right:find("|cffff8080Source unknown", 1, true), "an unknown source is red")
     check(cardNamed(ns, "Monster Omelet").right:find("|cff9d9d9d", 1, true), "skill 100 cannot learn a 225 recipe: grey")
     check(Mock.info():find("Purr Gola: 1 of ", 1, true) and Mock.info():find("Cooking 100/150", 1, true), Mock.info())
 end)
@@ -1865,7 +1865,7 @@ scenario("a card's tags say the kind of source and whether the recipe item is Bo
     equal(tags("Peace Tea"), "Drop   BoP")
     equal(tags("Venomous Smoothie"), "Vendor   BoP")
     equal(tags("Goldthorn Tea"), "Taught")
-    equal(tags("Flank au Poivre"), "BoP")                 -- no source known, but the item is
+    equal(tags("Soaring Pamplona"), "BoP")                 -- no source known, but the item is
     equal(tags("Kaldorei Spider Kabob"), "Quest   BoE")
     local _, raw = tags("Peace Tea")
     check(raw:find("|cffff6060BoP", 1, true) and raw:find("|cffc79cffDrop", 1, true), "the tags have their colours")
@@ -1975,20 +1975,61 @@ scenario("every character's recipes are kept and can be read from another charac
     check(not ns.Window.widgets.character:IsShown())
 end)
 
+scenario("what the client's own tables put right (the audit of 2026-11-28): Enchanting's made things have their reagents and a green of their own, a recipe item's bind and skill are the item's, prices are the listed ones, the newly named recipes are in", function()
+    local ns = start({ faction = "Alliance" })
+    local Lookup = ns.Lookup
+    for _, key in ipairs(ns.Data.order) do
+        Lookup.Recipes(key) -- a profession's table is built the first time it is asked for
+    end
+    -- every Enchanting recipe names what it is made of (50 rods, wands, oils and trinkets came without)
+    for _, recipe in ipairs(Lookup.Recipes("enchanting")) do
+        check(recipe.reagents and #recipe.reagents > 0, recipe.name .. " names its reagents")
+        check(recipe.green >= recipe.yellow and recipe.green <= recipe.grey, recipe.name .. ": green between yellow and grey")
+        for _, reagent in ipairs(recipe.reagents) do
+            check(ns.Data.items[reagent[1]] and ns.Data.items[reagent[1]].name, recipe.name .. ": reagent " .. reagent[1] .. " has a name")
+        end
+    end
+    local wand = Lookup.BySpell(14293) -- Lesser Magic Wand: Simple Wood and a Lesser Magic Essence; green halfway from 75 to 115
+    equal(#wand.reagents, 2); equal(wand.reagents[1][1], 4470); equal(wand.reagents[2][1], 10938)
+    equal(wand.yellow, 75); equal(wand.green, 95, "not 75: the page has no green for it, the client's skill numbers do"); equal(wand.grey, 115)
+    equal(Lookup.BySpell(25124).green, 47, "Minor Wizard Oil: 30 / 47 / 65")
+    -- the recipe item's own word: Formula: Enchant Boots - Speed binds; the Slippers patterns ask for 140
+    equal(Lookup.BySpell(1328948).recipe.bop, true, "the client's item table says it binds when picked up")
+    equal(Lookup.BySpell(1257429).learn, 140, "Pattern: Black Slippers asks for Tailoring 140, whatever the page says")
+    -- prices: Wowhead's 5% taken back out of a trainer's, a vendor's at the item's listed price
+    equal(Lookup.BySpell(1229504).cost, 100, "Faction Banner: 1s (a trainer's window showed 1s; Wowhead said 1s 5c)")
+    local bandage = Lookup.BySpell(7929)
+    equal(bandage.vendors[1].npc, "Deneb Walker"); equal(bandage.vendors[1].price, 2200, "22s, the listed price - 19s 80c was somebody's discount")
+    for _, key in ipairs(ns.Data.order) do
+        for _, recipe in ipairs(Lookup.Recipes(key)) do
+            if recipe.cost and recipe.cost >= 1000 then
+                check(recipe.cost % 50 == 0, recipe.name .. ": a trainer's price is a round one, " .. recipe.cost)
+            end
+        end
+    end
+    -- the recipes the pages of 2026-11-28 newly name (three of them Season of Discovery's ids, kept by Forever)
+    for spell, name in pairs({ [14810] = "Greater Mystic Wand", [428424] = "Phoenix Bindings", [435841] = "Invoker's Cord", [435848] = "Invoker's Mantle",
+        [1231583] = "Major Discolored Healing Potion", [1294289] = "Centaur Hoofwarmers" }) do
+        local recipe = Lookup.BySpell(spell)
+        check(recipe and recipe.name == name, name .. " is in the table")
+    end
+    equal(Lookup.BySpell(428424).recipe.bop, true)
+end)
+
 scenario("a merchant selling a recipe nobody had a source for is written down for every character", function()
     local ns = start({ faction = "Alliance" })
-    local ribs = ns.Lookup.BySpell(FLANK_AU_POIVRE)
+    local ribs = ns.Lookup.BySpell(SOARING_PAMPLONA)
     check(ns.Lookup.Sources(ribs, "A").unknown)
     ns.Window:Show()
-    Mock.clickRow(Mock.rowIndex("Flank au Poivre"))
+    Mock.clickRow(Mock.rowIndex("Soaring Pamplona"))
     check(has(Mock.rows(), "Nobody has written down yet where this comes from."))
-    check(has(Mock.rows(), "A merchant selling Recipe: Flank au Poivre is noted"))
+    check(has(Mock.rows(), "A merchant selling Recipe: Soaring Pamplona is noted"))
 
-    Mock.merchant({ { id = 4540, price = 25 }, { id = FLANK_RECIPE, price = 12000 }, { secret = true } }, "Corporal Bluth", "Stranglethorn Vale")
+    Mock.merchant({ { id = 4540, price = 25 }, { id = PAMPLONA_RECIPE, price = 12000 }, { secret = true } }, "Corporal Bluth", "Stranglethorn Vale")
     local rows = Mock.rows()
     check(has(rows, "Vendor: Corporal Bluth, Stranglethorn Vale  (seen by you) | 1g 20s"), table.concat(rows, "\n", 1, 20))
     check(not has(rows, "Nobody has written down"))
-    equal(ns.db.vendors[FLANK_RECIPE]["Corporal Bluth"].side, "A")
+    equal(ns.db.vendors[PAMPLONA_RECIPE]["Corporal Bluth"].side, "A")
     -- a vendor the table already names is not listed twice
     Mock.merchant({ { id = 728, price = 200 } }, "Kendor Kabonka", "Stormwind City")
     Mock.clickRow(Mock.rowIndex("Westfall Stew"))
@@ -1999,8 +2040,8 @@ scenario("a merchant selling a recipe nobody had a source for is written down fo
     equal(count, 1)
     -- the next session, another character of the same faction
     ns = start({ db = AKForeverRecipesDB, first = "Alt", last = "Two", faction = "Alliance" })
-    equal(ns.Lookup.Summary(ns.Lookup.BySpell(FLANK_AU_POIVRE), "A"), "vendor: Stranglethorn Vale")
-    check(not ns.Lookup.Sources(ns.Lookup.BySpell(FLANK_AU_POIVRE), "H").any, "an Alliance vendor is offered to the Horde")
+    equal(ns.Lookup.Summary(ns.Lookup.BySpell(SOARING_PAMPLONA), "A"), "vendor: Stranglethorn Vale")
+    check(not ns.Lookup.Sources(ns.Lookup.BySpell(SOARING_PAMPLONA), "H").any, "an Alliance vendor is offered to the Horde")
 end)
 
 scenario("'/akr find' searches every profession and prints where the recipes come from", function()
@@ -2100,6 +2141,137 @@ scenario("one profile per character; the version is the packager's stamp, a work
     equal(ns.version, "0.1.0")
     Mock.slash("help")
     check(printed("commands:") and printed("/akr find") and printed("/akr diag"))
+end)
+
+scenario("the game names no realm: the character keeps the profile it has, and its surname is never taken for a realm", function()
+    -- a character known from the days the realm was given: the same profile, the realm it was saved under
+    local db = { schema = 2, chars = { ["Purr Gola - ClassicBetaPvE"] = { learned = { [WESTFALL_STEW] = 5 }, skills = {}, profs = { cooking = true },
+        side = "A", options = { filter = "all" } } } }
+    local ns = start({ db = db, noRealm = true })
+    equal(ns.characterKey, "Purr Gola - ClassicBetaPvE")
+    equal(db.chars["Purr - Gola"], nil, "no profile under the first name alone")
+    equal(ns.GetOption(ns, "filter"), "all", "its settings are there")
+    -- a character never seen with a realm: first and last name, and nothing after it
+    ns = start({ noRealm = true })
+    equal(ns.characterKey, "Purr Gola")
+    equal(ns.db.chars["Purr - Gola"], nil)
+    equal(ns.Known.ShortName(ns.characterKey), "Purr Gola")
+    local said
+    for _, entry in ipairs(ns.sessionLog) do
+        if entry.k == "profile" then said = entry.d end
+    end
+    check(said and said.realm == false and said.realmName == "empty" and said.normalized == "nil", "the report says what the client answered for the realm")
+    -- the realm comes back: still that one profile
+    db = { schema = 2, chars = { ["Purr Gola"] = { learned = {}, skills = {}, profs = {}, options = { filter = "known" } } } }
+    ns = start({ db = db })
+    equal(ns.characterKey, "Purr Gola")
+    local count = 0
+    for _ in pairs(db.chars) do count = count + 1 end
+    equal(count, 1, "one profile, whatever the client says about the realm today")
+end)
+
+scenario("a profile begun under the first name alone is folded into the character's own: the later scan wins, nothing learned is lost, one row of cooldowns", function()
+    local now = 1700000000 + 1000
+    local function saved()
+        return { schema = 2,
+            chars = {
+                -- the one logged in: the long-standing profile, and the stray of the days without a realm (the later scan)
+                ["Purr Gola - ClassicBetaPvE"] = { learned = { [WESTFALL_STEW] = 10 }, skills = { cooking = { skill = 100, max = 150 } }, profs = { cooking = true },
+                    side = "A", class = "MAGE", level = 40, scannedAt = now - 90000, options = { filter = "all", prof = "cooking" },
+                    cooldowns = { salt = { ready = now + 100, at = now - 90000 } }, hidden = { [CHARRED_WOLF] = true } },
+                ["Purr - Gola"] = { learned = { [WESTFALL_STEW] = 20, [CHARRED_WOLF] = 20 }, skills = { cooking = { skill = 120, max = 150 } },
+                    profs = { cooking = true, leatherworking = true }, side = "A", class = "MAGE", level = 41, scannedAt = now - 500,
+                    options = { prof = "leatherworking", window = { x = 5 } }, cooldowns = { salt = { ready = now + 7200, at = now - 500 } } },
+                -- another character of the account, split the same way: folded without logging in on it
+                ["Purr Salt - ClassicBetaPvE"] = { learned = {}, skills = {}, profs = { leatherworking = true }, side = "A", options = {}, scannedAt = now - 90000,
+                    cooldowns = { salt = { ready = now - 50, at = now - 90000 } } },
+                ["Purr - Salt"] = { learned = {}, skills = {}, profs = { leatherworking = true }, side = "A", options = {}, scannedAt = now - 800,
+                    cooldowns = { salt = { ready = now + 3600, at = now - 800 } } },
+                -- a first name with no full-name profile beside it: nothing to fold it into, left alone
+                ["Lone - Wolf"] = { learned = {}, skills = {}, profs = {}, options = {} },
+            },
+            guilds = {
+                ["Forever Friends - ClassicBetaPvE"] = { chars = {
+                    ["Thrall Smith - ClassicBetaPvE"] = { fp = "old", at = 100, seen = 100 },
+                    ["Old Timer - ClassicBetaPvE"] = { fp = "kept", at = 50, seen = 50 } } },
+                ["Forever Friends - Gola"] = { chars = {
+                    ["Thrall Smith - ClassicBetaPvE"] = { fp = "new", at = 200, seen = 200 },
+                    ["Purr - Salt"] = { fp = "mine", at = 200, seen = 200 } } },
+            } }
+    end
+    local db = saved()
+    local ns = start({ db = db })
+    equal(ns.characterKey, "Purr Gola - ClassicBetaPvE")
+    equal(db.chars["Purr - Gola"], nil, "the stray is gone")
+    equal(db.chars["Purr - Salt"], nil, "so is the other character's")
+    check(db.chars["Lone - Wolf"] ~= nil, "a profile with nothing to fold it into stays")
+    local me = db.chars["Purr Gola - ClassicBetaPvE"]
+    equal(me.learned[WESTFALL_STEW], 10, "a recipe keeps the earliest moment it was seen learned")
+    equal(me.learned[CHARRED_WOLF], 20, "what only the stray had learned is kept")
+    equal(me.profs.leatherworking, true, "the later scan's professions")
+    equal(me.cooldowns.salt.at, now - 500, "the cooldown read last")
+    equal(me.cooldowns.salt.ready, now + 7200)
+    equal(me.options.filter, "all", "settings stay the long-standing profile's")
+    equal(me.options.prof, "cooking")
+    equal(me.options.window.x, 5, "what it never had set is taken over")
+    equal(me.hidden[CHARRED_WOLF], true)
+    equal(db.chars["Purr Salt - ClassicBetaPvE"].cooldowns.salt.ready, now + 3600)
+    -- the guild's remembered characters, filed under the surname as a realm: back in the one store
+    equal(db.guilds["Forever Friends - Gola"], nil)
+    local store = db.guilds["Forever Friends - ClassicBetaPvE"].chars
+    equal(store["Thrall Smith - ClassicBetaPvE"].fp, "new", "the later word about a guildmate wins")
+    equal(store["Old Timer - ClassicBetaPvE"].fp, "kept")
+    equal(store["Purr - Salt"], nil, "a stray of your own is not a guildmate")
+    -- the Cooldowns tab: one row for the other character, under its full name (the one logged in is read
+    -- from the client, and this one has no salt shaker)
+    Mock.advance(10)
+    ns.Window:Show()
+    ns.Window:SetProfession("cooldowns")
+    local rows = {}
+    for _, entry in ipairs(ns.Window:Lines()) do
+        rows[#rows + 1] = Mock.plain(entry.text) .. " [" .. Mock.plain(entry.tags) .. "]"
+    end
+    equal(table.concat(rows, "; "), "Refined Deeprock Salt [Purr Salt]")
+    local said
+    for _, entry in ipairs(ns.sessionLog) do
+        if entry.k == "profile" then said = entry.d end
+    end
+    table.sort(said.adopted)
+    equal(table.concat(said.adopted, "; "), "Purr - Gola; Purr - Salt", "the report names what was folded")
+    -- the same days, logged in without a realm: the stray is the character's, and is folded all the same
+    db = saved()
+    ns = start({ db = db, noRealm = true })
+    equal(ns.characterKey, "Purr Gola - ClassicBetaPvE")
+    equal(db.chars["Purr - Gola"], nil)
+    equal(db.chars["Purr Gola - ClassicBetaPvE"].learned[CHARRED_WOLF], 20)
+    -- a character begun in those days has only the stray: it becomes its profile, under the full name
+    db = { schema = 2, chars = { ["Purr - Gola"] = { learned = { [CHARRED_WOLF] = 20 }, skills = {}, profs = { cooking = true }, options = { filter = "known" }, scannedAt = now - 500 } } }
+    ns = start({ db = db, noRealm = true })
+    equal(ns.characterKey, "Purr Gola")
+    equal(db.chars["Purr - Gola"], nil)
+    equal(db.chars["Purr Gola"].learned[CHARRED_WOLF], 20)
+    equal(ns.GetOption(ns, "filter"), "known")
+end)
+
+scenario("a recipe item's tooltip counts a character whose realm is not known as yours: only a known other realm is left out", function()
+    local RED_ROBE_PATTERN, RED_ROBE = 2598, 2389
+    local db = { schema = 2, chars = {
+        ["Purr Know - ClassicBetaPvE"] = { learned = { [RED_ROBE] = 1 }, skills = { tailoring = { skill = 200, max = 225 } }, profs = { tailoring = true }, side = "A", options = {} },
+        ["Purr Bare"] = { learned = {}, skills = { tailoring = { skill = 20, max = 75 } }, profs = { tailoring = true }, side = "A", options = {} },
+    } }
+    local function tailor(state)
+        state.skills[TAILORING] = { level = 120, max = 150 }
+    end
+    -- the one logged in has no realm in its key: every character of the account is listed
+    start({ db = db, tooltips = true, noRealm = true }, tailor)
+    local text = Mock.showItem(RED_ROBE_PATTERN)
+    check(text:find("Purr Gola: can learn it", 1, true) and text:find("Purr Know: knows it", 1, true) and text:find("Purr Bare: Tailoring 20", 1, true), text)
+    -- the one logged in has a realm: a character without one still counts, one on another realm does not
+    db.chars["Purr Gola"] = nil
+    db.chars["Far Away - OtherRealm"] = { learned = {}, skills = { tailoring = { skill = 300, max = 300 } }, profs = { tailoring = true }, side = "A", options = {} }
+    start({ db = db, tooltips = true }, tailor)
+    text = Mock.showItem(RED_ROBE_PATTERN)
+    check(text:find("Purr Bare: Tailoring 20", 1, true) and not text:find("Far", 1, true), text)
 end)
 
 ------------------------------------------------------------------------
@@ -2305,6 +2477,56 @@ scenario("guild: someone who left is dropped - but only when the roster is plain
     equal(#ns.Guild:Who(ns.Lookup.BySpell(WESTFALL_STEW)), 1, "on again: shown")
     Mock.slash("guild")
     check(printed("Purr Gola"), "'/akr guild' lists them")
+    equal(#Mock.errors, 0)
+end)
+
+scenario("guild: a guildmate announced under a first name alone and under the full name is one row - the copy taken last, under the full name (his saved guild, 2026-11-28: 22 of 57 members twice)", function()
+    local pack4 = guildmateB().Guild.pack4
+    local now = 1700001000
+    local function member(spells, at, seen)
+        local packed = {}
+        for _, spell in ipairs(spells) do packed[#packed + 1] = pack4(spell) end
+        return { fp = "x" .. at, side = "A", skills = { cooking = { skill = 120, max = 150 } }, spells = table.concat(packed), via = "Purr Gola", at = at, seen = seen }
+    end
+    local function login(chars)
+        local db = { schema = 2, chars = {}, guilds = { [GUILD .. " - ClassicBetaPvE"] = { chars = chars } } }
+        local ns = start({ first = "Thrall", last = "Smith", guild = GUILD, db = db,
+            roster = { { name = "Thrall Smith", online = true }, { name = "Purr Gola", online = true }, { name = "Lone Wolf", online = true } } })
+        Mock.fire("GUILD_ROSTER_UPDATE")
+        ns.Lookup.BuildAll()
+        return ns, chars
+    end
+    -- a guildmate still on 0.5.0 says hello for both of its profiles: the surname-as-realm one is the live
+    -- one (taken last, one recipe more), the full one stopped on the day the game named no realm
+    local ns, chars = login({
+        ["Purr Gola - ClassicBetaPvE"] = member({ WESTFALL_STEW }, now - 6 * 86400, now - 3600),
+        ["Purr - Gola"] = member({ WESTFALL_STEW, CHARRED_WOLF }, now - 7200, now - 1800),
+        ["Solo - Rider"] = member({ WESTFALL_STEW }, now - 7200, now - 1800), -- no full twin, not in the roster: left as it is
+        ["Lone - Wolf"] = member({ WESTFALL_STEW }, now - 7200, now - 1800),  -- no full twin: the roster knows the full name
+    })
+    local stew = ns.Guild:Who(ns.Lookup.BySpell(WESTFALL_STEW))
+    equal(#stew, 3, "Purr Gola once, Lone Wolf, and Solo")
+    equal(stew[1].name, "Lone Wolf", "listed under the roster's name, not as 'Lone'"); equal(stew[1].online, true)
+    equal(stew[2].name, "Purr Gola"); equal(stew[2].online, true, "found in the roster under the full name"); equal(stew[3].name, "Solo")
+    local wolf = ns.Guild:Who(ns.Lookup.BySpell(CHARRED_WOLF))
+    equal(#wolf, 1, "what the copy taken last knows is shown"); equal(wolf[1].name, "Purr Gola")
+    equal(ns.Guild:Describe().characters, 3); equal(ns.Guild:Describe().twins, 1)
+    Mock.printed = {}
+    Mock.slash("guild")
+    check(printed("3 character(s)") and printed("   Lone Wolf (Purr Gola): Cooking 120") and not printed("   Purr (Purr Gola)"), table.concat(Mock.printed, "\n"))
+    check(chars["Purr - Gola"] and chars["Purr Gola - ClassicBetaPvE"], "both stay stored: each has its own fingerprint, so neither is asked for again")
+    -- the guildmate has updated: only the full name is announced now. The other copy, not heard of for more
+    -- than a day while its twin is, is nobody's profile any more - whatever it was taken: not shown, and
+    -- dropped at the next login
+    ns, chars = login({
+        ["Purr Gola - ClassicBetaPvE"] = member({ WESTFALL_STEW }, now - 6 * 86400, now - 600),
+        ["Purr - Gola"] = member({ WESTFALL_STEW, CHARRED_WOLF }, now - 3 * 86400, now - 2 * 86400),
+        ["Solo - Rider"] = member({ WESTFALL_STEW }, now - 9 * 86400, now - 9 * 86400),
+    })
+    equal(#ns.Guild:Who(ns.Lookup.BySpell(CHARRED_WOLF)), 0, "the copy nobody announces any more does not speak for the character")
+    equal(#ns.Guild:Who(ns.Lookup.BySpell(WESTFALL_STEW)), 2)
+    equal(chars["Purr - Gola"], nil, "dropped"); check(chars["Purr Gola - ClassicBetaPvE"] and chars["Solo - Rider"], "the others stay")
+    equal(ns.Guild:Describe().twins, 0)
     equal(#Mock.errors, 0)
 end)
 
@@ -2644,7 +2866,8 @@ scenario("cooldowns: the table - every transmute is one shared cooldown, Iron to
     for _, group in ipairs(ns.Cooldowns.Groups()) do
         by[group.key] = group
         for _, entry in ipairs(group.spells or {}) do
-            check(ns.Lookup.BySpell(entry.spell) ~= nil, entry.name .. " is no recipe of ours")
+            -- (a Legacy perk's spell - Dedicated Study - is nobody's recipe: its own scenarios below)
+            check(group.legacy or ns.Lookup.BySpell(entry.spell) ~= nil, entry.name .. " is no recipe of ours")
             check(entry.seconds >= 600, entry.name)
         end
     end
@@ -2812,11 +3035,12 @@ scenario("cooldowns: what the client will not say changes nothing - secret numbe
     Mock.fire("SPELL_UPDATE_COOLDOWN"); Mock.advance(2)
     equal(state.calls.cooldown, asked, "not asked in combat")
     state.combat = false
-    -- twenty events in a moment: one read (three known spells asked once each)
+    -- twenty events in a moment: one read (three known spells asked once each, and Dedicated Study -
+    -- a Legacy perk's cooldown is asked for whatever the spellbook says)
     asked = state.calls.cooldown
     for _ = 1, 20 do Mock.fire("SPELL_UPDATE_COOLDOWN") end
     Mock.advance(2)
-    equal(state.calls.cooldown, asked + 3, "one read")
+    equal(state.calls.cooldown, asked + 4, "one read")
     -- the game says it is over early (a reset): believed
     Mock.cooldown(ARCANITE, 0, 0)
     Mock.advance(2)
@@ -3198,6 +3422,163 @@ scenario("cooldowns: the window follows - a cooldown read while the tab is open 
     ns.Window:SetProfession("alchemy")
     equal(ns.Window.totals.prof, "alchemy")
     check(Mock.info():find("Alchemy recipes known", 1, true), Mock.info())
+    equal(#Mock.errors, 0)
+end)
+
+------------------------------------------------------------------------
+-- Dedicated Study (the user, 2026-11-28: "i would like AKForeverRecipes to track the \"Dedicated Study\"
+-- cooldown from legacy tree talents if unlocked") - a Legacy perk's spell, 23 hours, no profession's recipe
+------------------------------------------------------------------------
+local STUDY, STUDY_HOURS = 1225469, 82800
+
+local function scholar(state)
+    state.learned[STUDY] = true -- the spellbook lists the perk's spell
+end
+
+scenario("Dedicated Study: the Legacy perk's cooldown is tracked once the spellbook lists it - 23 hours from the cast, a card of its own with the spell's tooltip, named in the login line; it is no recipe and is not told to the guild", function()
+    local ns = start(nil, scholar)
+    ns.Lookup.BuildAll()
+    local group
+    for _, each in ipairs(ns.Cooldowns.Groups()) do
+        if each.key == "study" then group = each end
+    end
+    check(group, "the table has it")
+    equal(group.name, "Dedicated Study"); equal(group.legacy, "Professions"); equal(group.prof, nil)
+    equal(#group.spells, 1); equal(group.spells[1].spell, STUDY); equal(ns.Cooldowns.Length(group), STUDY_HOURS)
+    equal(ns.Lookup.BySpell(STUDY), nil, "no recipe of any profession")
+
+    Mock.advance(10)
+    local saved = ns.db.chars[ns.characterKey].cooldowns
+    check(saved.study and saved.study.ready <= time(), "read after login: ready")
+    equal(saved.study.book, true, "the spellbook named it")
+    equal(ns.cdb.learned[STUDY], nil, "not kept among the recipes: the guild and friends are told those")
+    check(printed("Ready: Dedicated Study (Purr Gola)"), table.concat(Mock.printed, " | "))
+
+    -- the study is done: 23 hours
+    local cast = time()
+    Mock.cooldown(STUDY, STUDY_HOURS, STUDY_HOURS)
+    Mock.advance(2)
+    equal(saved.study.ready, cast + STUDY_HOURS, "the moment it is over, on the wall clock")
+    cooldownTab(ns)
+    equal((strip(ns)), "Cooldowns: none ready - next Dedicated Study (Purr Gola) 23h")
+    local card = cdCard(ns, "Dedicated Study", "Purr Gola")
+    equal(card.skill, "23h"); equal(card.state, "later"); equal(Mock.plain(card.right), "Ready in 23h")
+    equal(Mock.plain(card.desc), "Legacy perk - one skill point in your lowest profession, every 23h")
+    equal(card.icon, "inv_misc_book_08")
+    equal(card.spell, STUDY, "the spell's own tooltip"); equal(card.item, nil)
+    card.click()
+    local text = {}
+    for _, d in ipairs(cdCard(ns, "Dedicated Study", "Purr Gola").details) do text[#text + 1] = Mock.plain(d.text) .. " | " .. Mock.plain(d.right) end
+    check(has(text, "Purr Gola: ready in 23h"), table.concat(text, "\n"))
+    check(has(text, "A perk of the Legacy tree (Professions): one skill point in your lowest profession"), table.concat(text, "\n"))
+    check(has(text, "Dedicated Study | 23h"), table.concat(text, "\n"))
+    -- found by its name and as a Legacy perk - and by no profession
+    ns.Window.query = "legacy"
+    equal(#ns.Window:Lines(), 1); check(cdCard(ns, "Dedicated Study", "Purr Gola"))
+    ns.Window.query = "nil"
+    equal(cdCard(ns, "Dedicated Study", "Purr Gola"), nil, "a group without a profession is not found by 'nil'")
+    ns.Window.query = ""
+    Mock.printed = {}
+    Mock.slash("cd")
+    check(Mock.plain(table.concat(Mock.printed, "\n")):find("Dedicated Study - Purr Gola: in 23h", 1, true), table.concat(Mock.printed, " | "))
+    equal(ns.Cooldowns:Describe().raw.study.book, true, "'/akr diag' holds what the spellbook said")
+    equal(#Mock.errors, 0)
+end)
+
+scenario("Dedicated Study: a character without the perk has no row; the other characters' are shown from what was saved on them, one whose cooldown was never read says so", function()
+    local plain = start()
+    Mock.advance(10)
+    equal((plain.db.chars[plain.characterKey].cooldowns or {}).study, nil, "not unlocked: nothing kept")
+    equal(plain.Cooldowns:Describe().raw.study.book, false)
+    plain.Window:Show()
+    equal(strip(plain), nil, "and no row")
+
+    local now = 1700000000 + 1000
+    local db = { schema = 2, chars = {
+        ["Purr Alt - ClassicBetaPvE"] = { learned = {}, skills = {}, profs = {}, side = "A", options = {},
+            cooldowns = { study = { ready = now + 5 * 3600, at = now - 500, book = true } } },
+        ["Purr Done - ClassicBetaPvE"] = { learned = {}, skills = {}, profs = {}, side = "A", options = {},
+            cooldowns = { study = { ready = now - 50, at = now - 90000, book = true } } },
+        ["Purr Mute - ClassicBetaPvE"] = { learned = {}, skills = {}, profs = {}, side = "A", options = {},
+            cooldowns = { study = { book = true } } },
+        ["Purr None - ClassicBetaPvE"] = { learned = { [WESTFALL_STEW] = 1 }, skills = {}, profs = { cooking = true }, side = "A", options = {} },
+    } }
+    local ns = start({ db = db })
+    Mock.advance(10)
+    check(printed("Ready: Dedicated Study (Purr Done)"), table.concat(Mock.printed, " | "))
+    cooldownTab(ns)
+    local order = {}
+    for _, entry in ipairs(ns.Window:Lines()) do
+        order[#order + 1] = Mock.plain(entry.text) .. " [" .. Mock.plain(entry.tags) .. "] " .. tostring(entry.skill)
+    end
+    equal(table.concat(order, "; "), "Dedicated Study [Purr Done] Ready; Dedicated Study [Purr Alt] 5h; Dedicated Study [Purr Mute] ?")
+    -- hidden for one character, like any cooldown
+    cdCard(ns, "Dedicated Study", "Purr Alt").hide()
+    equal(cdCard(ns, "Dedicated Study", "Purr Alt"), nil)
+    equal(db.chars["Purr Alt - ClassicBetaPvE"].cooldownsHidden.study, true)
+    check(cdCard(ns, "Dedicated Study", "Purr Done"), "the others stay")
+    equal(#Mock.errors, 0)
+end)
+
+scenario("Dedicated Study: a spellbook that does not list the perk - a running cooldown is proof enough, and the row stays when it is over; a spellbook that did list it and no longer does means the point was taken back: the row goes, once no cooldown runs", function()
+    -- the spellbook says no, the cooldown runs
+    local ns, state = start()
+    Mock.advance(10)
+    local saved = ns.db.chars[ns.characterKey].cooldowns or {}
+    equal(saved.study, nil)
+    local cast = time()
+    Mock.cooldown(STUDY, STUDY_HOURS, STUDY_HOURS)
+    Mock.advance(2)
+    saved = ns.db.chars[ns.characterKey].cooldowns
+    check(saved.study, "a cooldown that runs is somebody's who has the perk")
+    equal(saved.study.ready, cast + STUDY_HOURS); equal(saved.study.book, nil, "the spellbook never said so")
+    Mock.cooldown(STUDY, 0, 0)
+    Mock.advance(2)
+    check(saved.study and saved.study.ready <= time(), "over: ready, not gone - this spellbook's no means nothing")
+    -- the global cooldown shows on every spell: no proof of anything
+    local bare = start()
+    Mock.advance(10)
+    bare.cdb.cooldowns = bare.cdb.cooldowns or {}
+    state = Mock.state
+    state.spellCooldowns[STUDY] = { state.now, 1.5 }
+    Mock.fire("SPELL_UPDATE_COOLDOWN"); Mock.advance(2)
+    equal(bare.cdb.cooldowns.study, nil, "1.5 seconds of global cooldown is not the perk")
+
+    -- the spellbook lists it, then no longer does
+    ns, state = start(nil, scholar)
+    Mock.advance(10)
+    saved = ns.db.chars[ns.characterKey].cooldowns
+    equal(saved.study.book, true)
+    Mock.cooldown(STUDY, 3600, STUDY_HOURS)
+    Mock.advance(2)
+    local ready = saved.study.ready
+    -- what the client will not say changes nothing
+    for _, mode in ipairs({ "secret" }) do
+        state.spellMode = mode
+        Mock.fire("SPELL_UPDATE_COOLDOWN"); Mock.advance(2)
+        check(saved.study and saved.study.ready == ready, mode)
+        equal(ns.Cooldowns:Describe().raw.study.book, "silent")
+    end
+    state.spellMode = "ok"
+    state.learned[STUDY] = nil
+    Mock.fire("SPELL_UPDATE_COOLDOWN"); Mock.advance(2)
+    check(saved.study and saved.study.ready == ready, "its cooldown still runs: kept until that is over")
+    Mock.cooldown(STUDY, 0, 0)
+    Mock.advance(2)
+    equal(saved.study, nil, "taken back: no row")
+    ns.Window:Show()
+    equal(strip(ns), nil)
+    -- bought again
+    state.learned[STUDY] = true
+    Mock.fire("SPELL_UPDATE_COOLDOWN"); Mock.advance(2)
+    check(saved.study and saved.study.ready <= time() and saved.study.book == true, "back")
+
+    -- a client that lists the perk and says nothing of cooldowns: the row is there, unread
+    local mute = start({ noCooldowns = true }, scholar)
+    Mock.advance(10)
+    equal(mute.cdb.cooldowns.study.ready, nil); equal(mute.cdb.cooldowns.study.book, true)
+    mute.Window:Show()
+    equal((strip(mute)), "Cooldowns: not read yet - log in on Purr Gola once")
     equal(#Mock.errors, 0)
 end)
 

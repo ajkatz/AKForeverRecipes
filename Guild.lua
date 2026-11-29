@@ -559,16 +559,27 @@ function Guild:ReadRoster()
     if not count or count <= 0 then
         return
     end
-    local roster = {}
+    local roster, strays = {}, {}
     for i = 1, count do
         local name, _, _, _, _, _, _, _, online = GetGuildRosterInfo(i)
         name = short(readable(name))
         if name then
             roster[name] = (not ns.IsSecret(online)) and online and true or false
+            local stray = ns.StrayKey(name)
+            if stray then
+                strays[stray] = name
+            end
         end
     end
-    Guild.roster = roster
+    Guild.roster, Guild.rosterStrays = roster, strays
     self:Prune()
+end
+
+-- The name a remembered character is listed under. One stored under its first name alone ("First - Last",
+-- the surname where the realm goes - see Guild.Listed) is the roster's "First Last": two "Thrall"s are
+-- Thrall Smith and Thrall Stone.
+function Guild.NameOf(key)
+    return Guild.rosterStrays and Guild.rosterStrays[key] or ns.Known.ShortName(key)
 end
 
 -- drops the characters of people no longer in the guild - only when the roster plainly is the guild's:
@@ -581,7 +592,7 @@ function Guild:Prune()
     local dropped = 0
     for key, entry in pairs(store) do
         local via = type(entry) == "table" and entry.via
-        if roster[ns.Known.ShortName(key)] == nil and (not via or roster[via] == nil) then
+        if roster[Guild.NameOf(key)] == nil and (not via or roster[via] == nil) then
             store[key] = nil
             dropped = dropped + 1
         end
@@ -595,11 +606,78 @@ end
 ------------------------------------------------------------------------
 -- Answers for the window
 ------------------------------------------------------------------------
+-- One character, one row. On the days the game named no realm, 0.5.0 took a character's surname for the
+-- realm: a guildmate still on it says hello for "First - Last" and for "First Last - Realm" alike. Both
+-- copies stay stored - each has its own fingerprint, so neither is asked for again - and one is shown,
+-- under the full name: the copy taken last, unless it has not been heard of for a day while its twin has
+-- (the guildmate has updated: that copy is nobody's profile any more).
+local TWIN_SILENT = 86400
+
+-- the copy to show, and whether the one under the first name alone has fallen silent
+local function twinShown(full, stray)
+    local fullSeen, straySeen = tonumber(full.seen) or 0, tonumber(stray.seen) or 0
+    if fullSeen - straySeen > TWIN_SILENT then
+        return full, true
+    end
+    if straySeen - fullSeen > TWIN_SILENT then
+        return stray, false
+    end
+    return ((tonumber(stray.at) or 0) > (tonumber(full.at) or 0)) and stray or full, false
+end
+
+-- [key as listed] = the entry shown for it; and how many copies under a first name alone are left out
+function Guild.Listed(store)
+    local listed, hidden, twins = {}, {}, 0
+    if type(store) ~= "table" then
+        return listed, twins
+    end
+    for key, entry in pairs(store) do
+        local strayKey = type(entry) == "table" and ns.StrayKey(key)
+        local stray = strayKey and store[strayKey]
+        if type(stray) == "table" then
+            listed[key] = (twinShown(entry, stray))
+            if not hidden[strayKey] then
+                hidden[strayKey] = true
+                twins = twins + 1
+            end
+        end
+    end
+    for key, entry in pairs(store) do
+        if type(entry) == "table" and not hidden[key] and not listed[key] then
+            listed[key] = entry
+        end
+    end
+    return listed, twins
+end
+
+-- drops the copies under a first name alone that have fallen silent beside their twin; says how many
+function Guild.DropSilentTwins(store)
+    local dropped = 0
+    if type(store) ~= "table" then
+        return dropped
+    end
+    local silent = {}
+    for key, entry in pairs(store) do
+        local strayKey = type(entry) == "table" and ns.StrayKey(key)
+        local stray = strayKey and store[strayKey]
+        if type(stray) == "table" and select(2, twinShown(entry, stray)) then
+            silent[strayKey] = true
+        end
+    end
+    for strayKey in pairs(silent) do
+        store[strayKey] = nil
+        dropped = dropped + 1
+    end
+    return dropped
+end
+
+local shown = nil -- [key] = the entry shown for it: what Guild.Listed gave when the index was built
+
 local function buildIndex()
     index = {}
-    local store = Guild:Store()
-    for key, entry in pairs(store or {}) do
-        if type(entry) == "table" and not ns.db.chars[key] then
+    shown = Guild.Listed(Guild:Store())
+    for key, entry in pairs(shown) do
+        if not ns.db.chars[key] then
             for _, spell in ipairs(unpack4(entry.spells) or {}) do
                 local list = index[spell]
                 if not list then
@@ -628,9 +706,9 @@ function Guild:Who(recipe)
     local store, roster = self:Store() or {}, Guild.roster or {}
     local list = {}
     for _, key in ipairs(keys) do
-        local entry = store[key]
+        local entry = store[key] and shown[key] -- still stored; of two copies, the one shown
         if entry then
-            local name = ns.Known.ShortName(key)
+            local name = Guild.NameOf(key)
             local skill = type(entry.skills) == "table" and entry.skills[recipe.prof]
             list[#list + 1] = {
                 key = key, name = name, online = roster[name] == true,
@@ -680,10 +758,11 @@ function Guild.When(person)
 end
 
 function Guild:Describe()
-    local store, count, players = self:Store(), 0, {}
-    for _, entry in pairs(store or {}) do
+    local listed, twins = Guild.Listed(self:Store())
+    local count, players = 0, {}
+    for _, entry in pairs(listed) do
         count = count + 1
-        if type(entry) == "table" and entry.via then
+        if entry.via then
             players[entry.via] = true
         end
     end
@@ -695,7 +774,7 @@ function Guild:Describe()
     for _ in pairs(Guild.roster or {}) do
         rosterSize = rosterSize + 1
     end
-    return { guild = self:Key() or false, sharing = self:Sharing(), characters = count, players = playerCount,
+    return { guild = self:Key() or false, sharing = self:Sharing(), characters = count, twins = twins, players = playerCount,
         rosterSize = rosterSize, meInRoster = Guild.roster and myName() and Guild.roster[myName()] ~= nil or false,
         queue = #queue, stats = Guild.stats }
 end
@@ -734,6 +813,14 @@ local function start()
 end
 
 ns:Listen("LOGIN", function()
+    local dropped = 0
+    for _, guild in pairs(type(ns.db.guilds) == "table" and ns.db.guilds or {}) do
+        dropped = dropped + Guild.DropSilentTwins(type(guild) == "table" and guild.chars or nil)
+    end
+    if dropped > 0 then
+        index = nil
+        ns:Log("guild_twins_dropped", { count = dropped })
+    end
     after(START_AFTER, start)
 end)
 
@@ -804,14 +891,14 @@ ns:RegisterCommand("guild", "who in your guild shares recipes", function()
         return
     end
     ns:Print(info.guild .. ": " .. info.characters .. " character(s) of " .. info.players .. " guildmate(s) with AKForeverRecipes.")
-    local store, lines = Guild:Store() or {}, {}
-    for key, entry in pairs(store) do
+    local lines = {}
+    for key, entry in pairs((Guild.Listed(Guild:Store()))) do
         local profs = {}
         for prof, skill in pairs(type(entry.skills) == "table" and entry.skills or {}) do
             profs[#profs + 1] = Lookup.ProfessionName(prof) .. " " .. tostring(skill.skill)
         end
         table.sort(profs)
-        local name = ns.Known.ShortName(key)
+        local name = Guild.NameOf(key)
         lines[#lines + 1] = name .. (entry.via and entry.via ~= name and (" (" .. entry.via .. ")") or "") .. ": " .. (#profs > 0 and table.concat(profs, ", ") or "no profession")
     end
     table.sort(lines)

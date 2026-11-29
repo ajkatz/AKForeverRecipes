@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.5.1 - 2026-11-29
+
+- **Dedicated Study is a cooldown too.** The Legacy tree's perk - a skill point in your lowest profession
+  once every 23 hours - is tracked with the transmutes and Mooncloth for every character that has it: a
+  card with the time left in the Cooldowns row, the spell's own tooltip on it, and the login line when it
+  is ready ("Ready: Dedicated Study (Purr Gola)"). A character shows once it has logged in with this
+  version; one that has not bought the perk has no row. Found by `legacy` in the search; a right-click
+  hides it for a character like any cooldown. *New in this release and not yet checked in the game on a
+  character that has the perk.*
+
+- **One character, one row - a surname is no realm.** Since 2026-11-23 the game names no realm at login
+  for characters it named one for the day before. The addon then took the surname for the realm and began
+  a second profile: "Purr" beside "Purr Gola", each with its own cooldowns, recipes and settings. A
+  character is now known by its first and last name: it keeps the profile it has whatever the game says
+  about the realm that day, and a character never seen before is filed under its full name. The profiles
+  begun under a first name alone are folded into their character's own at the next login, for every
+  character of the account at once - the later scan's skills and standings, every recipe either had
+  learned, the cooldown read last; your settings stay the long-standing profile's. The guild list filed
+  under a surname goes back into the guild's one list. A recipe's tooltip counts a character without a
+  realm as yours. `/akr diag` says what the game answered for the realm.
+
+- **One guildmate, one row.** A guildmate whose game named no realm was announced twice - as "Purr" and as
+  "Purr Gola" - and stood twice under "In your guild", one of the two out of date. The two are one row
+  now, under the full name, with what was heard last; a guildmate known only by the first name is listed
+  under the guild roster's full name, so two "Thrall"s are Thrall Smith and Thrall Stone. The same for
+  friends. `/akr guild` counts and lists them once. *New in this release and not yet checked in the game.*
+
+- **Every fact checked against the game's own tables (2026-11-28).** Skill colours, reagents, what a
+  recipe makes, how its recipe item binds and what it asks for were compared with the Forever client's
+  tables, recipe by recipe; none of the 2,178 is one of Season of Discovery's that the client still
+  carries. What that put right: Enchanting's rods, wands, oils and trinkets - 51 recipes - now list their
+  reagents and turn green at the right skill (a Lesser Magic Wand at 95, not 75); Formula: Enchant Boots -
+  Speed binds when picked up; the six Slippers patterns ask for Tailoring 140; 29 trainer prices were 5%
+  too high (a Faction Banner is 1s, not 1s 5c) and five vendor prices a tenth too low (somebody's
+  reputation discount). How recipe items bind is read from the client now.
+
+- **The pages, read again (2026-11-28).** Six recipes are new: Major Discolored Healing Potion, Greater
+  Mystic Wand, Centaur Hoofwarmers, Phoenix Bindings, Invoker's Cord and Invoker's Mantle. 79 sources
+  that were only "as in Classic" have been seen in Forever since, 86 recipes are left without a known
+  source (103), 72 set pieces show their stats, the clam dishes their new effects, and drop chances are
+  the counts of two more weeks.
+
 ## 0.5.0 - 2026-11-22
 
 - **Recipes that need a reputation say so.** 175 recipe items ask for a standing before they can be bought

@@ -13,7 +13,9 @@
 --   "Bubson: Tailoring 20, needs 300 and Cenarion Circle Revered (18,000 to go)"     neither
 --   "Alt: can learn it (Tailoring 300), if Cenarion Circle Revered"   its standing was never read
 -- Characters on another realm, and a faction's own recipe for a character of the other faction, are left
--- out. Nobody with the profession: no lines at all. The recipe item has to be in the tables (Lookup).
+-- out - another realm only where both are known: the client does not always name one, and a character
+-- saved without a realm is yours all the same. Nobody with the profession: no lines at all. The recipe
+-- item has to be in the tables (Lookup).
 local _, ns = ...
 
 local Tip = {}
@@ -47,11 +49,12 @@ function Tip.Who(recipe)
     local need = Lookup.Rep(recipe)
     local chars = ns.db and ns.db.chars
     local realm = realmOf(ns.characterKey)
-    if type(chars) ~= "table" or not realm or type(recipe) ~= "table" then
+    if type(chars) ~= "table" or not ns.characterKey or type(recipe) ~= "table" then
         return out
     end
     for key, profile in pairs(chars) do
-        if type(profile) == "table" and realmOf(key) == realm and Known:Has(profile, recipe.prof)
+        local theirs = realmOf(key)
+        if type(profile) == "table" and (not realm or not theirs or theirs == realm) and Known:Has(profile, recipe.prof)
             and not (recipe.side and profile.side and recipe.side ~= profile.side) then
             local skill = Known:Skill(profile, recipe.prof)
             local met, standing = Known:Meets(profile, need)

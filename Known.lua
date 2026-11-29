@@ -73,6 +73,12 @@ local function askSpellKnown(spell)
     return known
 end
 
+-- the same for a spell that is no recipe (a Legacy perk's - Cooldowns asks): true / false, nil when the
+-- spellbook does not answer
+function Known.SpellKnown(spell)
+    return askSpellKnown(spell)
+end
+
 ------------------------------------------------------------------------
 -- The character
 ------------------------------------------------------------------------

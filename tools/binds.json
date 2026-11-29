@@ -2807,6 +2807,12 @@
   "spell": 25704,
   "unique": false
  },
+ "211247": {
+  "bind": "pickup",
+  "name": "Pattern: Phoenix Bindings",
+  "spell": 428424,
+  "unique": false
+ },
  "21219": {
   "bind": "none",
   "name": "Recipe: Sagefish Delight",
@@ -2825,9 +2831,21 @@
   "spell": 26087,
   "unique": false
  },
+ "215369": {
+  "bind": "none",
+  "name": "Pattern: Invoker's Cord",
+  "spell": 435841,
+  "unique": false
+ },
+ "215370": {
+  "bind": "none",
+  "name": "Pattern: Invoker's Mantle",
+  "spell": 435848,
+  "unique": false
+ },
  "21547": {
   "bind": "none",
-  "name": "Recipe: Elixir of Greater Firepower",
+  "name": "Recipe: Elixir of Holy Power",
   "spell": 26277,
   "unique": false
  },
@@ -7601,6 +7619,12 @@
   "spell": 1294054,
   "unique": false
  },
+ "274491": {
+  "bind": "pickup",
+  "name": "Pattern: Centaur Hoofwarmers",
+  "spell": null,
+  "unique": false
+ },
  "274972": {
   "bind": "pickup",
   "name": "Recipe: Briny Seafood Stew",
@@ -8556,7 +8580,7 @@
   "unique": false
  },
  "289560": {
-  "bind": "none",
+  "bind": "pickup",
   "name": "Formula: Enchant Boots - Speed",
   "spell": 1328948,
   "unique": false
@@ -9687,6 +9711,12 @@
   "bind": "none",
   "name": "Plans: Dazzling Mithril Rapier",
   "spell": 10005,
+  "unique": false
+ },
+ "7994": {
+  "bind": "pickup",
+  "name": "Plans: Orcish War Leggings",
+  "spell": 9957,
   "unique": false
  },
  "7995": {

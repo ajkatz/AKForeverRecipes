@@ -193,9 +193,9 @@ end
 
 ------------------------------------------------------------------------
 -- Saved variables: ONE account-wide table. What a character has learned lives under
--- db.chars["First Last - Realm"], so that any character's recipes can be read from any other; what
--- merchants were seen to sell is account-wide. The account-wide part is bound at ADDON_LOADED, the
--- character's profile at PLAYER_LOGIN, when the client knows the name (bindProfile).
+-- db.chars["First Last - Realm"] (or "First Last": profileKey), so that any character's recipes can be
+-- read from any other; what merchants were seen to sell is account-wide. The account-wide part is bound
+-- at ADDON_LOADED, the character's profile at PLAYER_LOGIN, when the client knows the name (bindProfile).
 ------------------------------------------------------------------------
 local OPTION_DEFAULTS = {
     filter = "missing", -- what the window lists: "missing" | "all" | "known"
@@ -217,10 +217,25 @@ local function realmName()
     return realm
 end
 
--- "First Last - Realm": the character's full name and realm - or nil while the client does not know the
--- name yet. On WoW: Forever UnitFullName("player") answers the first name and the SURNAME (where other
--- clients put the realm): whatever sits in the second slot and is not the realm is the surname.
-local function characterKey()
+-- What the client answered for a name or a realm, for the report: never the value itself.
+local function answered(value)
+    if ns.IsSecret(value) then
+        return "secret"
+    elseif value == nil then
+        return "nil"
+    elseif value == "" then
+        return "empty"
+    end
+    return type(value)
+end
+
+-- The character's full name ("First Last") and the realm, each nil when the client does not give it. On
+-- WoW: Forever UnitFullName("player") answers the first name and the SURNAME (where other clients put the
+-- realm): whatever sits in the second slot and is not the realm is the surname. The realm is NOT part of
+-- who a character is here: since 2026-11-23 the client names none at all for characters it named one for
+-- the day before - and the surname, taken for the realm then, began a second profile ("Purr - Gola"
+-- beside "Purr Gola - Realm").
+local function characterName()
     local name, slot
     if UnitFullName then
         name, slot = UnitFullName("player")
@@ -231,15 +246,46 @@ local function characterKey()
     end
     local realm = realmName()
     slot = readable(slot)
-    if slot and realm and squeezeRealm(slot) ~= realm then
+    if slot and not (realm and squeezeRealm(slot) == realm) then
         name = name .. " " .. slot
-    elseif slot and not realm then
-        realm = squeezeRealm(slot)
     end
-    if not realm then
-        return nil
+    return name, realm
+end
+
+local function nameOf(key)
+    return string.match(key, "^(.-) %- ") or key
+end
+
+local function realmOf(key)
+    return string.match(key, " %- (.+)$")
+end
+
+-- The key a character was filed under on the days the game named no realm: "First - Last", the surname
+-- where the realm goes. Nil for a character without a surname. (Guild.lua asks it for guildmates too.)
+function ns.StrayKey(key)
+    local first, last = string.match(nameOf(key), "^(%S+) (.+)$")
+    local stray = first and (first .. " - " .. squeezeRealm(last)) or nil
+    return stray ~= key and stray or nil
+end
+
+-- The key of a character's profile: the one it has - under the realm the client names, under no realm,
+-- or under whatever realm it was saved with - and only for a character never seen a new one,
+-- "First Last - Realm", or "First Last" while the client names no realm. One name, one profile.
+local function profileKey(chars, name, realm)
+    local exact = realm and (name .. " - " .. realm) or nil
+    if exact and type(chars[exact]) == "table" then
+        return exact
     end
-    return name .. " - " .. realm
+    if type(chars[name]) == "table" then
+        return name
+    end
+    local found
+    for key, profile in pairs(chars) do
+        if type(profile) == "table" and realmOf(key) and nameOf(key) == name and (not found or key < found) then
+            found = key
+        end
+    end
+    return found or exact or name
 end
 
 -- Missing values in `target` are filled from `source`, down into nested tables.
@@ -254,18 +300,114 @@ local function fillGaps(target, source)
     end
 end
 
+-- Two profiles of one character become one. What the later scan read wins (skills, professions,
+-- standings, level); a recipe keeps the earliest moment it was seen learned; of a cooldown the reading
+-- taken last; settings and what was hidden stay the long-standing profile's, the other fills their gaps.
+local KEEP = { options = true, hidden = true, cooldownsHidden = true }
+
+local function mergeProfile(into, from)
+    local later = (tonumber(from.scannedAt) or 0) > (tonumber(into.scannedAt) or 0)
+    for field, value in pairs(from) do
+        local had = into[field]
+        if had == nil then
+            into[field] = value
+        elseif field == "learned" and type(had) == "table" and type(value) == "table" then
+            for spell, at in pairs(value) do
+                local mine = had[spell]
+                if mine == nil or (type(mine) == "number" and type(at) == "number" and at < mine) then
+                    had[spell] = at
+                end
+            end
+        elseif field == "cooldowns" and type(had) == "table" and type(value) == "table" then
+            for id, reading in pairs(value) do
+                local mine = had[id]
+                if type(mine) ~= "table" or (type(reading) == "table" and (tonumber(reading.at) or 0) > (tonumber(mine.at) or 0)) then
+                    had[id] = reading
+                end
+            end
+        elseif KEEP[field] then
+            if type(had) == "table" and type(value) == "table" then
+                fillGaps(had, value)
+            end
+        elseif later then
+            into[field] = value
+        end
+    end
+end
+
+-- The strays of the days without a realm: a profile under "First - Last" (the surname where the realm
+-- goes) beside the profile of "First Last" is that character's, and is folded into it - for every
+-- character of the account, logged in or not. The guild's remembered characters, filed under the same
+-- surname-as-realm, go back into the guild's one store. Gives the keys that were folded.
+local function foldStrays(db)
+    local chars = db.chars
+    local pairsFound = {}
+    for key, profile in pairs(chars) do
+        local stray = ns.StrayKey(key)
+        if stray and type(profile) == "table" and type(chars[stray]) == "table" then
+            pairsFound[#pairsFound + 1] = { key = key, stray = stray }
+        end
+    end
+    table.sort(pairsFound, function(a, b) return a.key < b.key end)
+    local folded = {}
+    for _, pair in ipairs(pairsFound) do
+        local stray = chars[pair.stray]
+        if type(stray) == "table" then -- two profiles of one name: the first takes it
+            mergeProfile(chars[pair.key], stray)
+            chars[pair.stray] = nil
+            folded[#folded + 1] = pair.stray
+            local strayRealm, realm = realmOf(pair.stray), realmOf(pair.key) or "?"
+            for guildKey, store in pairs(type(db.guilds) == "table" and db.guilds or {}) do
+                if realmOf(guildKey) == strayRealm and realm ~= strayRealm and type(store) == "table" then
+                    local homeKey = nameOf(guildKey) .. " - " .. realm
+                    local home = db.guilds[homeKey]
+                    if type(home) ~= "table" then
+                        db.guilds[homeKey] = store
+                    else
+                        home.chars = type(home.chars) == "table" and home.chars or {}
+                        for member, entry in pairs(type(store.chars) == "table" and store.chars or {}) do
+                            local had = home.chars[member]
+                            if type(had) ~= "table" or (type(entry) == "table" and (tonumber(entry.at) or 0) > (tonumber(had.at) or 0)) then
+                                home.chars[member] = entry
+                            end
+                        end
+                    end
+                    db.guilds[guildKey] = nil
+                end
+            end
+        end
+    end
+    -- a stray of your own that a guild or a friend's list remembers is not somebody else
+    for _, strayKey in ipairs(folded) do
+        for _, store in pairs(type(db.guilds) == "table" and db.guilds or {}) do
+            if type(store) == "table" and type(store.chars) == "table" then
+                store.chars[strayKey] = nil
+            end
+        end
+    end
+    return folded
+end
+
 local function bindProfile()
-    local key = characterKey()
-    if not key then
-        ns:Log("profile", { key = false, note = "the client did not give the character's name at login" })
+    local name, realm = characterName()
+    local told = {
+        realm = realm or false,
+        normalized = answered(GetNormalizedRealmName and GetNormalizedRealmName()),
+        realmName = answered(GetRealmName and GetRealmName()),
+    }
+    if not name then
+        told.key, told.note = false, "the client did not give the character's name at login"
+        ns:Log("profile", told)
         return
     end
     local chars = ns.db.chars
+    local key = profileKey(chars, name, realm)
     local cdb = chars[key]
     if type(cdb) ~= "table" then
         cdb = {}
         chars[key] = cdb
     end
+    told.key, told.adopted = key, foldStrays(ns.db)
     if ns.cdb and ns.cdb ~= cdb then
         fillGaps(cdb, ns.cdb)
     end
@@ -274,6 +416,7 @@ local function bindProfile()
     cdb.skills = cdb.skills or {}   -- [profession key] = { skill, max }
     cdb.profs = cdb.profs or {}     -- [profession key] = true: the professions this character has
     ns.characterKey, ns.cdb = key, cdb
+    ns:Log("profile", told)
 end
 
 local function initDB()

@@ -381,12 +381,15 @@ end
 ------------------------------------------------------------------------
 -- Answers for the window
 ------------------------------------------------------------------------
+local shown = nil -- [key] = the entry shown for it: a friend filed twice is one row (see Guild.Listed)
+
 local function buildIndex()
     index = {}
+    shown = Guild.Listed(Friends:Store())
     local guildStore = Guild:Store() or {}
-    for key, entry in pairs(Friends:Store() or {}) do
+    for key, entry in pairs(shown) do
         -- a friend who is in the guild too shows under the guild
-        if type(entry) == "table" and not ns.db.chars[key] and not guildStore[key] then
+        if not ns.db.chars[key] and not guildStore[key] then
             for _, spell in ipairs(Guild.unpack4(entry.spells) or {}) do
                 index[spell] = index[spell] or {}
                 table.insert(index[spell], key)
@@ -409,7 +412,7 @@ function Friends:Who(recipe)
     end
     local store, list = self:Store() or {}, {}
     for _, key in ipairs(keys) do
-        local entry = store[key]
+        local entry = store[key] and shown[key] -- still stored; of two copies, the one shown
         if entry then
             local name = ns.Known.ShortName(key)
             local skill = type(entry.skills) == "table" and entry.skills[recipe.prof]
@@ -472,6 +475,9 @@ function Friends:Start()
 end
 
 ns:Listen("LOGIN", function()
+    if Guild.DropSilentTwins(Friends:Store()) > 0 then
+        index = nil
+    end
     if C_FriendList and type(C_FriendList.ShowFriends) == "function" then
         pcall(C_FriendList.ShowFriends) -- asks the server for the list (FRIENDLIST_UPDATE)
     end

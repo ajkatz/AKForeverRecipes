@@ -4,7 +4,8 @@
 --
 -- A group is ONE cooldown. shared = true: the spells of one category - making any of them puts all of
 -- them on cooldown, for the length of the one that was made. item = ...: not a recipe but an item's
--- use (the Salt Shaker), tracked for whoever owns the item.
+-- use (the Salt Shaker), tracked for whoever owns the item. legacy = ...: no recipe either but a perk
+-- of the Legacy system (that tree's name), tracked for a character that has the perk.
 local _, ns = ...
 
 ns.CooldownData = {
@@ -34,5 +35,8 @@ ns.CooldownData = {
             { spell = 11480, seconds = 3600, name = "Transmute: Mithril to Truesilver", item = 6037, icon = "inv_ingot_08" },
         } },
         { key = "salt", name = "Refined Deeprock Salt", prof = "leatherworking", item = 15846, itemName = "Salt Shaker", use = 19566, seconds = 255600, makes = 15409, icon = "inv_misc_dust_01" },
+        { key = "study", name = "Dedicated Study", legacy = "Professions", spells = {
+            { spell = 1225469, seconds = 82800, name = "Dedicated Study", icon = "inv_misc_book_08" },
+        } },
     },
 }

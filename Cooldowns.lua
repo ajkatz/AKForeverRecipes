@@ -22,6 +22,19 @@
 -- UNPROVEN on Forever until seen in game: what GetSpellCooldown answers for a days-long cooldown after a
 -- relog. Classic clients hand back a start time that wrapped round (2^32 ms) for a cooldown that began
 -- before the session; that is undone here. '/akr diag' keeps the raw numbers (cooldowns.raw).
+--
+-- DEDICATED STUDY. The user, 2026-11-28: "i would like AKForeverRecipes to track the \"Dedicated Study\"
+-- cooldown from legacy tree talents if unlocked". A perk of the Legacy system's Professions tree: a
+-- spell cast once every 23 hours for a skill point in the lowest tradeskill. No recipe, so nothing in a
+-- character's learned list says who has it (and it must not go there: the guild and friends are told
+-- that list). Who has it is asked two ways (readPerk below):
+--   * the spellbook (IsSpellKnown / IsPlayerSpell on the perk's spell);
+--   * the cooldown itself - one that runs is the cooldown of somebody who has the perk.
+-- Not the Legacy tree: C_Traits.GetConfigIDByTreeID gave no config for the Legacy trees to addon code
+-- (the user's saved AKForeverTalents report of 2026-11-28, Legacy window loaded), so the perk's rank
+-- cannot be read there. UNPROVEN on Forever: that the spellbook lists a Legacy perk's spell - the
+-- second way is there for a spellbook that does not. '/akr diag' keeps both answers (cooldowns.raw.study).
+-- An alt shows once it has logged in with this version: nothing else says it has the perk.
 local _, ns = ...
 
 local Cooldowns = {}
@@ -170,7 +183,8 @@ local function leftNow(group)
         take(group.item, itemCooldown(group.item))
     else
         for _, entry in ipairs(group.spells) do
-            if ns.Known:IsLearned(entry.spell) then
+            -- (a Legacy perk's is asked whatever the spellbook says: readPerk)
+            if group.legacy or ns.Known:IsLearned(entry.spell) then
                 take(entry.spell, spellCooldown(entry.spell))
             end
         end
@@ -193,6 +207,42 @@ local function moment(wall, left, was)
     return wall + math.floor(left + 0.5)
 end
 
+-- A Legacy perk's cooldown (Dedicated Study) on the character logged in. true when something changed.
+-- The character has the perk when the spellbook lists its spell, or when its cooldown runs (more than
+-- the global cooldown, which shows on every spell); what is kept: { ready, at, book = the spellbook
+-- has listed it on this character }.
+--   * Listed, the cooldown unread (a silent client): kept without a moment - the row says "not read yet".
+--   * A spellbook that listed it and no longer does: the point was taken back - the row goes, once no
+--     cooldown of it runs (a running one would still be waiting if the perk were bought again).
+--   * A spellbook that never listed it says nothing by not listing it now: the row stays, ready.
+local function readPerk(cdb, group, wall)
+    local spell = group.spells[1].spell
+    local saved = type(cdb.cooldowns[group.key]) == "table" and cdb.cooldowns[group.key] or nil
+    local book = ns.Known.SpellKnown(spell)
+    local left = leftNow(group)
+    local running = left ~= nil and left > 0
+    Cooldowns.raw[group.key].book = book == nil and "silent" or book
+    if book == false and saved and saved.book and not running then
+        cdb.cooldowns[group.key] = nil
+        return true
+    end
+    if not (book or running or saved) then
+        return false
+    end
+    local entry = saved or {}
+    local changed = saved == nil
+    if book then
+        entry.book = true
+    end
+    if left ~= nil then
+        local ready = moment(wall, left, entry.ready)
+        changed = changed or ready ~= entry.ready
+        entry.ready, entry.at = ready, wall
+    end
+    cdb.cooldowns[group.key] = entry
+    return changed
+end
+
 -- Reads every cooldown of the character logged in and keeps the moment each is over. true when
 -- something changed.
 function Cooldowns:Read()
@@ -206,9 +256,11 @@ function Cooldowns:Read()
     cdb.cooldowns = type(cdb.cooldowns) == "table" and cdb.cooldowns or {}
     local changed = false
     for _, group in ipairs(groups()) do
-        local owned = mine(group)
+        local owned = not group.legacy and mine(group)
         local saved = cdb.cooldowns[group.key]
-        if owned == false then
+        if group.legacy then
+            changed = readPerk(cdb, group, wall) or changed
+        elseif owned == false then
             if saved and group.item then
                 cdb.cooldowns[group.key] = nil -- the shaker is gone
                 changed = true
@@ -359,7 +411,8 @@ function Cooldowns:List()
             for _, group in ipairs(groups()) do
                 local entry = saved[group.key]
                 local known = type(entry) == "table" and type(entry.ready) == "number"
-                if known or knowsAny(profile, group) then
+                -- (a Legacy perk is nobody's recipe: what was kept on the character is all that says so)
+                if known or knowsAny(profile, group) or (group.legacy and type(entry) == "table") then
                     local split = known and parts(group, entry, wall)
                     if split then
                         for _, part in ipairs(split) do
@@ -489,13 +542,17 @@ local function matches(row, query)
         return true
     end
     query = string.lower(query)
+    local kind = row.group.legacy and "legacy perk" or string.lower(ns.Lookup.ProfessionName(row.group.prof) or "")
     return string.find(string.lower(row.name), query, 1, true) ~= nil
         or string.find(string.lower(ns.Known.ShortName(row.key)), query, 1, true) ~= nil
-        or string.find(string.lower(ns.Lookup.ProfessionName(row.group.prof) or ""), query, 1, true) ~= nil
+        or string.find(kind, query, 1, true) ~= nil
 end
 
 local function about(row)
     local group = row.group
+    if group.legacy then
+        return "Legacy perk - one skill point in your lowest profession, every " .. Cooldowns.Span(Cooldowns.Length(group))
+    end
     local prof = ns.Lookup.ProfessionName(group.prof) or group.prof
     if row.split then
         return prof .. " - " .. (#row.spells == 1 and Cooldowns.Span(row.spells[1].seconds)
@@ -543,6 +600,7 @@ function Cooldowns:Lines(filter, query, open, colour, render)
                 text = colour.head .. row.name .. "|r", tags = "|cffffffff" .. who .. "|r",
                 desc = colour.dim .. about(row) .. "|r", right = right,
                 item = group.makes or (first and tonumber(first.item)) or nil,
+                spell = group.legacy and first and first.spell or nil, -- no item made: the spell's own tooltip
                 hidden = row.hidden,
                 click = function()
                     open[id] = not open[id] or nil
@@ -561,7 +619,11 @@ function Cooldowns:Lines(filter, query, open, colour, render)
                 if group.item then
                     details[#details + 1] = { text = colour.dim .. "From using the |r" .. group.itemName, right = Cooldowns.Span(group.seconds) }
                 else
-                    if row.split then
+                    if group.legacy then
+                        details[#details + 1] = { text = colour.dim .. "A perk of the Legacy tree (" .. group.legacy
+                            .. "): one skill point in your lowest profession|r", right = "" }
+                        details[#details + 1] = { text = colour.dim .. "- elemental essences once they are all at 300.|r", right = "" }
+                    elseif row.split then
                         details[#details + 1] = { text = colour.dim .. "The game answers for " .. (#row.spells == 1 and "this" or "these")
                             .. " apart from your other " .. string.lower(group.name) .. "s.|r", right = "" }
                     elseif group.shared then
@@ -639,7 +701,7 @@ ns:RegisterCommand("cd", "every character's profession cooldowns; '/akr cd notic
     Cooldowns:Read()
     local lines = Cooldowns:Report()
     if #lines == 0 then
-        ns:Print("no cooldown to watch on any of your characters yet - a character that knows a transmute or Mooncloth, or owns a Salt Shaker, shows here after its next login.")
+        ns:Print("no cooldown to watch on any of your characters yet - a character that knows a transmute or Mooncloth, owns a Salt Shaker or has the Dedicated Study perk shows here after its next login.")
         return
     end
     ns:Print("cooldowns of all your characters:")

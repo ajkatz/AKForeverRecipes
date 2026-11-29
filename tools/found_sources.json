@@ -33,8 +33,8 @@
   3275,
   2657
  ],
- "clientBuild": "1.60.1.70938",
- "readOn": "2026-11-16",
+ "clientBuild": "1.60.1.71091",
+ "readOn": "2026-11-28",
  "sources": {
   "11207": {
    "drops": [
@@ -1426,27 +1426,46 @@
   "249521": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 10596,
+     "level": 59,
      "npc": "Mother Smolderweb",
      "zone": "Blackrock Spire"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
+   ]
+  },
+  "249522": {
+   "drops": [
+    {
+     "id": 9778,
+     "level": [
+      54,
+      56
+     ],
+     "npc": "Flamekin Torcher",
+     "zone": "Burning Steppes"
+    }
+   ],
+   "from": [
+    "questie"
    ]
   },
   "249523": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 10498,
+     "level": [
+      58,
+      60
+     ],
      "npc": "Spectral Tutor",
      "zone": "Scholomance"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "249524": {
@@ -1549,16 +1568,32 @@
     }
    ]
   },
-  "250175": {
+  "250176": {
    "drops": [
     {
-     "id": 8602,
+     "id": 249224,
      "level": [
-      56,
+      57,
       58
      ],
-     "npc": "Monstrous Plaguebat",
-     "zone": "Eastern Plaguelands"
+     "npc": "Child of Tortolla",
+     "zone": "Mount Hyjal"
+    }
+   ],
+   "from": [
+    "questie"
+   ]
+  },
+  "250177": {
+   "drops": [
+    {
+     "id": 249225,
+     "level": [
+      56,
+      57
+     ],
+     "npc": "Ghostfang Alpha",
+     "zone": "Mount Hyjal"
     }
    ],
    "from": [
@@ -1594,17 +1629,59 @@
     }
    ]
   },
-  "250180": {
+  "250183": {
    "drops": [
     {
-     "chance": null,
+     "id": 253214,
      "level": null,
-     "npc": "Frostsaber Pride Watcher",
-     "zone": "Winterspring"
+     "npc": "Ravasaur Hunter",
+     "zone": null
+    },
+    {
+     "id": 253215,
+     "level": null,
+     "npc": "Ravasaur Matriarch",
+     "zone": null
+    },
+    {
+     "id": 261786,
+     "level": null,
+     "npc": "Ironhide Ravasaur",
+     "zone": null
+    },
+    {
+     "id": 261898,
+     "level": null,
+     "npc": "Ravasaur Juvenile",
+     "zone": null
+    },
+    {
+     "id": 261934,
+     "level": null,
+     "npc": "Ravasaur Stalker",
+     "zone": null
+    },
+    {
+     "id": 262115,
+     "level": null,
+     "npc": "Ravasaur Assassin",
+     "zone": null
+    },
+    {
+     "id": 262689,
+     "level": null,
+     "npc": "Ravasaur Juvenile",
+     "zone": null
+    },
+    {
+     "id": 262696,
+     "level": null,
+     "npc": "Ravasaur Juvenile",
+     "zone": null
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "250185": {
@@ -1619,54 +1696,6 @@
      "side": "h",
      "zone": "Excavation Site Wetlands Dungeon"
     }
-   ]
-  },
-  "250189": {
-   "drops": [
-    {
-     "id": 7886,
-     "level": [
-      54,
-      55
-     ],
-     "npc": "Spitelash Enchantress",
-     "zone": "Azshara"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "250363": {
-   "drops": [
-    {
-     "id": 4684,
-     "level": [
-      39,
-      40
-     ],
-     "npc": "Nether Sorceress",
-     "zone": "Desolace"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "250370": {
-   "drops": [
-    {
-     "id": 4632,
-     "level": [
-      30,
-      31
-     ],
-     "npc": "Kolkar Centaur",
-     "zone": "Desolace"
-    }
-   ],
-   "from": [
-    "questie"
    ]
   },
   "250385": {
@@ -1726,22 +1755,6 @@
     }
    ]
   },
-  "250986": {
-   "drops": [
-    {
-     "id": 5363,
-     "level": [
-      48,
-      49
-     ],
-     "npc": "Northspring Roguefeather",
-     "zone": "Feralas"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "250992": {
    "drops": [
     {
@@ -1759,6 +1772,7 @@
    ]
   },
   "250999": {
+   "adds": true,
    "from": [
     "fc-quests"
    ],
@@ -1796,6 +1810,12 @@
      "zone": "The Deadmines"
     },
     {
+     "id": 644,
+     "level": 19,
+     "npc": "Rhahk'Zor",
+     "zone": "The Deadmines"
+    },
+    {
      "id": 645,
      "level": 20,
      "npc": "Cookie",
@@ -1820,28 +1840,16 @@
      "zone": "The Deadmines"
     },
     {
-     "id": 3864,
-     "level": [
-      19,
-      20
-     ],
-     "npc": "Fel Steed",
-     "zone": "Shadowfang Keep"
+     "id": 3586,
+     "level": 19,
+     "npc": "Miner Johnson",
+     "zone": "The Deadmines"
     },
     {
-     "id": 3865,
-     "level": [
-      20,
-      21
-     ],
-     "npc": "Shadow Charger",
-     "zone": "Shadowfang Keep"
-    },
-    {
-     "id": 11517,
-     "level": 16,
-     "npc": "Oggleflint",
-     "zone": "Ragefire Chasm"
+     "id": 3653,
+     "level": 20,
+     "npc": "Kresh",
+     "zone": "Wailing Caverns"
     }
    ],
    "from": [
@@ -2156,27 +2164,6 @@
      "zone": "The Stockade"
     },
     {
-     "id": 3865,
-     "level": [
-      20,
-      21
-     ],
-     "npc": "Shadow Charger",
-     "zone": "Shadowfang Keep"
-    },
-    {
-     "id": 4831,
-     "level": 25,
-     "npc": "Lady Sarevess",
-     "zone": "Blackfathom Deeps"
-    },
-    {
-     "id": 4887,
-     "level": 25,
-     "npc": "Ghamoo-ra",
-     "zone": "Blackfathom Deeps"
-    },
-    {
      "id": 3654,
      "level": 22,
      "npc": "Mutanus the Devourer",
@@ -2193,6 +2180,27 @@
      "level": 21,
      "npc": "Lord Serpentis",
      "zone": "Wailing Caverns"
+    },
+    {
+     "id": 3674,
+     "level": 21,
+     "npc": "Skum",
+     "zone": "Wailing Caverns"
+    },
+    {
+     "id": 3865,
+     "level": [
+      20,
+      21
+     ],
+     "npc": "Shadow Charger",
+     "zone": "Shadowfang Keep"
+    },
+    {
+     "id": 3872,
+     "level": 25,
+     "npc": "Deathsworn Captain",
+     "zone": "Shadowfang Keep"
     }
    ],
    "from": [
@@ -2481,22 +2489,6 @@
     34
    ]
   },
-  "251389": {
-   "drops": [
-    {
-     "id": 2906,
-     "level": [
-      36,
-      37
-     ],
-     "npc": "Dustbelcher Warrior",
-     "zone": "Badlands"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "251390": {
    "adds": true,
    "from": [
@@ -2509,38 +2501,6 @@
      "side": "",
      "zone": "Desolace"
     }
-   ]
-  },
-  "251393": {
-   "drops": [
-    {
-     "id": 2596,
-     "level": [
-      39,
-      40
-     ],
-     "npc": "Daggerspine Sorceress",
-     "zone": "Arathi Highlands"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "251396": {
-   "drops": [
-    {
-     "id": 2653,
-     "level": [
-      44,
-      45
-     ],
-     "npc": "Witherbark Sadist",
-     "zone": "The Hinterlands"
-    }
-   ],
-   "from": [
-    "questie"
    ]
   },
   "251398": {
@@ -2637,15 +2597,15 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6907,
-     "level": 40,
-     "npc": "Eric \"The Swift\"",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 6910,
+     "id": 6907,
      "level": 40,
-     "npc": "Revelosh",
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -2693,6 +2653,12 @@
      "zone": "Scarlet Monastery"
     },
     {
+     "id": 4854,
+     "level": 45,
+     "npc": "Grimlok",
+     "zone": "Uldaman"
+    },
+    {
      "id": 6487,
      "level": 37,
      "npc": "Arcanist Doan",
@@ -2708,12 +2674,6 @@
      "id": 6907,
      "level": 40,
      "npc": "Eric \"The Swift\"",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 6910,
-     "level": 40,
-     "npc": "Revelosh",
      "zone": "Uldaman"
     }
    ],
@@ -2760,15 +2720,15 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6907,
-     "level": 40,
-     "npc": "Eric \"The Swift\"",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 6910,
+     "id": 6907,
      "level": 40,
-     "npc": "Revelosh",
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -2777,326 +2737,48 @@
    ]
   },
   "251403": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5710,
-     "level": 54,
-     "npc": "Jammal'an the Prophet",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "251404": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 8127,
-     "level": 48,
-     "npc": "Antu'sul",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 8580,
-     "level": 50,
-     "npc": "Atal'alarion",
-     "zone": null
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "251405": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5715,
-     "level": 52,
-     "npc": "Hukku",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "251406": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5709,
-     "level": 55,
-     "npc": "Shade of Eranikus",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5715,
-     "level": 52,
-     "npc": "Hukku",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "251407": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
-   ]
-  },
-  "251438": {
-   "drops": [
-    {
-     "id": 6117,
-     "level": [
-      46,
-      47
-     ],
-     "npc": "Highborne Lichling",
-     "zone": "Azshara"
-    }
    ],
-   "from": [
-    "questie"
-   ]
-  },
-  "251439": {
-   "drops": [
-    {
-     "id": 8566,
-     "level": [
-      47,
-      48
-     ],
-     "npc": "Dark Iron Lookout",
-     "zone": "Searing Gorge"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "251440": {
-   "drops": [
-    {
-     "id": 7155,
-     "level": [
-      49,
-      50
-     ],
-     "npc": "Deadwood Pathfinder",
-     "zone": "Felwood"
-    }
-   ],
-   "from": [
-    "questie"
+   "world": [
+    1,
+    55
    ]
   },
   "251442": {
@@ -3109,38 +2791,6 @@
      ],
      "npc": "Jadefire Betrayer",
      "zone": "Felwood"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "251443": {
-   "drops": [
-    {
-     "id": 7451,
-     "level": [
-      54,
-      56
-     ],
-     "npc": "Raging Owlbeast",
-     "zone": "Winterspring"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "251444": {
-   "drops": [
-    {
-     "id": 8600,
-     "level": [
-      53,
-      55
-     ],
-     "npc": "Plaguebat",
-     "zone": "Eastern Plaguelands"
     }
    ],
    "from": [
@@ -3166,14 +2816,17 @@
   "251452": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 11441,
+     "level": [
+      57,
+      58
+     ],
      "npc": "Gordok Brute",
      "zone": "Dire Maul"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "251453": {
@@ -3203,22 +2856,6 @@
     }
    ]
   },
-  "251459": {
-   "drops": [
-    {
-     "id": 4362,
-     "level": [
-      36,
-      37
-     ],
-     "npc": "Mirefin Coastrunner",
-     "zone": "Dustwallow Marsh"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "251460": {
    "adds": true,
    "from": [
@@ -3231,22 +2868,6 @@
      "side": "h",
      "zone": "Riverglades"
     }
-   ]
-  },
-  "251462": {
-   "drops": [
-    {
-     "id": 5249,
-     "level": [
-      40,
-      41
-     ],
-     "npc": "Woodpaw Mongrel",
-     "zone": "Feralas"
-    }
-   ],
-   "from": [
-    "questie"
    ]
   },
   "251467": {
@@ -3263,30 +2884,6 @@
    ],
    "from": [
     "questie"
-   ]
-  },
-  "251469": {
-   "from": [
-    "wowhead"
-   ],
-   "vendors": [
-    {
-     "npc": "Meilosh",
-     "side": "",
-     "zone": "Felwood"
-    }
-   ]
-  },
-  "251470": {
-   "from": [
-    "wowhead"
-   ],
-   "vendors": [
-    {
-     "npc": "Meilosh",
-     "side": "",
-     "zone": "Felwood"
-    }
    ]
   },
   "252771": {
@@ -3859,15 +3456,15 @@
      "zone": "Wailing Caverns"
     },
     {
+     "id": 3671,
+     "level": 20,
+     "npc": "Lady Anacondra",
+     "zone": null
+    },
+    {
      "id": 3673,
      "level": 21,
      "npc": "Lord Serpentis",
-     "zone": "Wailing Caverns"
-    },
-    {
-     "id": 3674,
-     "level": 21,
-     "npc": "Skum",
      "zone": "Wailing Caverns"
     }
    ],
@@ -4277,9 +3874,9 @@
      "zone": "Uldaman"
     },
     {
-     "id": 6910,
+     "id": 6907,
      "level": 40,
-     "npc": "Revelosh",
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -4326,15 +3923,15 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6910,
-     "level": 40,
-     "npc": "Revelosh",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 7023,
-     "level": 42,
-     "npc": "Obsidian Sentinel",
+     "id": 6907,
+     "level": 40,
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -4369,6 +3966,12 @@
      "zone": "Scarlet Monastery"
     },
     {
+     "id": 4854,
+     "level": 45,
+     "npc": "Grimlok",
+     "zone": "Uldaman"
+    },
+    {
      "id": 6487,
      "level": 37,
      "npc": "Arcanist Doan",
@@ -4385,44 +3988,6 @@
      "level": 40,
      "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
-    },
-    {
-     "id": 6910,
-     "level": 40,
-     "npc": "Revelosh",
-     "zone": "Uldaman"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252858": {
-   "drops": [
-    {
-     "id": 6116,
-     "level": [
-      45,
-      46
-     ],
-     "npc": "Highborne Apparition",
-     "zone": "Azshara"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252865": {
-   "drops": [
-    {
-     "id": 7158,
-     "level": [
-      53,
-      54
-     ],
-     "npc": "Deadwood Shaman",
-     "zone": "Felwood"
     }
    ],
    "from": [
@@ -4430,278 +3995,57 @@
    ]
   },
   "252867": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5709,
-     "level": 55,
-     "npc": "Shade of Eranikus",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5710,
-     "level": 54,
-     "npc": "Jammal'an the Prophet",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252868": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 8127,
-     "level": 48,
-     "npc": "Antu'sul",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252869": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252870": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 8127,
-     "level": 48,
-     "npc": "Antu'sul",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252871": {
    "drops": [
     {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5721,
-     "level": 53,
-     "npc": "Dreamscythe",
-     "zone": null
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 8127,
-     "level": 48,
-     "npc": "Antu'sul",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 8440,
-     "level": 1,
-     "npc": "Shade of Hakkar",
+     "chance": null,
+     "level": null,
+     "npc": "Atal'alarion",
      "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 9502,
-     "level": 55,
-     "npc": "Phalanx",
-     "zone": null
     }
    ],
    "from": [
-    "questie"
+    "questie",
+    "wowhead"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252878": {
@@ -4720,26 +4064,10 @@
     "questie"
    ]
   },
-  "252879": {
-   "drops": [
-    {
-     "id": 9878,
-     "level": [
-      51,
-      52
-     ],
-     "npc": "Entropic Beast",
-     "zone": "Felwood"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "252880": {
    "drops": [
     {
-     "chance": 1.89,
+     "id": 1809,
      "level": [
       50,
       52
@@ -4749,7 +4077,7 @@
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "252881": {
@@ -4768,37 +4096,10 @@
     "questie"
    ]
   },
-  "252882": {
-   "drops": [
-    {
-     "id": 6520,
-     "level": [
-      53,
-      54
-     ],
-     "npc": "Scorching Elemental",
-     "zone": "Ungoro Crater"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "252883": {
-   "drops": [
-    {
-     "id": 6005,
-     "level": [
-      52,
-      53
-     ],
-     "npc": "Shadowsworn Thug",
-     "zone": "Blasted Lands"
-    }
-   ],
+   "adds": true,
    "from": [
-    "fc-quests",
-    "questie"
+    "fc-quests"
    ],
    "quests": [
     {
@@ -4825,38 +4126,6 @@
     "questie"
    ]
   },
-  "252885": {
-   "drops": [
-    {
-     "id": 8534,
-     "level": [
-      54,
-      56
-     ],
-     "npc": "Putrid Gargoyle",
-     "zone": "Eastern Plaguelands"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252886": {
-   "drops": [
-    {
-     "id": 7885,
-     "level": [
-      53,
-      54
-     ],
-     "npc": "Spitelash Battlemaster",
-     "zone": "Azshara"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "252888": {
    "drops": [
     {
@@ -4876,29 +4145,13 @@
   "252889": {
    "drops": [
     {
-     "chance": 0.99,
+     "id": 7376,
      "level": [
       55,
       56
      ],
      "npc": "Sky Shadow",
      "zone": "Deadwind Pass"
-    }
-   ],
-   "from": [
-    "wowhead"
-   ]
-  },
-  "252890": {
-   "drops": [
-    {
-     "id": 7440,
-     "level": [
-      55,
-      56
-     ],
-     "npc": "Winterfall Den Watcher",
-     "zone": "Winterspring"
     }
    ],
    "from": [
@@ -4924,20 +4177,20 @@
   "252893": {
    "drops": [
     {
-     "chance": null,
+     "id": 258516,
      "level": null,
      "npc": "Blackmaw Druid",
-     "zone": "Blackmaw Hold"
+     "zone": null
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "252894": {
    "drops": [
     {
-     "chance": null,
+     "id": 11469,
      "level": [
       58,
       59
@@ -4947,7 +4200,7 @@
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "252895": {
@@ -5005,15 +4258,15 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6907,
-     "level": 40,
-     "npc": "Eric \"The Swift\"",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 6910,
+     "id": 6907,
      "level": 40,
-     "npc": "Revelosh",
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -5048,27 +4301,27 @@
      "zone": "Scarlet Monastery"
     },
     {
+     "id": 4854,
+     "level": 45,
+     "npc": "Grimlok",
+     "zone": "Uldaman"
+    },
+    {
      "id": 6487,
      "level": 37,
      "npc": "Arcanist Doan",
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6910,
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
+     "zone": "Uldaman"
+    },
+    {
+     "id": 6907,
      "level": 40,
-     "npc": "Revelosh",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7023,
-     "level": 42,
-     "npc": "Obsidian Sentinel",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7206,
-     "level": 44,
-     "npc": "Ancient Stone Keeper",
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -5103,27 +4356,27 @@
      "zone": "Scarlet Monastery"
     },
     {
+     "id": 4854,
+     "level": 45,
+     "npc": "Grimlok",
+     "zone": "Uldaman"
+    },
+    {
      "id": 6487,
      "level": 37,
      "npc": "Arcanist Doan",
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6910,
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
+     "zone": "Uldaman"
+    },
+    {
+     "id": 6907,
      "level": 40,
-     "npc": "Revelosh",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7023,
-     "level": 42,
-     "npc": "Obsidian Sentinel",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 7206,
-     "level": 44,
-     "npc": "Ancient Stone Keeper",
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -5170,15 +4423,15 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 7023,
-     "level": 42,
-     "npc": "Obsidian Sentinel",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 7206,
-     "level": 44,
-     "npc": "Ancient Stone Keeper",
+     "id": 6907,
+     "level": 40,
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -5202,32 +4455,13 @@
     "questie"
    ]
   },
-  "252914": {
+  "252917": {
    "drops": [
     {
-     "id": 6505,
-     "level": [
-      48,
-      49
-     ],
-     "npc": "Ravasaur",
-     "zone": "Ungoro Crater"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252916": {
-   "drops": [
-    {
-     "id": 5262,
-     "level": [
-      49,
-      50
-     ],
-     "npc": "Groddoc Thunderer",
-     "zone": "Feralas"
+     "id": 950,
+     "level": 50,
+     "npc": "Swamp Talker",
+     "zone": "Swamp of Sorrows"
     }
    ],
    "from": [
@@ -5235,370 +4469,45 @@
    ]
   },
   "252918": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5709,
-     "level": 55,
-     "npc": "Shade of Eranikus",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5710,
-     "level": 54,
-     "npc": "Jammal'an the Prophet",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 8127,
-     "level": 48,
-     "npc": "Antu'sul",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252919": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252920": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5710,
-     "level": 54,
-     "npc": "Jammal'an the Prophet",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "252921": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5709,
-     "level": 55,
-     "npc": "Shade of Eranikus",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7797,
-     "level": 46,
-     "npc": "Ruuzlu",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
-   ]
-  },
-  "252926": {
-   "drops": [
-    {
-     "id": 7115,
-     "level": [
-      51,
-      52
-     ],
-     "npc": "Jaedenar Adept",
-     "zone": "Felwood"
-    }
    ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252927": {
-   "drops": [
-    {
-     "id": 6527,
-     "level": [
-      51,
-      52
-     ],
-     "npc": "Tar Creeper",
-     "zone": "Ungoro Crater"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252928": {
-   "drops": [
-    {
-     "id": 6004,
-     "level": [
-      51,
-      52
-     ],
-     "npc": "Shadowsworn Cultist",
-     "zone": "Blasted Lands"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252930": {
-   "drops": [
-    {
-     "id": 1784,
-     "level": [
-      51,
-      52
-     ],
-     "npc": "Skeletal Sorcerer",
-     "zone": "Western Plaguelands"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252931": {
-   "drops": [
-    {
-     "id": 6006,
-     "level": [
-      52,
-      53
-     ],
-     "npc": "Shadowsworn Adept",
-     "zone": "Blasted Lands"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252932": {
-   "drops": [
-    {
-     "id": 6195,
-     "level": [
-      50,
-      52
-     ],
-     "npc": "Spitelash Siren",
-     "zone": "Azshara"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252934": {
-   "drops": [
-    {
-     "id": 11291,
-     "level": [
-      53,
-      55
-     ],
-     "npc": "Unliving Mossflayer",
-     "zone": "Eastern Plaguelands"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "252935": {
-   "drops": [
-    {
-     "chance": 2.22,
-     "level": [
-      55,
-      56
-     ],
-     "npc": "Plaguehound",
-     "zone": "Eastern Plaguelands"
-    }
-   ],
-   "from": [
-    "wowhead"
-   ]
-  },
-  "252936": {
-   "drops": [
-    {
-     "chance": null,
-     "level": null,
-     "npc": "Deadwind Ogre Mage",
-     "zone": "Deadwind Pass"
-    }
-   ],
-   "from": [
-    "wowhead"
+   "world": [
+    1,
+    55
    ]
   },
   "252937": {
    "drops": [
     {
-     "chance": 3.85,
+     "id": 10425,
      "level": [
       59,
       60
@@ -5608,13 +4517,56 @@
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
+   ]
+  },
+  "252938": {
+   "drops": [
+    {
+     "id": 261770,
+     "level": null,
+     "npc": "Azurepetal Trapper",
+     "zone": null
+    },
+    {
+     "id": 262164,
+     "level": null,
+     "npc": "Emerald Flayer",
+     "zone": null
+    },
+    {
+     "id": 261774,
+     "level": null,
+     "npc": "Azurepetal Flayer",
+     "zone": null
+    },
+    {
+     "id": 261968,
+     "level": null,
+     "npc": "Azurepetal Sporecaller",
+     "zone": null
+    },
+    {
+     "id": 262167,
+     "level": null,
+     "npc": "Emerald Seedling",
+     "zone": null
+    },
+    {
+     "id": 262197,
+     "level": null,
+     "npc": "Quickpetal Flayer",
+     "zone": null
+    }
+   ],
+   "from": [
+    "questie"
    ]
   },
   "252939": {
    "drops": [
     {
-     "chance": 13.04,
+     "id": 10318,
      "level": [
       60,
       61
@@ -5624,13 +4576,13 @@
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "252940": {
    "drops": [
     {
-     "chance": null,
+     "id": 10499,
      "level": [
       58,
       60
@@ -5640,7 +4592,7 @@
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "253974": {
@@ -5667,22 +4619,6 @@
      ],
      "npc": "Gravelsnout Surveyor",
      "zone": "Thousand Needles"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "254022": {
-   "drops": [
-    {
-     "id": 873,
-     "level": [
-      36,
-      37
-     ],
-     "npc": "Saltscale Oracle",
-     "zone": "Stranglethorn Vale"
     }
    ],
    "from": [
@@ -5744,15 +4680,15 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6910,
-     "level": 40,
-     "npc": "Revelosh",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 7023,
-     "level": 42,
-     "npc": "Obsidian Sentinel",
+     "id": 6907,
+     "level": 40,
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -5805,9 +4741,9 @@
      "zone": "Uldaman"
     },
     {
-     "id": 6910,
+     "id": 6907,
      "level": 40,
-     "npc": "Revelosh",
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -5860,9 +4796,9 @@
      "zone": "Uldaman"
     },
     {
-     "id": 7023,
-     "level": 42,
-     "npc": "Obsidian Sentinel",
+     "id": 6907,
+     "level": 40,
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -5964,15 +4900,15 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6910,
-     "level": 40,
-     "npc": "Revelosh",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 7023,
-     "level": 42,
-     "npc": "Obsidian Sentinel",
+     "id": 6907,
+     "level": 40,
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
     }
    ],
@@ -6019,48 +4955,16 @@
      "zone": "Scarlet Monastery"
     },
     {
-     "id": 6910,
-     "level": 40,
-     "npc": "Revelosh",
+     "id": 6906,
+     "level": 41,
+     "npc": "Baelog",
      "zone": "Uldaman"
     },
     {
-     "id": 7206,
-     "level": 44,
-     "npc": "Ancient Stone Keeper",
+     "id": 6907,
+     "level": 40,
+     "npc": "Eric \"The Swift\"",
      "zone": "Uldaman"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "254076": {
-   "drops": [
-    {
-     "id": 5852,
-     "level": [
-      47,
-      49
-     ],
-     "npc": "Inferno Elemental",
-     "zone": "Searing Gorge"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "254094": {
-   "drops": [
-    {
-     "id": 5297,
-     "level": [
-      48,
-      49
-     ],
-     "npc": "Elder Rage Scar",
-     "zone": "Feralas"
     }
    ],
    "from": [
@@ -6068,377 +4972,69 @@
    ]
   },
   "254096": {
-   "drops": [
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5721,
-     "level": 53,
-     "npc": "Dreamscythe",
-     "zone": null
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "254098": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5709,
-     "level": 55,
-     "npc": "Shade of Eranikus",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "254100": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5709,
-     "level": 55,
-     "npc": "Shade of Eranikus",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5710,
-     "level": 54,
-     "npc": "Jammal'an the Prophet",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5715,
-     "level": 52,
-     "npc": "Hukku",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5721,
-     "level": 53,
-     "npc": "Dreamscythe",
-     "zone": null
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "254102": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5715,
-     "level": 52,
-     "npc": "Hukku",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7796,
-     "level": 46,
-     "npc": "Nekrum Gutchewer",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "254104": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5715,
-     "level": 52,
-     "npc": "Hukku",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
+   ],
+   "world": [
+    1,
+    55
    ]
   },
   "254106": {
-   "drops": [
-    {
-     "id": 2748,
-     "level": 47,
-     "npc": "Archaedas",
-     "zone": "Uldaman"
-    },
-    {
-     "id": 5710,
-     "level": 54,
-     "npc": "Jammal'an the Prophet",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 5719,
-     "level": 52,
-     "npc": "Morphaz",
-     "zone": "The Temple of Atal'Hakkar"
-    },
-    {
-     "id": 7267,
-     "level": 48,
-     "npc": "Chief Ukorz Sandscalp",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7271,
-     "level": 46,
-     "npc": "Witch Doctor Zum'rah",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7272,
-     "level": 46,
-     "npc": "Theka the Martyr",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7273,
-     "level": 46,
-     "npc": "Gahz'rilla",
-     "zone": "Zulfarrak Dungeon"
-    },
-    {
-     "id": 7275,
-     "level": 47,
-     "npc": "Shadowpriest Sezz'ziz",
-     "zone": "Zulfarrak Dungeon"
-    }
-   ],
    "from": [
     "questie"
-   ]
-  },
-  "254120": {
-   "drops": [
-    {
-     "id": 1785,
-     "level": [
-      52,
-      54
-     ],
-     "npc": "Skeletal Terror",
-     "zone": "Western Plaguelands"
-    }
    ],
-   "from": [
-    "questie"
+   "world": [
+    1,
+    55
    ]
   },
-  "254122": {
+  "254128": {
    "drops": [
     {
-     "id": 7523,
+     "id": 5978,
      "level": [
       54,
       55
      ],
-     "npc": "Suffering Highborne",
-     "zone": "Winterspring"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "254126": {
-   "drops": [
-    {
-     "id": 7139,
-     "level": [
-      52,
-      53
-     ],
-     "npc": "Irontree Stomper",
-     "zone": "Felwood"
+     "npc": "Dreadmaul Warlock",
+     "zone": "Blasted Lands"
     }
    ],
    "from": [
@@ -6457,16 +5053,16 @@
     }
    ]
   },
-  "254138": {
+  "254136": {
    "drops": [
     {
-     "id": 1795,
+     "id": 7149,
      "level": [
       55,
       56
      ],
-     "npc": "Searing Ghoul",
-     "zone": "Western Plaguelands"
+     "npc": "Withered Protector",
+     "zone": "Felwood"
     }
    ],
    "from": [
@@ -6476,14 +5072,17 @@
   "254140": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 10417,
+     "level": [
+      60,
+      61
+     ],
      "npc": "Venom Belcher",
      "zone": "Stratholme"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "254681": {
@@ -6516,54 +5115,6 @@
     }
    ]
   },
-  "254684": {
-   "drops": [
-    {
-     "id": 4334,
-     "level": [
-      43,
-      44
-     ],
-     "npc": "Firemane Flamecaller",
-     "zone": "Dustwallow Marsh"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "254685": {
-   "drops": [
-    {
-     "id": 5856,
-     "level": [
-      43,
-      45
-     ],
-     "npc": "Glassweb Spider",
-     "zone": "Searing Gorge"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "254686": {
-   "drops": [
-    {
-     "id": 5333,
-     "level": [
-      44,
-      45
-     ],
-     "npc": "Hatecrest Serpent Guard",
-     "zone": "Feralas"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "255730": {
    "drops": [
     {
@@ -6590,22 +5141,6 @@
     }
    ]
   },
-  "264207": {
-   "drops": [
-    {
-     "id": 4281,
-     "level": [
-      29,
-      30
-     ],
-     "npc": "Scarlet Scout",
-     "zone": "Tirisfal Glades"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
   "264208": {
    "drops": [
     {
@@ -6621,39 +5156,7 @@
      "id": 275045,
      "level": null,
      "npc": "Dragonmaw Saboteur",
-     "zone": null
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "264210": {
-   "drops": [
-    {
-     "id": 1094,
-     "level": [
-      34,
-      35
-     ],
-     "npc": "Venture Co. Miner",
-     "zone": "Stranglethorn Vale"
-    }
-   ],
-   "from": [
-    "questie"
-   ]
-  },
-  "264212": {
-   "drops": [
-    {
-     "id": 2570,
-     "level": [
-      38,
-      39
-     ],
-     "npc": "Boulderfist Shaman",
-     "zone": "Arathi Highlands"
+     "zone": "Excavation Site Wetlands Dungeon"
     }
    ],
    "from": [
@@ -6692,32 +5195,96 @@
     "questie"
    ]
   },
-  "264218": {
+  "264223": {
    "drops": [
     {
-     "id": 2656,
+     "id": 7037,
      "level": [
-      47,
-      48
+      53,
+      55
      ],
-     "npc": "Jade Ooze",
-     "zone": "The Hinterlands"
+     "npc": "Thaurissan Firewalker",
+     "zone": "Burning Steppes"
     }
    ],
    "from": [
     "questie"
    ]
   },
-  "264224": {
+  "264225": {
    "drops": [
     {
-     "id": 7033,
+     "id": 7372,
      "level": [
-      50,
-      51
+      57,
+      58
      ],
-     "npc": "Firegut Ogre",
-     "zone": "Burning Steppes"
+     "npc": "Deadwind Warlock",
+     "zone": "Deadwind Pass"
+    }
+   ],
+   "from": [
+    "questie"
+   ]
+  },
+  "264226": {
+   "drops": [
+    {
+     "id": 8527,
+     "level": [
+      57,
+      58
+     ],
+     "npc": "Scourge Guard",
+     "zone": "Eastern Plaguelands"
+    }
+   ],
+   "from": [
+    "questie"
+   ]
+  },
+  "264227": {
+   "drops": [
+    {
+     "id": 8545,
+     "level": [
+      59,
+      60
+     ],
+     "npc": "Abomination",
+     "zone": "Eastern Plaguelands"
+    }
+   ],
+   "from": [
+    "questie"
+   ]
+  },
+  "264229": {
+   "drops": [
+    {
+     "id": 10498,
+     "level": [
+      58,
+      60
+     ],
+     "npc": "Spectral Tutor",
+     "zone": "Scholomance"
+    }
+   ],
+   "from": [
+    "questie"
+   ]
+  },
+  "264230": {
+   "drops": [
+    {
+     "id": 10426,
+     "level": [
+      59,
+      60
+     ],
+     "npc": "Crimson Inquisitor",
+     "zone": "Stratholme"
     }
    ],
    "from": [
@@ -6836,14 +5403,14 @@
   "273101": {
    "drops": [
     {
-     "id": 258966,
+     "chance": null,
      "level": null,
      "npc": "Slavecrusher Grox",
-     "zone": null
+     "zone": "Krol'dok Stronghold"
     }
    ],
    "from": [
-    "questie"
+    "fc-dungeons"
    ]
   },
   "273102": {
@@ -6900,27 +5467,27 @@
   "273112": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 10508,
+     "level": 62,
      "npc": "Ras Frostwhisper",
      "zone": "Scholomance"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "273113": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 8983,
+     "level": 57,
      "npc": "Golem Lord Argelmach",
-     "zone": "Blackrock Depths"
+     "zone": null
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "273115": {
@@ -6939,53 +5506,53 @@
   "273116": {
    "drops": [
     {
-     "chance": null,
+     "id": 261809,
      "level": null,
      "npc": "Nanaya",
-     "zone": "The Shaper's Terrace"
+     "zone": null
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "273117": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 11058,
+     "level": 61,
      "npc": "Ezra Grimm",
      "zone": "Stratholme"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "273118": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 11261,
+     "level": 60,
      "npc": "Doctor Theolen Krastinov",
      "zone": "Scholomance"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "273121": {
    "drops": [
     {
-     "chance": null,
+     "id": 10432,
      "level": 60,
      "npc": "Vectus",
      "zone": "Scholomance"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "273122": {
@@ -7004,14 +5571,14 @@
   "273124": {
    "drops": [
     {
-     "chance": null,
-     "level": null,
+     "id": 10436,
+     "level": 59,
      "npc": "Baroness Anastari",
      "zone": "Stratholme"
     }
    ],
    "from": [
-    "wowhead"
+    "questie"
    ]
   },
   "274049": {
@@ -7051,6 +5618,23 @@
     }
    ]
   },
+  "274491": {
+   "from": [
+    "questie"
+   ],
+   "vendors": [
+    {
+     "npc": "Gorhak",
+     "side": "",
+     "zone": "Desolace"
+    },
+    {
+     "npc": "Molkar",
+     "side": "",
+     "zone": "Desolace"
+    }
+   ]
+  },
   "274972": {
    "adds": true,
    "from": [
@@ -7079,157 +5663,13 @@
     }
    ]
   },
-  "275580": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Mishta",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275581": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Mishta",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275582": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Mishta",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275583": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Mishta",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275584": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Mishta",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275585": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Mishta",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275598": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Vargus",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275599": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Vargus",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275600": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Vargus",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275601": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Vargus",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275602": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Vargus",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
-  "275603": {
-   "from": [
-    "questie"
-   ],
-   "vendors": [
-    {
-     "npc": "Vargus",
-     "side": "",
-     "zone": "Silithus"
-    }
-   ]
-  },
   "285289": {
    "cost": {
     "amount": 30,
     "currency": "Merchant's Favor"
    },
    "from": [
-    "wowhead"
+    "questie"
    ],
    "vendors": [
     {

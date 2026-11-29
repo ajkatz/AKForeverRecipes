@@ -200,7 +200,9 @@ function Mock.install(options)
         for _, line in ipairs(which.__lines) do texts[#texts + 1] = line.text end
         return table.concat(texts, " | "), which.__lines
     end
-    global("GetRealmName", function() return "Classic Beta PvE" end)
+    -- options.noRealm: the client names no realm (seen on Forever from 2026-11-23: a surname, no realm)
+    if options.noRealm then state.realm = nil end
+    global("GetRealmName", function() return state.realm and "Classic Beta PvE" or "" end)
     global("InCombatLockdown", function() return state.combat == true end)
 
     global("UnitName", function(token)

@@ -82,12 +82,12 @@
  },
  {
   "prof": "blacksmithing",
-  "item": 251445,
-  "name": "Plans: Blessed Plate Helm",
-  "learn": 275,
-  "new": true,
+  "item": 7994,
+  "name": "Plans: Orcish War Leggings",
+  "learn": 205,
+  "new": false,
   "bind": "pickup",
-  "in_questie": true
+  "in_questie": false
  },
  {
   "prof": "blacksmithing",
@@ -211,15 +211,6 @@
   "item": 249519,
   "name": "Formula: Frozen Heart of the Mountain",
   "learn": 265,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "enchanting",
-  "item": 249522,
-  "name": "Formula: Greater Eternal Wand",
-  "learn": 275,
   "new": true,
   "bind": "pickup",
   "in_questie": true
@@ -388,33 +379,6 @@
  },
  {
   "prof": "engineering",
-  "item": 264223,
-  "name": "Schematic: SAF-T Tube",
-  "learn": 275,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
-  "item": 264225,
-  "name": "Schematic: EZ-Thro Shell",
-  "learn": 285,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
-  "item": 264226,
-  "name": "Schematic: EZ-Thro Thorium Grenade",
-  "learn": 285,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
   "item": 279322,
   "name": "Schematic: Hyper Deluxe Sniper Rifle Mk XVII",
   "learn": 300,
@@ -451,24 +415,6 @@
  },
  {
   "prof": "engineering",
-  "item": 264227,
-  "name": "Schematic: EZ-Thro Dark Bomb",
-  "learn": 300,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
-  "item": 264229,
-  "name": "Schematic: EZ-Thro Field Transporter: Gadgetzan",
-  "learn": 300,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
   "item": 264239,
   "name": "Schematic: EZ-Thro Magnetic Displacer",
   "learn": 300,
@@ -492,15 +438,6 @@
   "learn": 300,
   "new": true,
   "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
-  "item": 264230,
-  "name": "Schematic: SAF-T Emergency Ripper: Everlook",
-  "learn": 300,
-  "new": true,
-  "bind": "none",
   "in_questie": true
  },
  {
@@ -529,15 +466,6 @@
   "new": false,
   "bind": "none",
   "in_questie": false
- },
- {
-  "prof": "leatherworking",
-  "item": 252917,
-  "name": "Pattern: Charged Scorpid Shoulders",
-  "learn": 250,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
  },
  {
   "prof": "leatherworking",
@@ -720,24 +648,6 @@
   "in_questie": true
  },
  {
-  "prof": "leatherworking",
-  "item": 252938,
-  "name": "Pattern: Blue Dragonscale Helm",
-  "learn": 300,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 252892,
-  "name": "Pattern: Dawn Armor",
-  "learn": 300,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
   "prof": "tailoring",
   "item": 253886,
   "name": "Pattern: Novice Arcanist's Sash",
@@ -784,36 +694,9 @@
  },
  {
   "prof": "tailoring",
-  "item": 254128,
-  "name": "Pattern: Ghostweave Mantle",
-  "learn": 250,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
   "item": 254130,
   "name": "Pattern: Ghostweave Boots",
   "learn": 255,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 254132,
-  "name": "Pattern: Earthenweave Cuffs",
-  "learn": 255,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 254136,
-  "name": "Pattern: Ghostweave Hood",
-  "learn": 260,
   "new": true,
   "bind": "none",
   "in_questie": true
@@ -883,44 +766,8 @@
  },
  {
   "prof": "cooking",
-  "item": 249884,
-  "name": "Recipe: Sage's Tea",
-  "learn": 250,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "cooking",
-  "item": 250183,
-  "name": "Recipe: Prehistoric Pulled Raptor",
-  "learn": 275,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "cooking",
-  "item": 250176,
-  "name": "Recipe: Savory Turtle Stew",
-  "learn": 275,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "cooking",
   "item": 250174,
   "name": "Recipe: Soaring Pamplona",
-  "learn": 275,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "cooking",
-  "item": 250177,
-  "name": "Recipe: Flank au Poivre",
   "learn": 275,
   "new": true,
   "bind": "pickup",
