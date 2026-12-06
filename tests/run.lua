@@ -245,6 +245,200 @@ scenario("a recipe once read as learned stays learned when the client stops answ
     check(ns.Known:Has(ns.cdb, "cooking"), "the profession was forgotten")
 end)
 
+------------------------------------------------------------------------
+-- A profession given up
+------------------------------------------------------------------------
+local RUNED_COPPER_ROD, MINOR_WIZARD_OIL, HANDSTITCHED_BOOTS = 7421, 25124, 2149 -- Enchanting x2, Leatherworking
+local ARCANITE, IRON_TO_GOLD, MOONCLOTH = 17187, 11479, 18560
+local GOZZY = { first = "Gozzy", last = "Gozbourne", faction = "Horde", guild = "Forever Friends",
+    roster = { { name = "Gozzy Gozbourne", online = true } } }
+local GOZZY_KEY = "Gozzy Gozbourne - ClassicBetaPvE"
+
+local function with(base, more)
+    local options = {}
+    for field, value in pairs(base) do options[field] = value end
+    for field, value in pairs(more or {}) do options[field] = value end
+    return options
+end
+
+-- the professions book of an enchanter and leatherworker who cooks; the trade skill call says 0/0, as it
+-- does at login on Forever
+local function enchanter(s)
+    s.skill = { level = 0, max = 0 }
+    s.book = { [1] = { name = "Enchanting", level = 300, max = 300, line = 333 },
+               [2] = { name = "Leatherworking", level = 265, max = 300, line = LEATHERWORKING },
+               [5] = { name = "Cooking", level = 300, max = 300, line = 185 } }
+    for _, spell in ipairs({ RUNED_COPPER_ROD, MINOR_WIZARD_OIL, HANDSTITCHED_BOOTS, WESTFALL_STEW }) do
+        s.learned[spell] = true
+    end
+end
+
+-- the same character after unlearning Enchanting: the book no longer lists it, its recipes left the spellbook
+local function gaveUpEnchanting(s)
+    enchanter(s)
+    s.book[1] = nil
+    s.learned[RUNED_COPPER_ROD], s.learned[MINOR_WIZARD_OIL] = nil, nil
+end
+
+scenario("a profession given up is forgotten (the user, 2026-12-05: \"my addon says 'gozzy gozbourne' has 300 enchanting - he is not an enchanter\"): once the professions book no longer lists it and none of its recipes is in the spellbook - seen at both of the login's passes - its skill and its recipes go, the other professions stay, and the guild is told the new list", function()
+    local ns = start(GOZZY, enchanter)
+    Mock.advance(10)
+    equal(table.concat(ns.Known:ProfessionsOf(ns.cdb), " "), "enchanting leatherworking cooking")
+    equal((ns.Known:Skill(ns.cdb, "enchanting")), 300)
+    check(ns.Known:IsLearned(RUNED_COPPER_ROD) and ns.Known:IsLearned(MINOR_WIZARD_OIL) and ns.Known:IsLearned(HANDSTITCHED_BOOTS))
+    check(not printed("no longer"), "nothing was given up")
+
+    -- Enchanting was taken to 300 for its Legacy point and unlearned; the next login
+    ns = start(with(GOZZY, { db = AKForeverRecipesDB }), gaveUpEnchanting)
+    equal(ns.characterKey, GOZZY_KEY)
+    check(ns.Known:Has(ns.cdb, "enchanting") and ns.Known:IsLearned(RUNED_COPPER_ROD), "one read is not enough: the client may still be loading")
+    check(ns.Known.absent.enchanting, "seen gone, and waiting for the second read")
+    Mock.advance(10)
+    equal(table.concat(ns.Known:ProfessionsOf(ns.cdb), " "), "leatherworking cooking")
+    equal(ns.Known:Skill(ns.cdb, "enchanting"), nil)
+    check(not ns.Known:IsLearned(RUNED_COPPER_ROD) and not ns.Known:IsLearned(MINOR_WIZARD_OIL), "its recipes are still listed as known")
+    check(ns.Known:IsLearned(HANDSTITCHED_BOOTS) and ns.Known:IsLearned(WESTFALL_STEW), "another profession's recipe went with it")
+    equal((ns.Known:Skill(ns.cdb, "leatherworking")), 265); equal((ns.Known:Skill(ns.cdb, "cooking")), 300)
+    equal(ns.Known:Count(ns.cdb), 2)
+    check(printed("Enchanting is no longer one of this character's professions - taken off the list with its 2 recipes."), table.concat(Mock.printed, "\n"))
+    equal(ns.Known.absent.enchanting, nil)
+    -- the guild hears of the character as it is now
+    Mock.advance(40)
+    local hellos = Mock.sentTexts("H")
+    local fp = hellos[#hellos]:match("^H;1;([^;]+);" .. GOZZY_KEY:gsub("%-", "%%-") .. "$")
+    check(fp, "no hello for the character after the change: " .. table.concat(hellos, " | "))
+    Mock.hear("Q;" .. fp .. ";" .. GOZZY_KEY, "Thrall Smith")
+    Mock.advance(30)
+    local dumps = Mock.sentTexts("D")
+    equal(dumps[#dumps - 1], "D;" .. fp .. ";1;2;" .. GOZZY_KEY .. ";H,leatherworking:265:300,cooking:300:300", table.concat(dumps, "\n"))
+    check(not dumps[#dumps]:find(ns.Guild.pack4(RUNED_COPPER_ROD), 1, true), "an enchanting recipe is still sent")
+    -- the report says what was done
+    Mock.slash("diag")
+    local told = AKForeverRecipesDB.diag.known
+    equal(told.dropped[1].prof, "enchanting"); equal(told.dropped[1].recipes, 2); equal(told.dropped[1].skill, 300)
+    equal(told.lastScan.dropped[1], "enchanting", "the pass that did it says so - the login's second, and the last")
+    equal(told.scans, 2, "no pass beyond the login's two")
+    equal(#Mock.errors, 0)
+
+    -- it stays gone, and nothing is said again
+    ns = start(with(GOZZY, { db = AKForeverRecipesDB }), gaveUpEnchanting)
+    Mock.advance(10)
+    check(not ns.Known:Has(ns.cdb, "enchanting") and not printed("no longer"))
+    -- learned anew, it is the character's again from the first read
+    ns = start(with(GOZZY, { db = AKForeverRecipesDB }), function(s)
+        gaveUpEnchanting(s)
+        s.book[1] = { name = "Enchanting", level = 1, max = 75, line = 333 }
+        s.learned[RUNED_COPPER_ROD] = true
+    end)
+    equal((ns.Known:Skill(ns.cdb, "enchanting")), 1)
+    check(ns.Known:IsLearned(RUNED_COPPER_ROD) and not ns.Known:IsLearned(MINOR_WIZARD_OIL))
+end)
+
+scenario("a profession is only given up when the client plainly says so: a client that lists no profession at all, a spellbook that still holds one of its recipes, a spellbook that will not answer, or a single read change nothing; unlearned while playing, it goes a few seconds later", function()
+    local function again(prepare)
+        local base = start(GOZZY, enchanter)
+        Mock.advance(10)
+        local ns, state = start(with(GOZZY, { db = AKForeverRecipesDB }), prepare)
+        Mock.advance(20)
+        return ns, state
+    end
+    local function kept(ns, why)
+        check(ns.Known:Has(ns.cdb, "enchanting") and ns.Known:IsLearned(RUNED_COPPER_ROD) and ns.Known:Skill(ns.cdb, "enchanting") == 300, why)
+        check(not printed("no longer"), why)
+    end
+    -- neither the book nor the skill window lists anything: silence proves nothing
+    kept(again(function(s)
+        gaveUpEnchanting(s)
+        s.book = nil
+    end), "a client that lists no profession emptied the book")
+    -- the book answers with secrets
+    kept(again(function(s)
+        gaveUpEnchanting(s)
+        s.book = { secret = true }
+    end), "a secret book emptied the book")
+    -- the book leaves it out (a slot not loaded yet) while the spellbook still holds one of its recipes
+    kept(again(function(s)
+        gaveUpEnchanting(s)
+        s.learned[MINOR_WIZARD_OIL] = true
+    end), "a recipe still known, and the profession was dropped")
+    -- the spellbook will not say: nothing is known of the recipes either way
+    kept(again(function(s)
+        gaveUpEnchanting(s)
+        s.spellMode = "secret"
+    end), "an unanswering spellbook was read as 'none known'")
+    -- the skill window lists it where the book does not
+    kept(again(function(s)
+        gaveUpEnchanting(s)
+        s.skillWindow = { { name = "Enchanting", rank = 300, max = 300, line = 333 } }
+        s.learned[RUNED_COPPER_ROD] = true
+    end), "named by the skill window, and dropped")
+    -- the skill window alone lists the character's skills, Enchanting not among them: that counts as the book does
+    local ns = again(function(s)
+        gaveUpEnchanting(s)
+        s.book = nil
+        s.skillWindow = { { name = "Leatherworking", rank = 265, max = 300, line = LEATHERWORKING }, { name = "Swords", rank = 300, max = 300, line = 43 } }
+    end)
+    check(not ns.Known:Has(ns.cdb, "enchanting") and ns.Known:Has(ns.cdb, "leatherworking"), "the skill window's list was not believed")
+
+    -- seen gone at the first pass, named again at the second: the count starts afresh
+    local state
+    start(GOZZY, enchanter)
+    Mock.advance(10)
+    ns, state = start(with(GOZZY, { db = AKForeverRecipesDB }), gaveUpEnchanting)
+    check(ns.Known.absent.enchanting)
+    local atLogin = ns.Known.scans
+    enchanter(state) -- the book had not finished loading
+    Mock.advance(10)
+    kept(ns, "a book that was still loading at the first pass")
+    equal(ns.Known.absent.enchanting, nil)
+    equal(ns.Known.scans, atLogin + 1, "the login's second pass settled it: no further look")
+    -- unlearned while playing: the game says the skills changed
+    local passes = ns.Known.scans
+    gaveUpEnchanting(state)
+    Mock.fire("SKILL_LINES_CHANGED"); Mock.advance(1)
+    kept(ns, "dropped at the first sighting")
+    Mock.fire("SKILL_LINES_CHANGED"); Mock.advance(1)
+    kept(ns, "two reads a second apart are one sighting")
+    Mock.advance(6) -- no further event: the addon looks once more by itself
+    check(not ns.Known:Has(ns.cdb, "enchanting") and not ns.Known:IsLearned(RUNED_COPPER_ROD), "never looked again")
+    check(printed("Enchanting is no longer one of this character's professions"))
+    equal(ns.Known.scans, passes + 3, "two passes for the events, one more look - and no pass after that")
+    Mock.advance(30)
+    equal(ns.Known.scans, passes + 3)
+    equal(#Mock.errors, 0)
+end)
+
+scenario("a profession given up takes its cooldowns along: an alchemist no more has no Transmute row; the other profession's cooldown stays", function()
+    local db = { schema = 2, chars = { ["Purr Gola - ClassicBetaPvE"] = {
+        learned = { [ARCANITE] = 1, [IRON_TO_GOLD] = 1, [MOONCLOTH] = 1 },
+        skills = { alchemy = { skill = 300, max = 300 }, tailoring = { skill = 300, max = 300 } },
+        profs = { alchemy = true, tailoring = true }, side = "A", options = {},
+        cooldowns = { transmute = { ready = 5, at = 5 }, s11479 = { ready = 5, at = 5 }, s18560 = { ready = 5, at = 5 } } } } }
+    local ns = start({ db = db }, function(s)
+        s.skill = { level = 0, max = 0 }
+        s.book = { [1] = { name = "Tailoring", level = 300, max = 300, line = TAILORING },
+                   [2] = { name = "Leatherworking", level = 1, max = 75, line = LEATHERWORKING } }
+        s.learned[MOONCLOTH] = true
+    end)
+    local names = function()
+        local list = {}
+        for _, row in ipairs(ns.Cooldowns:List()) do list[#list + 1] = row.name end
+        table.sort(list)
+        return table.concat(list, ", ")
+    end
+    equal(names(), "Mooncloth, Transmute, Transmute: Iron to Gold", "the first pass leaves everything")
+    Mock.advance(10)
+    check(printed("Alchemy is no longer one of this character's professions - taken off the list with its 2 recipes."), table.concat(Mock.printed, "\n"))
+    local saved = ns.cdb.cooldowns
+    equal(saved.transmute, nil); equal(saved.s11479, nil)
+    check(saved.s18560, "Mooncloth is a tailor's")
+    equal(saved.s18560.ready, 5, "Mooncloth's reading was thrown away and taken anew")
+    equal(names(), "Mooncloth")
+    equal(table.concat(ns.Known:ProfessionsOf(ns.cdb), " "), "leatherworking tailoring")
+    check(ns.Known:IsLearned(MOONCLOTH) and not ns.Known:IsLearned(ARCANITE))
+    equal(#Mock.errors, 0)
+end)
+
 scenario("learning a recipe is heard at once and the open window follows", function()
     local ns = start(nil, function(state)
         state.skill = { level = 100, max = 150 }

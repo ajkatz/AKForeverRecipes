@@ -150,6 +150,11 @@ function Known:ReadSkills()
     local book, window = readBook(), readSkillWindow()
     local fn = C_TradeSkillUI and C_TradeSkillUI.GetProfessionInfoBySkillLineID
     local answered = 0
+    -- what this read says of who the character is: listed = the book or the skill window gave its list
+    -- (the trade skill call alone says 0 for a profession held and for one never learned alike),
+    -- named[profession] = some way gave a skill above zero for it
+    local seen = { listed = (book or window) and true or false, named = {} }
+    Known.skillSeen = seen
     for _, key in ipairs(Lookup.Professions()) do
         local meta = Lookup.Profession(key)
         local raw = { line = meta.line }
@@ -177,6 +182,7 @@ function Known:ReadSkills()
                 -- a way that names no cap leaves the cap read before
                 ns.cdb.skills[key] = { skill = read.skill, max = read.max or (type(before) == "table" and before.max) or nil }
                 ns.cdb.profs[key] = true
+                seen.named[key] = true
                 raw.how, raw.skill, raw.max = way[1], read.skill, read.max or "?"
                 break
             end
@@ -373,11 +379,101 @@ local function markLearned(recipe, how)
     return true
 end
 
+------------------------------------------------------------------------
+-- A profession given up
+------------------------------------------------------------------------
+-- The user, 2026-12-05: "my addon says 'gozzy gozbourne' has 300 enchanting - he is not an enchanter".
+-- That guildmate's own client had told the guild so: a profession once read stayed the character's for
+-- good, with its skill and every recipe, after the character unlearned it. On Forever that is common - a
+-- tradeskill taken to 150 / 225 / 300 is a Legacy point each, so professions are levelled and dropped
+-- (another guildmate was stored with four of them: Alchemy, Enchanting, Leatherworking, Tailoring).
+--
+-- A profession is gone when the client plainly says so, twice, at least ABSENT_WAIT seconds apart:
+--   * the professions book or the skill window gave its list, and no way names the profession in it
+--     (a client that lists nothing proves nothing: silence must not empty the book), and
+--   * the spellbook answered for its recipes, and not one of them is known.
+-- Then its skill, its recipes and its cooldowns leave the character - and with them what the guild and
+-- friends are told. A read that names it again in between starts the count afresh.
+local ABSENT_WAIT = 3   -- seconds between the two reads (the login's two passes are 5 apart)
+local ABSENT_LOOK = 6   -- a first sighting asks for one more pass this much later - after the login's own
+                        -- second pass, which settles a sighting at login and leaves this one nothing to do
+Known.absent = {}       -- [profession key] = when it was first seen gone (the session's clock)
+Known.dropped = {}      -- what was forgotten this session, for /akr diag
+
+local function uptime()
+    return type(GetTime) == "function" and GetTime() or now()
+end
+
+local function forget(key)
+    local cdb = ns.cdb
+    local recipes = 0
+    for _, recipe in ipairs(Lookup.Recipes(key)) do
+        if recipe.prof == key and cdb.learned[recipe.spell] ~= nil then
+            cdb.learned[recipe.spell] = nil
+            recipes = recipes + 1
+        end
+    end
+    local skill = type(cdb.skills[key]) == "table" and cdb.skills[key].skill or nil
+    cdb.profs[key], cdb.skills[key] = nil, nil
+    -- its cooldowns: a transmute's row would say "ready" for good on somebody who is no alchemist now
+    -- (an item's cooldown - the Salt Shaker - goes by who owns the item, a Legacy perk's by the perk)
+    local cooldowns = 0
+    if type(cdb.cooldowns) == "table" then
+        for _, group in ipairs(ns.CooldownData and ns.CooldownData.groups or {}) do
+            if group.prof == key and group.spells and not group.item and not group.legacy and cdb.cooldowns[group.key] ~= nil then
+                cdb.cooldowns[group.key] = nil
+                cooldowns = cooldowns + 1
+            end
+        end
+    end
+    local entry = { prof = key, skill = skill, recipes = recipes, cooldowns = cooldowns }
+    Known.dropped[#Known.dropped + 1] = entry
+    ns:Log("dropped", entry)
+    ns:Print(Lookup.ProfessionName(key) .. " is no longer one of this character's professions - taken off the list"
+        .. (recipes > 0 and (" with its " .. recipes .. (recipes == 1 and " recipe" or " recipes")) or "") .. ".")
+    if cooldowns > 0 then
+        ns:Fire("COOLDOWNS_CHANGED")
+    end
+    return entry
+end
+
+-- after a pass: which of the character's professions the client no longer has; gives back the ones
+-- forgotten now, or nil
+function Known:Dropped(scan)
+    local seen = Known.skillSeen
+    local forgotten, noted
+    for _, key in ipairs(Lookup.Professions()) do
+        local counts = scan.byProf[key]
+        local gone = ns.cdb.profs[key] and seen and seen.listed and not seen.named[key]
+            and counts and counts.spellAnswered > 0 and counts.known == 0
+        if not gone then
+            Known.absent[key] = nil
+        elseif not Known.absent[key] then
+            Known.absent[key] = uptime()
+            noted = true
+        elseif uptime() - Known.absent[key] >= ABSENT_WAIT then
+            Known.absent[key] = nil
+            forgotten = forgotten or {}
+            forgotten[#forgotten + 1] = forget(key).prof
+        end
+    end
+    if noted and not Known.absentLook and C_Timer and type(C_Timer.After) == "function" then
+        Known.absentLook = true
+        C_Timer.After(ABSENT_LOOK, function()
+            Known.absentLook = nil
+            if next(Known.absent) ~= nil then -- (the login's second pass may have settled it already)
+                ns.SafeCall(Known.Scan, Known)
+            end
+        end)
+    end
+    return forgotten
+end
+
 -- One pass over the character's professions. everything = true: over every profession (Refresh; or the
 -- client said nothing about the skill lines, so nobody knows which professions there are).
 function Known:Scan(everything)
     Known.pending = nil
-    local scan = { at = now(), recipes = 0, infoAnswered = 0, infoLearned = 0, spellAnswered = 0, spellLearned = 0, new = 0, professions = {} }
+    local scan = { at = now(), recipes = 0, infoAnswered = 0, infoLearned = 0, spellAnswered = 0, spellLearned = 0, new = 0, professions = {}, byProf = {} }
     self:ReadSide()
     scan.skillLines = self:ReadSkills()
     if everything == "auto" then
@@ -388,6 +484,8 @@ function Known:Scan(everything)
     for _, key in ipairs(Lookup.Professions()) do
         if everything or ns.cdb.profs[key] then
             scan.professions[#scan.professions + 1] = key
+            local counts = { spellAnswered = 0, known = 0 }
+            scan.byProf[key] = counts
             for _, recipe in ipairs(Lookup.Recipes(key)) do
                 scan.recipes = scan.recipes + 1
                 local byInfo, bySpell = askRecipeInfo(recipe.spell), askSpellKnown(recipe.spell)
@@ -397,7 +495,11 @@ function Known:Scan(everything)
                 end
                 if bySpell ~= nil then
                     scan.spellAnswered = scan.spellAnswered + 1
+                    counts.spellAnswered = counts.spellAnswered + 1
                     if bySpell then scan.spellLearned = scan.spellLearned + 1 end
+                end
+                if byInfo or bySpell then
+                    counts.known = counts.known + 1
                 end
                 if (byInfo or bySpell) and markLearned(recipe, byInfo and "info" or "spell") then
                     scan.new = scan.new + 1
@@ -405,6 +507,7 @@ function Known:Scan(everything)
             end
         end
     end
+    scan.dropped = self:Dropped(scan)
     ns.cdb.scannedAt = scan.at
     scan.total = Known:Count(ns.cdb)
     Known.lastScan = scan
@@ -646,6 +749,9 @@ function Known:Describe()
         rep = { raw = Known.repRaw, reads = Known.repReads },
         lastScan = Known.lastScan, scans = Known.scans or 0, skillRaw = Known.skillRaw, merchantReads = Known.merchantReads,
         heardLearned = Known.heardLearned, chars = chars,
+        -- a profession given up: what the last read listed, which are seen gone and waiting for the
+        -- second read, and what was forgotten this session
+        skillSeen = Known.skillSeen, absent = Known.absent, dropped = Known.dropped,
         trainerReads = Known.trainerReads, trainerPrices = Known.trainerPrices,
     }
 end

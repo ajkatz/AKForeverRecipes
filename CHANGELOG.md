@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.2 - 2026-12-05
+
+- **A profession you gave up is forgotten.** A profession once seen stayed the character's for good - its
+  skill and every recipe - after it was unlearned, and that is what the guild and friends were told too:
+  a guildmate who took Enchanting to 300 and dropped it was still listed as an enchanter with 300. Now,
+  once the game's own list of the character's professions no longer names it and none of its recipes is
+  in the spellbook - seen twice, a few seconds apart - the profession goes: its tab, its skill, its
+  recipes, its cooldown rows, and the guild's and friends' copy the next time they hear from you. One
+  line in chat says so. A client that lists no professions at all changes nothing, as before.
+  *What others see of you is fixed by your own copy of the addon: a guildmate's dropped profession goes
+  once they have this version. Not yet checked in the game.*
+
 ## 0.5.1 - 2026-11-29
 
 - **Dedicated Study is a cooldown too.** The Legacy tree's perk - a skill point in your lowest profession
