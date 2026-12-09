@@ -2477,14 +2477,14 @@ local ME_A, ME_B = "Purr Gola - ClassicBetaPvE", "Thrall Smith - ClassicBetaPvE"
 
 -- Purr Gola's client: a cook (Westfall Stew, Charred Wolf Meat) with a blacksmith alt; everything it says at
 -- login and when asked for both characters. Gives back the texts it sent.
-local function guildmateA(extra)
+local function guildmateA(extra, level)
     local db = { schema = 2, chars = { ["Purr Smith - ClassicBetaPvE"] = {
         learned = { [SHARPENING_STONE] = 1 }, skills = { blacksmithing = { skill = 90, max = 150 } }, profs = { blacksmithing = true }, side = "A", options = {} } } }
     local ns = start({ guild = GUILD, db = db, roster = { { name = "Purr Gola", online = true } } }, function(state)
         state.learned[WESTFALL_STEW] = true
         state.learned[CHARRED_WOLF] = true
         for _, spell in ipairs(extra or {}) do state.learned[spell] = true end
-        state.skill = { level = 120, max = 150 }
+        state.skill = { level = level or 120, max = 150 }
     end)
     Mock.advance(10)
     local hellos = Mock.sentTexts("H")
@@ -2588,6 +2588,227 @@ scenario("guild: more than three who know it - the card says how many, the opene
     ns.Window.open = {}
     ns.Window:Render()
     check(Mock.plain(cardNamed(ns, "Westfall Stew").guild):find("^Guild: %a+ %a+, %a+ %a+, %a+ %a+$"), Mock.plain(cardNamed(ns, "Westfall Stew").guild))
+end)
+
+------------------------------------------------------------------------
+-- "Wrong?": a guildmate's profession this account does not believe
+------------------------------------------------------------------------
+local function dumps(sent, hear, from)
+    for _, text in ipairs(sent) do
+        if text:sub(1, 2) == "D;" then hear(text, from or "Purr Gola") end
+    end
+end
+
+-- Thrall Smith, who has heard Purr Gola's cook and blacksmith alt
+local function heardGuildmate()
+    local sentA = guildmateA()
+    local ns = guildmateB()
+    Mock.advance(10)
+    dumps(sentA, Mock.hear)
+    ns.Lookup.BuildAll()
+    return ns
+end
+
+local function who(ns, spell)
+    return ns.Guild:Who(ns.Lookup.BySpell(spell))
+end
+
+-- the line of an opened card that starts with these words (its indent aside), and the button the card's
+-- frame has on that line
+local function lineOf(ns, cardName, words)
+    local card, index = cardNamed(ns, cardName)
+    for at, d in ipairs(card.details or {}) do
+        if (Mock.plain(d.text):gsub("^%s+", "")):find(words, 1, true) == 1 then
+            return d, Mock.cards()[index].frame.details[at].button
+        end
+    end
+    return nil
+end
+
+-- every line of the opened card shows a button exactly when it has something to press
+local function buttonsMatch(ns, cardName)
+    local card, index = cardNamed(ns, cardName)
+    local frame = Mock.cards()[index].frame
+    for at, d in ipairs(card.details) do
+        local button = frame.details[at].button
+        local showing = button ~= nil and button:IsShown()
+        if showing ~= (d.press ~= nil) then
+            return false, Mock.plain(d.text)
+        end
+    end
+    for at = #card.details + 1, #frame.details do
+        local button = frame.details[at].button
+        if button and button:IsShown() then
+            return false, "a line no longer used: " .. at
+        end
+    end
+    return true
+end
+
+scenario("guild: 'Wrong?' on a guildmate's line takes that profession of theirs off this account's lists - every recipe of it, across logins and their later hellos, told to nobody; 'Show' brings it back (the user, 2026-12-05: a guildmate who is no enchanter, still listed with Enchanting 300 by their own copy)", function()
+    local grown = guildmateA({ CRISPY_BAT_WING }) -- the same cook later: a recipe more, the skill the same
+    local ns = heardGuildmate()
+    ns.Window:Show()
+    cardNamed(ns, "Westfall Stew").click()
+    local line, button = lineOf(ns, "Westfall Stew", "Purr Gola")
+    equal(line.button, "Wrong?"); check(type(line.press) == "function")
+    check(button and button:IsShown(), "the guildmate's line has its button"); equal(button:GetText(), "Wrong?")
+    local head = lineOf(ns, "Westfall Stew", "In your guild (1):")
+    check(head and head.press == nil, "the heading has none")
+    check(buttonsMatch(ns, "Westfall Stew"))
+    -- the mouse over it says what it does
+    button:Enter()
+    equal(ns.Window.tooltip:GetText(), "Not a profession of theirs?")
+    check(has(ns.Window.tooltip.__lines, "Takes Purr Gola's Cooking off your lists - on your screen only"), table.concat(ns.Window.tooltip.__lines, "\n"))
+    button:Leave()
+    check(not ns.Window.tooltip:IsShown())
+
+    Mock.sent = {}
+    button:Click()
+    equal(#who(ns, WESTFALL_STEW), 0, "not listed for the recipe")
+    equal(#who(ns, CHARRED_WOLF), 0, "nor for any other of that profession")
+    equal(#who(ns, SHARPENING_STONE), 1, "their blacksmith is as it was")
+    local _, wrong = who(ns, WESTFALL_STEW)
+    equal(#wrong, 1); equal(wrong[1].name, "Purr Gola"); equal(wrong[1].skill, 120)
+    equal(AKForeverRecipesDB.wrong[ME_A].cooking.skill, 120)
+    check(printed("Purr Gola's Cooking is off your lists - on your screen only"), table.concat(Mock.printed, "\n"))
+    Mock.advance(30)
+    equal(#Mock.sent, 0, "nobody is told")
+    -- the card: no Guild tag, no guild line; opened, the mark and the way back
+    local stew = cardNamed(ns, "Westfall Stew")
+    equal(stew.guild, nil); check(not Mock.plain(stew.tags):find("Guild", 1, true), Mock.plain(stew.tags))
+    local rows = Mock.rows()
+    check(not has(rows, "In your guild"), table.concat(rows, "\n"))
+    check(has(rows, "Marked wrong, not listed: Purr Gola  Cooking 120"), table.concat(rows, "\n"))
+    line, button = lineOf(ns, "Westfall Stew", "Marked wrong, not listed: Purr Gola")
+    equal(line.button, "Show"); equal(button:GetText(), "Show"); check(button:IsShown())
+    check(buttonsMatch(ns, "Westfall Stew"))
+    equal(ns.Guild:Describe().wrong, 1)
+
+    -- a login later, and the cook with a recipe more at the same skill: still not listed
+    local saved = AKForeverRecipesDB
+    ns = start({ first = "Thrall", last = "Smith", guild = GUILD, db = saved, roster = { { name = "Thrall Smith", online = true }, { name = "Purr Gola", online = true } } })
+    Mock.fire("GUILD_ROSTER_UPDATE")
+    ns.Lookup.BuildAll()
+    equal(#who(ns, SHARPENING_STONE), 1, "the guild is remembered")
+    equal(#who(ns, WESTFALL_STEW), 0, "and so is the mark")
+    dumps(grown, Mock.hear)
+    equal(ns.Guild.stats.taken, 1, "the cook's new copy is taken")
+    equal(#who(ns, CRISPY_BAT_WING), 0, "a recipe more at the same skill: the mark holds")
+    equal(#who(ns, WESTFALL_STEW), 0)
+    equal(AKForeverRecipesDB.wrong[ME_A].cooking.skill, 120)
+
+    -- Show: back on the lists, the mark gone
+    ns.Window:Show()
+    cardNamed(ns, "Westfall Stew").click()
+    line, button = lineOf(ns, "Westfall Stew", "Marked wrong, not listed: Purr Gola")
+    button:Enter()
+    equal(ns.Window.tooltip:GetText(), "Theirs after all?")
+    button:Click()
+    equal(#who(ns, WESTFALL_STEW), 1); equal(#who(ns, CRISPY_BAT_WING), 1)
+    equal(AKForeverRecipesDB.wrong, nil, "no empty table left behind")
+    rows = Mock.rows()
+    check(has(rows, "In your guild (1):") and not has(rows, "Marked wrong"), table.concat(rows, "\n"))
+    check(printed("Purr Gola's Cooking is listed again."), table.concat(Mock.printed, "\n"))
+    check(buttonsMatch(ns, "Westfall Stew"))
+    equal(Mock.plain(cardNamed(ns, "Westfall Stew").guild), "Guild: Purr Gola")
+    equal(#Mock.errors, 0)
+end)
+
+scenario("guild: a mark holds while the guildmate names the profession at that skill - a skill that moved is a profession in use, one no longer named needs no mark; '/akr wrong' lists the marks, '/akr wrong clear' drops them all", function()
+    local risen = guildmateA(nil, 121) -- the cook one point on
+    local ns = heardGuildmate()
+    local Guild = ns.Guild
+    -- the functions themselves: nothing to mark is nothing done
+    equal(Guild.MarkWrong(nil, "cooking", 120), false); equal(Guild.MarkWrong(ME_A, nil, 120), false)
+    equal(Guild.UnmarkWrong(ME_A, "cooking"), false, "nothing marked: nothing to take back")
+    equal(Guild.UnmarkWrong(nil, nil), false)
+    equal(AKForeverRecipesDB.wrong, nil, "no table before the first mark")
+    equal(Guild.MarkedWrong(ME_A, "cooking", Guild:Store()[ME_A]), false)
+    equal(#Guild.WrongList(), 0)
+    Mock.slash("wrong")
+    check(printed("nothing is marked wrong"), table.concat(Mock.printed, "\n"))
+
+    equal(Guild.MarkWrong(ME_A, "cooking", 120), true)
+    equal(Guild.MarkWrong(ME_A, "cooking", 120), false, "marked already")
+    equal(Guild.MarkedWrong(ME_A, "cooking", Guild:Store()[ME_A]), true)
+    equal(Guild.MarkedWrong(ME_A, "blacksmithing", Guild:Store()[ME_A]), false, "one profession, not the character")
+    equal(#who(ns, WESTFALL_STEW), 0)
+    -- the skill moved: the new copy ends the mark the moment it is taken
+    dumps(risen, Mock.hear)
+    equal(AKForeverRecipesDB.wrong, nil, "121 where 120 was marked: in use, the mark is gone - and the table with it")
+    local people = who(ns, WESTFALL_STEW)
+    equal(#people, 1); equal(people[1].skill, 121)
+
+    -- no longer named at all (their copy forgot the profession): no mark left to catch a later return
+    equal(Guild.MarkWrong(ME_A, "cooking", 121), true)
+    local W = Guild.wire
+    local meta = "A"
+    Mock.hear("D;" .. W.fingerprint({}, meta) .. ";1;1;" .. ME_A .. ";" .. meta, "Purr Gola")
+    equal(next(Guild:Store()[ME_A].skills), nil, "the copy without a profession is taken")
+    equal(AKForeverRecipesDB.wrong, nil)
+    -- recipes still listed under a profession the copy stopped naming (no skill): asked for, the mark ends
+    local smith = "Purr Smith - ClassicBetaPvE"
+    equal(Guild.MarkWrong(smith, "blacksmithing", 90), true)
+    equal(#who(ns, SHARPENING_STONE), 0)
+    Guild:Store()[smith].skills.blacksmithing = nil
+    people = who(ns, SHARPENING_STONE)
+    equal(#people, 1, "listed again"); equal(people[1].skill, nil)
+    equal(AKForeverRecipesDB.wrong, nil)
+    -- and marked without a skill, it holds while there is none
+    equal(Guild.MarkWrong(smith, "blacksmithing", nil), true)
+    equal(#who(ns, SHARPENING_STONE), 0)
+    equal(AKForeverRecipesDB.wrong[smith].blacksmithing.skill, false)
+
+    -- the list in chat, and all of them back at once
+    Mock.printed = {}
+    Mock.slash("wrong")
+    check(printed("1 profession marked wrong"), table.concat(Mock.printed, "\n"))
+    check(printed("Purr Smith: Blacksmithing"), table.concat(Mock.printed, "\n"))
+    equal(#Guild.WrongList(), 1); equal(Guild.WrongList()[1].name, "Purr Smith"); equal(Guild.WrongList()[1].prof, "blacksmithing")
+    Mock.slash("wrong clear")
+    equal(AKForeverRecipesDB.wrong, nil)
+    equal(#who(ns, SHARPENING_STONE), 1)
+    check(printed("1 profession listed again."), table.concat(Mock.printed, "\n"))
+    equal(#Mock.errors, 0)
+end)
+
+scenario("guild: each line's button is that line's own - with two guildmates on a card the lines move as one is marked, and 'Wrong?' and 'Show' still act on the guildmate they stand beside", function()
+    local sentA = guildmateA()
+    local names = { "Aa Bee", "Cc Dee" }
+    local roster = { { name = "Thrall Smith", online = true } }
+    for _, name in ipairs(names) do roster[#roster + 1] = { name = name, online = false } end
+    local ns = guildmateB(roster)
+    for _, name in ipairs(names) do
+        for _, text in ipairs(sentA) do
+            if text:sub(1, 2) == "D;" and text:find(ME_A, 1, true) then
+                Mock.hear((text:gsub(ME_A:gsub("%-", "%%-"), name .. " - ClassicBetaPvE")), name)
+            end
+        end
+    end
+    ns.Lookup.BuildAll()
+    ns.Window:Show()
+    cardNamed(ns, "Westfall Stew").click()
+    local _, button = lineOf(ns, "Westfall Stew", "Aa Bee")
+    button:Enter()
+    button:Click()
+    check(not ns.Window.tooltip:IsShown(), "the button's tooltip goes with it")
+    -- Cc Dee's line is where Aa Bee's was, Aa Bee's mark where Cc Dee's line was
+    local people, wrong = who(ns, WESTFALL_STEW)
+    equal(#people, 1); equal(people[1].name, "Cc Dee"); equal(#wrong, 1); equal(wrong[1].name, "Aa Bee")
+    check(buttonsMatch(ns, "Westfall Stew"))
+    _, button = lineOf(ns, "Westfall Stew", "Marked wrong, not listed: Aa Bee")
+    equal(button:GetText(), "Show")
+    button:Click()
+    people, wrong = who(ns, WESTFALL_STEW)
+    equal(#people, 2, "Show brought Aa Bee back - and marked nobody else"); equal(#wrong, 0)
+    _, button = lineOf(ns, "Westfall Stew", "Cc Dee")
+    equal(button:GetText(), "Wrong?")
+    button:Click()
+    people, wrong = who(ns, WESTFALL_STEW)
+    equal(#people, 1); equal(people[1].name, "Aa Bee"); equal(wrong[1].name, "Cc Dee")
+    equal(Mock.plain(cardNamed(ns, "Westfall Stew").guild), "Guild: Aa Bee")
+    equal(#Mock.errors, 0)
 end)
 
 scenario("guild: one request is enough - a request heard first is not sent again; a tampered or partial dump is not kept", function()
@@ -2804,6 +3025,50 @@ scenario("friends: a friend's characters arrive by whisper - tagged Friend, 'Fri
     Mock.state.friends = { { name = "Someone Else", online = false } }
     Mock.fire("FRIENDLIST_UPDATE")
     equal(#ns.Friends:Who(ns.Lookup.BySpell(WESTFALL_STEW)), 0, "no longer a friend: dropped")
+    equal(#Mock.errors, 0)
+end)
+
+scenario("friends: 'Wrong?' on a friend's line does the same - that profession of theirs is off this account's lists until 'Show'", function()
+    local sentA = friendA()
+    local ns = start({ first = "Thrall", last = "Smith", friends = { { name = "Purr Gola", online = true } } })
+    Mock.advance(12)
+    for _, text in ipairs(sentA) do if text:sub(1, 2) == "H;" then Mock.whisper(text, "Purr Gola") end end
+    Mock.advance(5)
+    for _, text in ipairs(sentA) do if text:sub(1, 2) == "D;" then Mock.whisper(text, "Purr Gola") end end
+    equal(ns.Friends.stats.taken, 2)
+    ns.Lookup.BuildAll()
+    local STEW, STONE = ns.Lookup.BySpell(WESTFALL_STEW), ns.Lookup.BySpell(SHARPENING_STONE)
+    ns.Window:Show()
+    local _, index = cardNamed(ns, "Westfall Stew")
+    cardNamed(ns, "Westfall Stew").click()
+    local function pressable(words)
+        local card = cardNamed(ns, "Westfall Stew")
+        for at, d in ipairs(card.details) do
+            if (Mock.plain(d.text):gsub("^%s+", "")):find(words, 1, true) == 1 then
+                return d, Mock.cards()[index].frame.details[at].button
+            end
+        end
+    end
+    local line, button = pressable("Purr Gola")
+    equal(line.button, "Wrong?"); check(button:IsShown())
+    button:Click()
+    equal(#ns.Friends:Who(STEW), 0); equal(#ns.Friends:Who(STONE), 1, "their blacksmith is as it was")
+    local _, wrong = ns.Friends:Who(STEW)
+    equal(#wrong, 1); equal(wrong[1].name, "Purr Gola")
+    local rows = Mock.rows()
+    check(not has(rows, "Your friends"), table.concat(rows, "\n"))
+    check(has(rows, "Marked wrong, not listed: Purr Gola  Cooking 120"), table.concat(rows, "\n"))
+    equal(cardNamed(ns, "Westfall Stew").guild, nil)
+    line, button = pressable("Marked wrong, not listed: Purr Gola")
+    equal(line.button, "Show")
+    button:Click()
+    equal(#ns.Friends:Who(STEW), 1); equal(AKForeverRecipesDB.wrong, nil)
+    check(has(Mock.rows(), "Your friends (1):"))
+    -- marked again, and their copy stops naming the profession: the mark ends as the new copy is taken
+    equal(ns.Guild.MarkWrong(ME_A, "cooking", 120), true)
+    Mock.whisper("D;" .. ns.Guild.wire.fingerprint({}, "A") .. ";1;1;" .. ME_A .. ";A", "Purr Gola")
+    equal(ns.Friends.stats.taken, 3)
+    equal(AKForeverRecipesDB.wrong, nil)
     equal(#Mock.errors, 0)
 end)
 

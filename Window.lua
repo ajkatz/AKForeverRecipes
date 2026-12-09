@@ -384,6 +384,38 @@ local function detailRow(r, index)
     return d
 end
 
+-- the small button at the right end of a line that has something to press ("Wrong?" beside a guildmate):
+-- in the column under the skill number, made when a line first needs one
+local DETAIL_BUTTON_W, DETAIL_BUTTON_H = DETAIL_MARGIN - 16, 16
+local function detailButton(r, d)
+    if d.button then
+        return d.button
+    end
+    local b = CreateFrame("Button", nil, r, "UIPanelButtonTemplate")
+    b:SetSize(DETAIL_BUTTON_W, DETAIL_BUTTON_H)
+    if type(b.SetNormalFontObject) == "function" and type(GameFontNormalSmall) == "table" then
+        b:SetNormalFontObject(GameFontNormalSmall)
+        if type(b.SetHighlightFontObject) == "function" and type(GameFontHighlightSmall) == "table" then
+            b:SetHighlightFontObject(GameFontHighlightSmall)
+        end
+    end
+    b:SetScript("OnClick", function(self)
+        if self.press then
+            ns.SafeCall(self.press)
+        end
+    end)
+    b:SetScript("OnEnter", function(self)
+        if self.tip then
+            ns.SafeCall(Window.ShowTip, Window, self, self.tip[1], self.tip[2])
+        end
+    end)
+    b:SetScript("OnLeave", function()
+        ns.SafeCall(Window.HideTooltip, Window)
+    end)
+    d.button = b
+    return b
+end
+
 -- fills a card from its entry and gives back the height it takes
 local function fillCard(r, entry)
     local look = CARD_LOOK[entry.state] or CARD_LOOK.plain
@@ -431,6 +463,17 @@ local function fillCard(r, entry)
             d.left:Show()
             d.right:Show()
             local lineHeight = DETAIL_ROW
+            if detail.press then
+                local b = detailButton(r, d)
+                b:SetText(detail.button or "")
+                b.press, b.tip = detail.press, detail.tip
+                b:ClearAllPoints()
+                b:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -(y - 2))
+                b:Show()
+                lineHeight = DETAIL_BUTTON_H + 2 -- room for the button: two of them never touch
+            elseif d.button then
+                d.button:Hide()
+            end
             if detail.wrap and type(d.left.GetStringHeight) == "function" then
                 local measured = d.left:GetStringHeight()
                 if type(measured) == "number" and not ns.IsSecret(measured) and measured > lineHeight then
@@ -447,6 +490,9 @@ local function fillCard(r, entry)
     for index = used + 1, #r.details do
         r.details[index].left:Hide()
         r.details[index].right:Hide()
+        if r.details[index].button then
+            r.details[index].button:Hide()
+        end
     end
     r:SetHeight(height)
     return height
@@ -455,8 +501,12 @@ end
 ------------------------------------------------------------------------
 -- Words
 ------------------------------------------------------------------------
+-- adds a line and gives it back: a line given `button` (its word), `press` and `tip` ({ title, words }) gets a
+-- small button at its right end
 local function detail(details, textValue, right, wrap)
-    details[#details + 1] = { text = textValue, right = right or "", wrap = wrap }
+    local line = { text = textValue, right = right or "", wrap = wrap }
+    details[#details + 1] = line
+    return line
 end
 
 local function levelsText(drop)
@@ -692,6 +742,41 @@ local function guildLine(people, friends)
     return line
 end
 
+-- Everyone who knows it, a line each: name and skill, online or when last seen - and "Wrong?", which takes
+-- that profession of theirs off this account's lists (Guild.MarkWrong: their own copy of the addon may go
+-- on naming a profession they gave up).
+local function peopleLines(details, head, people, recipe, profName)
+    if #people == 0 then
+        return
+    end
+    detail(details, COLOUR.head .. head .. " (" .. #people .. "):|r")
+    for _, person in ipairs(people) do
+        local on = person.online or person.viaOnline
+        local line = detail(details, "   " .. (on and COLOUR.known or COLOUR.plain) .. person.name .. "|r"
+            .. (person.skill and (COLOUR.dim .. "  " .. profName .. " " .. person.skill .. "|r") or ""),
+            (on and COLOUR.known or COLOUR.dim) .. ns.Guild.When(person) .. "|r")
+        line.button = "Wrong?"
+        line.tip = { "Not a profession of theirs?", "Takes " .. person.name .. "'s " .. profName
+            .. " off your lists - on your screen only, nobody is told. It is listed again when their skill changes, or with Show." }
+        line.press = function()
+            Window:MarkWrong(person, recipe.prof, true)
+        end
+    end
+end
+
+-- the ones marked wrong, a line each with the way back
+local function wrongLines(details, people, recipe, profName)
+    for _, person in ipairs(people) do
+        local line = detail(details, COLOUR.dim .. "Marked wrong, not listed: " .. person.name
+            .. (person.skill and ("  " .. profName .. " " .. person.skill) or "") .. "|r")
+        line.button = "Show"
+        line.tip = { "Theirs after all?", "Lists " .. person.name .. "'s " .. profName .. " again." }
+        line.press = function()
+            Window:MarkWrong(person, recipe.prof, false)
+        end
+    end
+end
+
 -- the lines a card opens onto: the skill, every way to get it, your other characters
 local function detailLines(recipe, sources, profile, viewedKey, learned)
     local details = {}
@@ -859,28 +944,16 @@ local function detailLines(recipe, sources, profile, viewedKey, learned)
     if #lacks > 0 then
         detail(details, COLOUR.dim .. "Also missing on: |r" .. table.concat(lacks, ", "), nil, true)
     end
-    -- everyone in the guild who knows it, a line each: name and skill, online or when last seen
-    local people = ns.Guild:Who(recipe)
-    if #people > 0 then
-        detail(details, COLOUR.head .. "In your guild (" .. #people .. "):|r")
-        for _, person in ipairs(people) do
-            local on = person.online or person.viaOnline
-            detail(details, "   " .. (on and COLOUR.known or COLOUR.plain) .. person.name .. "|r"
-                .. (person.skill and (COLOUR.dim .. "  " .. profName .. " " .. person.skill .. "|r") or ""),
-                (on and COLOUR.known or COLOUR.dim) .. ns.Guild.When(person) .. "|r")
-        end
+    -- everyone in the guild who knows it, every friend who does, and the ones marked wrong
+    local people, wrongPeople = ns.Guild:Who(recipe)
+    peopleLines(details, "In your guild", people, recipe, profName)
+    local friends, wrongFriends = {}, {}
+    if ns.Friends then
+        friends, wrongFriends = ns.Friends:Who(recipe)
     end
-    -- and every friend who knows it, the same way
-    local friends = ns.Friends and ns.Friends:Who(recipe) or {}
-    if #friends > 0 then
-        detail(details, COLOUR.head .. "Your friends (" .. #friends .. "):|r")
-        for _, person in ipairs(friends) do
-            local on = person.online or person.viaOnline
-            detail(details, "   " .. (on and COLOUR.known or COLOUR.plain) .. person.name .. "|r"
-                .. (person.skill and (COLOUR.dim .. "  " .. profName .. " " .. person.skill .. "|r") or ""),
-                (on and COLOUR.known or COLOUR.dim) .. ns.Guild.When(person) .. "|r")
-        end
-    end
+    peopleLines(details, "Your friends", friends, recipe, profName)
+    wrongLines(details, wrongPeople or {}, recipe, profName)
+    wrongLines(details, wrongFriends or {}, recipe, profName)
     return details
 end
 
@@ -1424,15 +1497,46 @@ end
 -- The made item's tooltip beside the card under the mouse - in a tooltip frame of our own: Blizzard's
 -- GameTooltip is never touched from addon code. An enchant makes no item: its spell's tooltip.
 local tooltip
-function Window:ShowTooltip(card)
-    if not (card.item or card.spell) then
-        return
-    end
+local function ownTooltip()
     if not tooltip then
         tooltip = CreateFrame("GameTooltip", "AKForeverRecipesTooltip", UIParent, "GameTooltipTemplate")
         Window.tooltip = tooltip
     end
-    if type(tooltip.SetOwner) ~= "function" then
+    return type(tooltip.SetOwner) == "function" and tooltip or nil
+end
+
+-- a title and a line of words beside a button (the same tooltip frame of our own)
+function Window:ShowTip(owner, title, words)
+    local tip = ownTooltip()
+    if not tip or type(tip.SetText) ~= "function" then
+        return
+    end
+    tip:SetOwner(owner, "ANCHOR_RIGHT")
+    tip:SetText(title)
+    if words and type(tip.AddLine) == "function" then
+        tip:AddLine(words, 1, 1, 1, true)
+    end
+    tip:Show()
+end
+
+-- "Wrong?" / "Show" on somebody's line: that profession of theirs off this account's lists, or back on them
+function Window:MarkWrong(person, prof, wrong)
+    self:HideTooltip() -- the button under the mouse is about to go
+    local words = person.name .. "'s " .. Lookup.ProfessionName(prof)
+    if wrong then
+        if ns.Guild.MarkWrong(person.key, prof, person.skill) then
+            ns:Print(words .. " is off your lists - on your screen only, nobody is told. It is listed again when their skill changes, or with Show on a recipe's card ('/akr wrong' lists what you marked).")
+        end
+    elseif ns.Guild.UnmarkWrong(person.key, prof) then
+        ns:Print(words .. " is listed again.")
+    end
+end
+
+function Window:ShowTooltip(card)
+    if not (card.item or card.spell) then
+        return
+    end
+    if not ownTooltip() then
         return
     end
     tooltip:SetOwner(card, "ANCHOR_RIGHT")

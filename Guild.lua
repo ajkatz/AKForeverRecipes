@@ -429,6 +429,7 @@ local function take(key, fp, from, parts)
     entry.fp, entry.side, entry.skills, entry.spells = fp, side, skills, packed
     entry.via, entry.at, entry.seen = from, time(), time()
     store[key] = entry
+    Guild.CheckMarks(key, entry)
     requests[key] = nil
     Guild.stats.taken = Guild.stats.taken + 1
     ns:Log("guild_taken", { key = key, from = from, recipes = #spells })
@@ -604,6 +605,116 @@ function Guild:Prune()
 end
 
 ------------------------------------------------------------------------
+-- Marked wrong: a profession of a guildmate or friend that this account does not believe
+------------------------------------------------------------------------
+-- What is listed of somebody else is what their own copy of the addon says, and a copy from before 0.5.2
+-- goes on naming a profession its player gave up (Known:Dropped). "Wrong?" on their line of an opened card
+-- takes that profession of theirs off this account's lists: kept here alone (db.wrong), told to nobody.
+-- A mark holds while their copy names the profession at the skill it was marked at. A skill that moved is a
+-- profession in use, and one they no longer name needs no mark - either ends it.
+-- db.wrong[character key][profession key] = { skill (false: none was named), at }
+
+-- the skill an entry names for a profession, or false
+local function namedSkill(entry, prof)
+    local skill = type(entry) == "table" and type(entry.skills) == "table" and entry.skills[prof]
+    return type(skill) == "table" and tonumber(skill.skill) or false
+end
+
+local function dropMark(key, prof)
+    local wrong = ns.db.wrong
+    wrong[key][prof] = nil
+    if next(wrong[key]) == nil then
+        wrong[key] = nil
+    end
+    if next(wrong) == nil then
+        ns.db.wrong = nil
+    end
+end
+
+-- is that profession of that character marked wrong? `entry`: what is stored of the character now - a mark
+-- it no longer fits ends here.
+function Guild.MarkedWrong(key, prof, entry)
+    local wrong = ns.db and ns.db.wrong
+    local mine = type(wrong) == "table" and wrong[key]
+    local mark = type(mine) == "table" and mine[prof]
+    if type(mark) ~= "table" then
+        return false
+    end
+    local now = namedSkill(entry, prof)
+    if now ~= (mark.skill or false) then
+        dropMark(key, prof)
+        ns:Log("wrong_ended", { key = key, prof = prof, marked = mark.skill or false, now = now })
+        return false
+    end
+    return true
+end
+
+-- a new copy of a character has arrived: the marks it no longer fits end now, not when somebody looks
+function Guild.CheckMarks(key, entry)
+    local wrong = ns.db and ns.db.wrong
+    local mine = type(wrong) == "table" and wrong[key]
+    if type(mine) ~= "table" then
+        return
+    end
+    local profs = {}
+    for prof in pairs(mine) do
+        profs[#profs + 1] = prof
+    end
+    for _, prof in ipairs(profs) do
+        Guild.MarkedWrong(key, prof, entry)
+    end
+end
+
+-- marks it; `skill`: the skill their line shows (nil: none). True when that changed anything.
+function Guild.MarkWrong(key, prof, skill)
+    if type(key) ~= "string" or type(prof) ~= "string" or not ns.db then
+        return false
+    end
+    skill = tonumber(skill) or false
+    ns.db.wrong = type(ns.db.wrong) == "table" and ns.db.wrong or {}
+    local wrong = ns.db.wrong
+    local had = type(wrong[key]) == "table" and wrong[key][prof]
+    if type(had) == "table" and (had.skill or false) == skill then
+        return false
+    end
+    wrong[key] = type(wrong[key]) == "table" and wrong[key] or {}
+    wrong[key][prof] = { skill = skill, at = time() }
+    ns:Log("wrong_marked", { key = key, prof = prof, skill = skill })
+    ns:Fire("GUILD_CHANGED")
+    return true
+end
+
+-- takes the mark back. True when there was one.
+function Guild.UnmarkWrong(key, prof)
+    local wrong = ns.db and ns.db.wrong
+    if type(wrong) ~= "table" or type(wrong[key]) ~= "table" or wrong[key][prof] == nil then
+        return false
+    end
+    dropMark(key, prof)
+    ns:Fire("GUILD_CHANGED")
+    return true
+end
+
+-- every mark: { { key, name, prof, skill, at } }, by name
+function Guild.WrongList()
+    local list = {}
+    for key, mine in pairs(ns.db and type(ns.db.wrong) == "table" and ns.db.wrong or {}) do
+        for prof, mark in pairs(type(mine) == "table" and mine or {}) do
+            if type(mark) == "table" then
+                list[#list + 1] = { key = key, name = Guild.NameOf(key), prof = prof, skill = mark.skill or nil, at = mark.at }
+            end
+        end
+    end
+    table.sort(list, function(a, b)
+        if a.name ~= b.name then
+            return a.name < b.name
+        end
+        return a.prof < b.prof
+    end)
+    return list
+end
+
+------------------------------------------------------------------------
 -- Answers for the window
 ------------------------------------------------------------------------
 -- One character, one row. On the days the game named no realm, 0.5.0 took a character's surname for the
@@ -690,44 +801,49 @@ local function buildIndex()
     end
 end
 
+-- online first, then by skill, then by name
+function Guild.ByPresence(a, b)
+    local aOn, bOn = a.online or a.viaOnline, b.online or b.viaOnline
+    if aOn ~= bOn then
+        return aOn
+    end
+    if (a.skill or 0) ~= (b.skill or 0) then
+        return (a.skill or 0) > (b.skill or 0)
+    end
+    return a.name < b.name
+end
+
 -- who in the guild knows a recipe: { { key, name, online, via, viaOnline, seen, skill, max } }, online
--- first, then by skill
+-- first, then by skill - and, the same way, those whose profession it is was marked wrong (Guild.MarkWrong)
 function Guild:Who(recipe)
     if not self:Sharing() then
-        return {}
+        return {}, {}
     end
     if not index then
         buildIndex()
     end
     local keys = index[recipe.spell]
     if not keys then
-        return {}
+        return {}, {}
     end
     local store, roster = self:Store() or {}, Guild.roster or {}
-    local list = {}
+    local list, wrong = {}, {}
     for _, key in ipairs(keys) do
         local entry = store[key] and shown[key] -- still stored; of two copies, the one shown
         if entry then
             local name = Guild.NameOf(key)
             local skill = type(entry.skills) == "table" and entry.skills[recipe.prof]
-            list[#list + 1] = {
+            local into = Guild.MarkedWrong(key, recipe.prof, entry) and wrong or list
+            into[#into + 1] = {
                 key = key, name = name, online = roster[name] == true,
                 via = entry.via, viaOnline = entry.via ~= name and roster[entry.via] == true,
                 seen = entry.seen, skill = type(skill) == "table" and skill.skill or nil, max = type(skill) == "table" and skill.max or nil,
             }
         end
     end
-    table.sort(list, function(a, b)
-        local aOn, bOn = a.online or a.viaOnline, b.online or b.viaOnline
-        if aOn ~= bOn then
-            return aOn
-        end
-        if (a.skill or 0) ~= (b.skill or 0) then
-            return (a.skill or 0) > (b.skill or 0)
-        end
-        return a.name < b.name
-    end)
-    return list
+    table.sort(list, Guild.ByPresence)
+    table.sort(wrong, Guild.ByPresence)
+    return list, wrong
 end
 
 Guild.SHOW_NAMES = SHOW_NAMES
@@ -776,7 +892,7 @@ function Guild:Describe()
     end
     return { guild = self:Key() or false, sharing = self:Sharing(), characters = count, twins = twins, players = playerCount,
         rosterSize = rosterSize, meInRoster = Guild.roster and myName() and Guild.roster[myName()] ~= nil or false,
-        queue = #queue, stats = Guild.stats }
+        queue = #queue, stats = Guild.stats, wrong = #Guild.WrongList() }
 end
 
 function Guild:QueueLength()
@@ -877,6 +993,24 @@ ns:RegisterCommand("share", "'/akr share on | off': share your characters' recip
         ns:Print("sharing is on (guild and friends).")
     else
         ns:Print("sharing is " .. (Guild:Sharing() and "on" or "off") .. ". '/akr share on' or '/akr share off'.")
+    end
+end)
+
+ns:RegisterCommand("wrong", "the professions of guildmates and friends you marked wrong ('Wrong?' on their line of an opened card); '/akr wrong clear' lists them all again", function(rest)
+    local list = Guild.WrongList()
+    local count = #list .. (#list == 1 and " profession" or " professions")
+    if #list == 0 then
+        ns:Print("nothing is marked wrong. 'Wrong?' beside a guildmate or friend on an opened recipe card takes that profession of theirs off your lists.")
+    elseif string.lower(rest or "") == "clear" then
+        for _, mark in ipairs(list) do
+            Guild.UnmarkWrong(mark.key, mark.prof)
+        end
+        ns:Print(count .. " listed again.")
+    else
+        ns:Print(count .. " marked wrong, not listed ('/akr wrong clear' lists them again):")
+        for _, mark in ipairs(list) do
+            print("   " .. mark.name .. ": " .. Lookup.ProfessionName(mark.prof) .. (mark.skill and (" " .. mark.skill) or ""))
+        end
     end
 end)
 

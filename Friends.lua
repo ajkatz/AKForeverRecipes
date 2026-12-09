@@ -246,6 +246,7 @@ local function take(key, fp, from, parts)
     entry.fp, entry.side, entry.skills, entry.spells = fp, side, skills, packed
     entry.via, entry.tag, entry.at, entry.seen = from, Friends.list[from] and not Friends.list[from].char and Friends.list[from].tag or nil, time(), time()
     store[key] = entry
+    Guild.CheckMarks(key, entry)
     requests[key] = nil
     Friends.stats.taken = Friends.stats.taken + 1
     ns:Log("friend_taken", { key = key, from = from, recipes = #spells })
@@ -398,43 +399,37 @@ local function buildIndex()
     end
 end
 
--- who among friends knows a recipe - shaped like Guild:Who (Guild.When reads it)
+-- who among friends knows a recipe, and those whose profession it is was marked wrong - shaped like
+-- Guild:Who (Guild.When reads it)
 function Friends:Who(recipe)
     if not Guild:Sharing() then
-        return {}
+        return {}, {}
     end
     if not index then
         buildIndex()
     end
     local keys = index[recipe.spell]
     if not keys then
-        return {}
+        return {}, {}
     end
-    local store, list = self:Store() or {}, {}
+    local store, list, wrong = self:Store() or {}, {}, {}
     for _, key in ipairs(keys) do
         local entry = store[key] and shown[key] -- still stored; of two copies, the one shown
         if entry then
             local name = ns.Known.ShortName(key)
             local skill = type(entry.skills) == "table" and entry.skills[recipe.prof]
             local me, via = Friends.list[name], Friends.list[entry.via or ""]
-            list[#list + 1] = {
+            local into = Guild.MarkedWrong(key, recipe.prof, entry) and wrong or list
+            into[#into + 1] = {
                 key = key, name = name, online = me ~= nil and me.online == true,
                 via = entry.via, viaOnline = entry.via ~= name and via ~= nil and via.online == true,
                 seen = entry.seen, skill = type(skill) == "table" and skill.skill or nil, max = type(skill) == "table" and skill.max or nil,
             }
         end
     end
-    table.sort(list, function(a, b)
-        local aOn, bOn = a.online or a.viaOnline, b.online or b.viaOnline
-        if aOn ~= bOn then
-            return aOn
-        end
-        if (a.skill or 0) ~= (b.skill or 0) then
-            return (a.skill or 0) > (b.skill or 0)
-        end
-        return a.name < b.name
-    end)
-    return list
+    table.sort(list, Guild.ByPresence)
+    table.sort(wrong, Guild.ByPresence)
+    return list, wrong
 end
 
 function Friends:Describe()

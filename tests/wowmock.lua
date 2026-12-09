@@ -100,7 +100,8 @@ function methods.Click(self, mouseButton)
 end
 function methods.RegisterForClicks(self, ...) self.__clicks = { ... } end
 -- a tooltip frame: what it was asked to show
-function methods.SetOwner(self, owner, anchor) self.__owner, self.__anchor, self.__tip = owner, anchor, nil end
+function methods.SetOwner(self, owner, anchor) self.__owner, self.__anchor, self.__tip, self.__lines = owner, anchor, nil, {} end
+function methods.AddLine(self, text) self.__lines = self.__lines or {}; self.__lines[#self.__lines + 1] = tostring(text) end
 function methods.SetItemByID(self, id) self.__tip = "item:" .. tostring(id) end
 function methods.SetSpellByID(self, id) self.__tip = "spell:" .. tostring(id) end
 -- the mouse over a frame, and off it

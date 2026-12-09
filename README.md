@@ -69,6 +69,12 @@ who leaves the guild is dropped. It talks over hidden addon messages to your gui
 most, and only sends a character when a guildmate's copy is out of date. `/akr guild` lists who shares;
 `/akr share off` stops both sharing and seeing (`/akr share on` turns it back on).
 
+**Somebody listed with a profession they don't have?** The list says what their own copy of the addon tells
+it, and an old copy goes on naming a profession its player gave up. **Wrong?** beside their name on an
+opened card takes that profession of theirs off your lists - on your screen only, nobody is told - and
+**Show** on the same card brings it back. A mark ends by itself when their skill changes. `/akr wrong` lists
+what you marked. (The same button is beside a friend's name.)
+
 **Who can use a recipe that drops.** Hover a recipe item - in the loot window, a roll, your bags, a merchant
 or a chat link - and its tooltip lists your characters on the realm with that profession: who can learn it
 now, who needs more skill (and how much), who already knows it - and, for a recipe that needs a reputation,

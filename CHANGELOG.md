@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.3 - 2026-12-09
+
+- **"Wrong?" beside a guildmate or friend.** What the list says of somebody else is what their own copy
+  of the addon tells it, and a copy from before 0.5.2 goes on naming a profession its player gave up. On
+  an opened recipe card every guildmate and friend now has a small **Wrong?** button: it takes that
+  profession of theirs - every recipe of it - off your lists. On your screen only: nobody is told, and
+  their other professions and characters stay. The card then says "Marked wrong, not listed: Name", with
+  **Show** to bring it back. A mark ends by itself when their skill in that profession changes (they are
+  using it after all) or when their copy stops naming it. `/akr wrong` lists what you marked,
+  `/akr wrong clear` lists everything again. *New and not yet checked in the game.*
+
 ## 0.5.2 - 2026-12-05
 
 - **A profession you gave up is forgotten.** A profession once seen stayed the character's for good - its
