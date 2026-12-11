@@ -163,7 +163,7 @@ dungeon pages (boss loot), its Merchant's Favor lists, the installed QuestieDB F
 vendors, chests), Wowhead's Forever recipe lists, and the client's own skill tables through wago.tools (the
 spell ids of 43 enchants, and the recipes that come by themselves with a skill). Each place is first
 measured against the recipes whose source is known; all agreed 97% of the time or better. As read on
-2026-12-10 the pages leave 299 recipes without a source and 251 of them got one here (Wowhead was read
+2026-12-10 the pages leave 299 recipes without a source and 252 of them got one here (Wowhead was read
 again on 2026-11-16 and on 2026-12-10 - mostly one or two drops seen, so a drop chance is shown only where
 enough were counted); a card opened on such a recipe says "Source found in Questie" or "in Wowhead". A
 recipe that is fished up says where ("Fished in Mount Hyjal").

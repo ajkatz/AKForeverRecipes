@@ -351,15 +351,6 @@
   "in_questie": false
  },
  {
-  "prof": "leatherworking",
-  "item": 279307,
-  "name": "Pattern: Wild Leather Armor Kit",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
   "prof": "tailoring",
   "item": 253886,
   "name": "Pattern: Novice Arcanist's Sash",

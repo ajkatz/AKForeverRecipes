@@ -191,3 +191,8 @@
 279319|2|~~16871~
 279316|2|1~260152~16871~Frost Elemental
 279317|2|~~16597~
+# 279307 (Pattern: Wild Leather Armor Kit), read again 2026-12-10 evening: the item page still has no
+# "dropped by" list. Written here on a player's comment on that page, dated 2026-12-10 ("drop from trash in
+# barrow deeps"; one vote up) - a comment, not counted drops, so weaker than every line above. It fits its
+# 23 sibling patterns, and players in Trade were asking for the kit to be made that day.
+279307|2|~~16871~

@@ -5552,6 +5552,19 @@
     "wowhead"
    ]
   },
+  "279307": {
+   "drops": [
+    {
+     "chance": null,
+     "level": null,
+     "npc": "Creatures and bosses",
+     "zone": "Barrow Deeps"
+    }
+   ],
+   "from": [
+    "wowhead"
+   ]
+  },
   "279308": {
    "drops": [
     {

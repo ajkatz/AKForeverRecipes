@@ -6443,6 +6443,10 @@ R({
     reagents = { { 248825, 22 }, { 14341, 3 } },
     station = 279945,
     recipe = { id = 279307, name = "Pattern: Wild Leather Armor Kit", bop = true },
+    via = "Wowhead",
+    drops = {
+        { npc = "Creatures and bosses", zone = "Barrow Deeps" },
+    },
 })
 R({
     spell = 1292938, item = 273901, name = "Wildstalker's Gauntlets", icon = "inv_glove_mail_raidhunterhyjalc60_d_01",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.5 - 2026-12-10
+
+- **Wild Leather Armor Kit has a source.** "Drop: Creatures and bosses, Barrow Deeps" - on a player's
+  comment on Wowhead's page for the pattern (2026-12-10: it drops from the raid's ordinary creatures),
+  not on counted drops; Wowhead lists none for it yet. Recipes without a source: 48 -> 47.
+
 ## 0.5.4 - 2026-12-10
 
 - **The recipes read again, the day after the raids opened (2026-12-10).** Barrow Deeps, Hyjal Summit
