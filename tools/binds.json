@@ -7622,7 +7622,7 @@
  "274491": {
   "bind": "pickup",
   "name": "Pattern: Centaur Hoofwarmers",
-  "spell": null,
+  "spell": 1294289,
   "unique": false
  },
  "274972": {

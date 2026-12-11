@@ -36,7 +36,7 @@ import source
 CACHE = os.path.join(source.PAGES, "research")
 BASE = "https://foreverchanges.pro"
 WAGO = "https://wago.tools/db2/%s/csv?build=%s"
-CLIENT_BUILD = "1.60.1.71091"
+CLIENT_BUILD = "1.60.1.71346"
 DECODER = json.JSONDecoder()
 ALLIANCE, HORDE = 77, 178          # race masks: human dwarf night-elf gnome / orc undead tauren troll
 MANY_DROPPERS = 25                 # an item more creatures than this drop is a world drop
@@ -194,11 +194,18 @@ def read_questie(store, item_id, zones):
 # ----------------------------------------------------------------------------------------------------
 # The client's own tables
 # ----------------------------------------------------------------------------------------------------
+# Zone ids Wowhead uses that the build's AreaTable has no row for: the raids opened 2026-12-09. The names
+# are Blizzard's own for the raids (Wowhead's zone pages say "The Barrow Deeps" and "Hyjal Summit").
+EXTRA_AREAS = {16871: "Barrow Deeps", 16597: "Hyjal Summit"}
+
+
 def read_areas():
     """area id -> zone name, from the client's AreaTable"""
     areas = {}
     for r in csv.DictReader(io.StringIO(fetch(WAGO % ("AreaTable", CLIENT_BUILD), "AreaTable.csv"))):
         areas[int(r["ID"])] = r.get("AreaName_lang") or r.get("ZoneName")
+    for area, name in EXTRA_AREAS.items():
+        areas.setdefault(area, name)
     return areas
 
 

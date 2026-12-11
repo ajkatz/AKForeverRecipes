@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.5.4 - 2026-12-10
+
+- **The recipes read again, the day after the raids opened (2026-12-10).** Barrow Deeps, Hyjal Summit
+  and Onyxia's Lair opened on 2026-12-09; the pages, the game's own tables (build 1.60.1.71346) and
+  Wowhead's Forever lists were all read afresh.
+  - *The raids' patterns say where they drop.* Of the 28 recipes the two new raids brought (Azerothium
+    Legplates, Cloak of Earth and Sky, Totem of Urgency, Hyper Deluxe Sniper Rifle Mk XVII ...), 23 now
+    have a source: "Drop: Frost Elemental, Barrow Deeps", "Drop: Creatures and bosses, Hyjal Summit".
+    These come from one day of players' uploads to Wowhead: a creature named is the only one seen
+    dropping it so far - the four patterns looked at closely each fell from several ordinary creatures
+    of both raids, so the others probably do too. Still without a source anywhere: Wild
+    Leather Armor Kit, Felblood Soul Bag, Steadfast Libram, Libram of Infusion, Depleted Thorium
+    Sabatons and the four Flasks of Natural Accuracy / Aggression / Precision / Swiftness.
+  - *Fifteen more recipes got a source from the pages and Questie* - twelve Leatherworking patterns Aendel
+    Windspear sells in Silithus (Bileblister, Hivethrasher's, Scalegut, Broodwatcher's), Tooled Leather
+    Epaulets, Ghostweave Boots, Frozen Heart of the Mountain. Recipes without a source: 86 -> 48.
+  - *Bonuses read as the game's tooltip words them.* "Improves your chance to get a critical strike by
+    1.0%." where the card said "+14 Critical Strike Rating"; "Increases damage and healing done by
+    magical spells and effects by up to 38." where it said "+38 Spell Power" (762 recipes). Still one
+    bonus a line on an opened card. The search finds them by the new words ("critical strike", "damage
+    and healing") - no longer by "spell power" or "rating".
+  - *What the game changed since November:* potions, bandages and food give 25% more health; 187 recipes
+    ask for fewer materials (Cerulean and Magenta Dye, bolts of cloth, Thorium Bars, Golden Pearls ...);
+    drop chances and droppers are counted anew for some 320 recipes; a few more vendor recipes show their price.
+
 ## 0.5.3 - 2026-12-09
 
 - **"Wrong?" beside a guildmate or friend.** What the list says of somebody else is what their own copy

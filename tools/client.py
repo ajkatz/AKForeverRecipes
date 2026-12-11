@@ -41,7 +41,7 @@ CACHE = os.path.join(source.HERE, "pages", "research")
 OUT = os.path.join(source.HERE, "client_facts.json")
 BINDS = os.path.join(source.HERE, "binds.json")
 WAGO = "https://wago.tools/db2/%s/csv?build=%s"
-CLIENT_BUILD = "1.60.1.71091"
+CLIENT_BUILD = "1.60.1.71346"
 BIND = {0: "none", 1: "pickup", 2: "equip", 3: "use", 4: "quest"}
 csv.field_size_limit(10 ** 9)
 

@@ -156,3 +156,38 @@
 250180|2|1~7434~618~Frostsaber Pride Watcher
 273118|2|1~11261~2057~Doctor Theolen Krastinov
 255731|4|5~86812~0~Transmuted Tincture
+# Read 2026-12-10, the day after Barrow Deeps, Hyjal Summit and Onyxia's Lair opened: the raids' own recipe
+# items (ids 279295-279322), from wowhead.com/forever/items?filter=151:151;2:4;279295:279322 (an item id
+# range; zone 16871 = The Barrow Deeps, 16597 = Hyjal Summit - neither is in the client's AreaTable, see
+# research.py EXTRA_AREAS). One day of uploads: a creature named here is the only one seen dropping it so
+# far, not proof that no other does. Without a source on Wowhead that day: 279296, 279297, 279307, 279312,
+# 279320, the four Flasks of Natural ... (274277-274280), 274389, 274390 and the rockets 286076-286087.
+# Four lines gave the kind alone (279299, 279306, 279308, 279318); their item pages, read the same day, each
+# list two to four ordinary creatures of BOTH raids with one drop apiece (Fungal Brute, Blackmaw Warrior,
+# Blackmaw Shaman, Ice Elemental, Doomed Naturalist, Forlorn Sentinel in the Barrow Deeps; Seeping Wretch,
+# Rotting Keeper, Frostsaber in Hyjal Summit) - written here as the two zones. So these patterns look like
+# drops shared by the raids' creatures; the single creatures named on the other lines are probably the
+# same thing seen once.
+279321|2|1~260451~16871~Forlorn Sentinel
+279302|2|1~263338~16597~Rotting Keeper
+279295|2|~~16871~
+279309|2|~~16871~
+279322|2|~~16871~
+279308|2|~~16871~;~~16597~
+279311|2|~~16871~
+279318|2|~~16871~;~~16597~
+279299|2|~~16871~;~~16597~
+279310|2|~~16871~
+279305|2|1~260152~16871~Frost Elemental
+279314|2|1~260152~16871~Frost Elemental
+279300|2|1~256502~16597~Frostsaber
+279303|2|1~260455~16871~Doomed Naturalist
+279306|2|~~16871~;~~16597~
+279313|2|1~260152~16871~Frost Elemental
+279298|2|~~16871~
+279304|2|~~16871~
+279301|2|~~16871~
+279315|2|1~265272~16597~Blackthorne Ranger
+279319|2|~~16871~
+279316|2|1~260152~16871~Frost Elemental
+279317|2|~~16597~

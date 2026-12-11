@@ -1393,10 +1393,12 @@ scenario("sources the research found elsewhere say where they were found; a kind
         return cardNamed(ns, name), Mock.rows()
     end
     -- one named creature, from Wowhead's list
-    -- (Raptor Rouladen until the pages named its creature themselves, 2026-11-15)
-    local frostguard, rows = open("blacksmithing", "Frostguard")
-    equal(Mock.plain(frostguard.right), "Drop: Foreman Marcrid, Western Plaguelands")
-    equal(Mock.plain(frostguard.tags), "Drop  Swordsmith   BoE"); equal(frostguard.state, "now")
+    -- (Raptor Rouladen until the pages named its creature themselves, 2026-11-15; Frostguard until they
+    -- named Foreman Marcrid, 2026-12-10 - now a pattern of the raids opened 2026-12-09, which only
+    -- Wowhead's list has a source for)
+    local frostguard, rows = open("blacksmithing", "Azerothium Legplates")
+    equal(Mock.plain(frostguard.right), "Drop: Frost Elemental, Barrow Deeps")
+    equal(Mock.plain(frostguard.tags), "Drop   BoP"); equal(frostguard.state, "now")
     check(has(rows, "(Source found in Wowhead, not on the profession's page.)"))
     -- Questie's database: a creature and a chest
     local shoulders
@@ -1717,10 +1719,10 @@ scenario("a recipe one faction's vendor sells and creatures drop is in the other
     Mock.slash("show all")
     ns.Window.widgets.tabs.leatherworking:Click()
     local card = cardNamed(ns, "Red Whelp Gloves")
-    equal(Mock.plain(card.right), "Drop: Dragonmaw Scout, Wetlands, 0.87%")
+    equal(Mock.plain(card.right), "Drop: Dragonmaw Scout, Wetlands, 0.79%")
     card.click()
     local rows = Mock.rows()
-    check(has(rows, "Drop: Dragonmaw Scout (19-20), Wetlands | 0.87%"), table.concat(rows, "\n", 1, 12))
+    check(has(rows, "Drop: Dragonmaw Scout (19-20), Wetlands | 0.79%"), table.concat(rows, "\n", 1, 12))
     check(not has(rows, "Wenna Silkbeard"), "the Alliance's vendor is shown to the Horde")
     check(not has(rows, "as in Classic"), "a drop counted on Forever reads as a Classic one")
     -- the Alliance has the vendor and the drop
@@ -1766,7 +1768,7 @@ scenario("a recipe opens onto its trainer, vendors with prices, quests and drops
     Mock.clickRow(Mock.rowIndex("Spiced Wolf Meat"))
     check(has(Mock.rows(), "Any Cooking trainer teaches it."))
     Mock.clickRow(Mock.rowIndex("Peace Tea"))
-    check(has(Mock.rows(), "Drop: Frostmane Seer, Dun Morogh | 7.59%"))
+    check(has(Mock.rows(), "Drop: Frostmane Seer, Dun Morogh | 7.12%"))
     Mock.clickRow(Mock.rowIndex("Venomous Smoothie"))
     check(has(Mock.rows(), "Vendor: Kalsey Sanden, Redridge Mountains | 30 Merchant's Favor"))
     Mock.clickRow(Mock.rowIndex("Goldthorn Tea"))
@@ -1842,7 +1844,7 @@ scenario("an opened card replaces its summary lines: nothing is said twice, and 
     local card = Mock.cards()[index].frame
     -- closed: one line of what it is and gives, one line of where it comes from
     check(card.effect:IsShown() and card.source:IsShown() and not card.hideButton:IsShown())
-    equal(Mock.plain(card.effect:GetText()), "Plate shoulder, level 53 - +10 Spirit, +44 Healing, +15 Spell Damage")
+    equal(Mock.plain(card.effect:GetText()), "Plate shoulder, level 53 - +10 Spirit, Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects.")
     check(Mock.plain(card.source:GetText()):find("Drop: Hive'Zora Tunneler", 1, true) == 1, Mock.plain(card.source:GetText()))
     card:Click()
     entry = cardNamed(ns, "Dawnbringer Shoulders")
@@ -1853,10 +1855,22 @@ scenario("an opened card replaces its summary lines: nothing is said twice, and 
         texts[#texts + 1] = Mock.plain(d.text)
     end
     equal(texts[1], "Plate shoulder, level 53")
-    equal(texts[2], "+10 Spirit"); equal(texts[3], "+44 Healing"); equal(texts[4], "+15 Spell Damage")
+    -- (the pages word a bonus as the game's tooltip does since 2026-12-10: healing and damage are one line)
+    equal(texts[2], "+10 Spirit"); equal(texts[3], "Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects.")
     for _, line in ipairs(texts) do
-        check(not line:find("+10 Spirit, +44 Healing", 1, true), "the one-line description is repeated on the opened card: " .. line)
+        check(not line:find("+10 Spirit, Increases healing", 1, true), "the one-line description is repeated on the opened card: " .. line)
     end
+    -- two bonuses the page gives in one breath are still a line each
+    local leggings = cardNamed(ns, "Ornate Mithril Breastplate")
+    leggings.click()
+    leggings = cardNamed(ns, "Ornate Mithril Breastplate")
+    local own = {}
+    for _, d in ipairs(leggings.details) do
+        own[Mock.plain(d.text)] = true
+    end
+    check(own["Increases your chance to Dodge an attack by 1.0%."] and own["Improves your chance to get a critical strike by 1.0%."],
+        "two bonuses share a line on the opened card")
+    leggings.click()
     local dropLines = 0
     for _, line in ipairs(texts) do
         if line:find("Hive'Zora Tunneler", 1, true) then dropLines = dropLines + 1 end

@@ -19,7 +19,7 @@ import source
 CACHE = os.path.join(source.HERE, "pages", "research")
 OUT = os.path.join(source.HERE, "rep_requirements.json")
 WAGO = "https://wago.tools/db2/%s/csv?build=%s"
-CLIENT_BUILD = "1.60.1.71091"
+CLIENT_BUILD = "1.60.1.71346"
 STANDINGS = {0: "Hated", 1: "Hostile", 2: "Unfriendly", 3: "Neutral", 4: "Friendly", 5: "Honored", 6: "Revered", 7: "Exalted"}
 
 

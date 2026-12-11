@@ -91,62 +91,8 @@
  },
  {
   "prof": "blacksmithing",
-  "item": 279314,
-  "name": "Plans: Azerothium Legplates",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
   "item": 279312,
   "name": "Plans: Depleted Thorium Sabatons",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 279311,
-  "name": "Plans: Evergreen Shield",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 279309,
-  "name": "Plans: Forest Defender's Axe",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 279310,
-  "name": "Plans: Greenhammer",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 279313,
-  "name": "Plans: Heavy Thorium Gauntlets",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 279308,
-  "name": "Plans: Ironwood Blade",
   "learn": 300,
   "new": true,
   "bind": "pickup",
@@ -208,33 +154,6 @@
  },
  {
   "prof": "enchanting",
-  "item": 249519,
-  "name": "Formula: Frozen Heart of the Mountain",
-  "learn": 265,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "enchanting",
-  "item": 279299,
-  "name": "Formula: Idol of Swiftness",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "enchanting",
-  "item": 279300,
-  "name": "Formula: Idol of the Ursine Twins",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "enchanting",
   "item": 279297,
   "name": "Formula: Libram of Infusion",
   "learn": 300,
@@ -246,24 +165,6 @@
   "prof": "enchanting",
   "item": 279296,
   "name": "Formula: Steadfast Libram",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "enchanting",
-  "item": 279295,
-  "name": "Formula: Torch of Light",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "enchanting",
-  "item": 279298,
-  "name": "Formula: Totem of Urgency",
   "learn": 300,
   "new": true,
   "bind": "pickup",
@@ -379,24 +280,6 @@
  },
  {
   "prof": "engineering",
-  "item": 279322,
-  "name": "Schematic: Hyper Deluxe Sniper Rifle Mk XVII",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
-  "item": 279321,
-  "name": "Schematic: SAF-T Ultra Precision Scope",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
   "item": 274389,
   "name": "Schematic: Swiftfeather Arrow",
   "learn": 300,
@@ -469,177 +352,6 @@
  },
  {
   "prof": "leatherworking",
-  "item": 252887,
-  "name": "Pattern: Tooled Leather Epaulets",
-  "learn": 275,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275586,
-  "name": "Pattern: Bileblister Claws",
-  "learn": 285,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275595,
-  "name": "Pattern: Broodwatcher's Clenchers",
-  "learn": 285,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275589,
-  "name": "Pattern: Hivethrasher's Claws",
-  "learn": 285,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275592,
-  "name": "Pattern: Scalegut Clenchers",
-  "learn": 285,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275587,
-  "name": "Pattern: Bileblister Girdle",
-  "learn": 290,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275596,
-  "name": "Pattern: Broodwatcher's Belt",
-  "learn": 290,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275590,
-  "name": "Pattern: Hivethrasher's Girdle",
-  "learn": 290,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275593,
-  "name": "Pattern: Scalegut Belt",
-  "learn": 290,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275588,
-  "name": "Pattern: Bileblister Boots",
-  "learn": 295,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275597,
-  "name": "Pattern: Broodwatcher's Treaders",
-  "learn": 295,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275591,
-  "name": "Pattern: Hivethrasher's Boots",
-  "learn": 295,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 275594,
-  "name": "Pattern: Scalegut Treaders",
-  "learn": 295,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 279303,
-  "name": "Pattern: Elderwild Pants",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 279301,
-  "name": "Pattern: Elderwild Waistcord",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 279304,
-  "name": "Pattern: Eternity Pauldrons",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 279306,
-  "name": "Pattern: Mourning Handguards",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 279302,
-  "name": "Pattern: Outlaw's Collar",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
-  "item": 279305,
-  "name": "Pattern: Tranquil Wristguards",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "leatherworking",
   "item": 279307,
   "name": "Pattern: Wild Leather Armor Kit",
   "learn": 300,
@@ -694,62 +406,8 @@
  },
  {
   "prof": "tailoring",
-  "item": 254130,
-  "name": "Pattern: Ghostweave Boots",
-  "learn": 255,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 279319,
-  "name": "Pattern: Cloak of Earth and Sky",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 279318,
-  "name": "Pattern: Fel Cape",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
   "item": 279320,
   "name": "Pattern: Felblood Soul Bag",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 279316,
-  "name": "Pattern: Mana-infused Cord",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 279317,
-  "name": "Pattern: Rime-encrusted Boots",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 279315,
-  "name": "Pattern: Robes of Fiery Devastation",
   "learn": 300,
   "new": true,
   "bind": "pickup",

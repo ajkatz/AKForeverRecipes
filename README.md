@@ -130,7 +130,7 @@ into the settings file.
 
 ## Recipes without a source
 
-About 100 of Forever's new recipes have no source anywhere we could look (see "The data"). When any of
+About 50 recipes - most of them new in Forever - have no source anywhere we could look (see "The data"). When any of
 your characters opens a merchant's window that sells a recipe of a profession somebody on your account has, the merchant, the zone
 and the price are written down and shown from then on, for every character of that faction.
 
@@ -162,10 +162,16 @@ finds, with where it found it, in `tools/found_sources.json`: ForeverChanges' qu
 dungeon pages (boss loot), its Merchant's Favor lists, the installed QuestieDB Forever database (drops,
 vendors, chests), Wowhead's Forever recipe lists, and the client's own skill tables through wago.tools (the
 spell ids of 43 enchants, and the recipes that come by themselves with a skill). Each place is first
-measured against the recipes whose source is known; all agreed 97% of the time or better. Of 396 recipes
-without a source, 293 got one (27 of them when Wowhead was read again on 2026-11-16 - mostly one or two drops
-seen, so a drop chance is shown only where enough were counted); a card opened on such a recipe says "Source
-found in Questie" or "in Wowhead". A recipe that is fished up says where ("Fished in Mount Hyjal").
+measured against the recipes whose source is known; all agreed 97% of the time or better. As read on
+2026-12-10 the pages leave 299 recipes without a source and 251 of them got one here (Wowhead was read
+again on 2026-11-16 and on 2026-12-10 - mostly one or two drops seen, so a drop chance is shown only where
+enough were counted); a card opened on such a recipe says "Source found in Questie" or "in Wowhead". A
+recipe that is fished up says where ("Fished in Mount Hyjal").
+
+The patterns of the raids opened on 2026-12-09 (Barrow Deeps, Hyjal Summit) are on no page of
+ForeverChanges and in no Questie database yet: their sources are Wowhead's list of 2026-12-10, one day of
+uploads. Wowhead's zone ids for the two raids are not in the client's area table; `research.py` names them
+(`EXTRA_AREAS`).
 
 ## Development
 

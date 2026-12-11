@@ -30,7 +30,7 @@ import urllib.request
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CACHE = os.path.join(ROOT, "tools", "pages", "research")
 WAGO = "https://wago.tools/db2/%s/csv?build=%s"
-CLIENT_BUILD = "1.60.1.70938"
+CLIENT_BUILD = "1.60.1.71346"
 MINIMUM = 600  # seconds
 
 CATEGORY_NAMES = {310: ("transmute", "Transmute")}  # [category] = (key, name); others: "c<id>", the table's name

@@ -91,6 +91,7 @@ def load(key, binds=None, found=None):
                 "formula": r.get("formula"), "source": r.get("source") or {}, "byQuest": bool(r.get("byQuest")),
                 "reagents": reagents(r.get("reagents")), "station": station(r.get("station")),
                 "spec": {20219: "Gnomish", 20222: "Goblin"}.get(r.get("spec")),
+                "lines": dish.get("lines") or [],   # the made item's own tooltip lines
             })
         return result, skipped
 

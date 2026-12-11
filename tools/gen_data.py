@@ -175,7 +175,10 @@ def write_profession(prof, binds, today, totals, found):
         # effect that is itself a row of bonuses ("+9 Defense Rating +9 Spell Power") is taken apart
         stats = list(r["stats"])
         effect = r["effect"]
-        if re.match(r"^\+\d", effect):
+        parts = effect_parts(effect, r.get("lines") or [])
+        if parts:
+            stats += parts
+        elif re.match(r"^\+\d", effect):
             stats += re.split(r" (?=\+\d)", effect)
         elif effect:
             stats.append(effect)
@@ -353,6 +356,26 @@ for _prof in source.PROFESSIONS:
     for _id, _item in (source.decode_at(source.payload(_prof[3]), '"items":{', back=len('"items":')) or {}).items():
         if _item.get("n"):
             ICONS.setdefault(int(_id), _item)
+
+
+def effect_parts(effect, lines):
+    """An effect that is several of the made item's own tooltip lines in a row ("Improves your chance to
+    hit by 1.0%. Increases damage and healing done by magical spells and effects by up to 11.") taken
+    apart along those lines, one bonus an entry - or None when it is not exactly that (then it stays whole).
+    The pages word the bonuses as the game's tooltip does since their 2026-12 reading."""
+    pieces = []
+    for line in lines:
+        m = re.match(r"^(Equip|Use|Chance on hit): (.+)$", line)
+        if m:
+            pieces += [line, m.group(2)]
+    parts, rest = [], effect
+    while rest:
+        piece = next((p for p in sorted(pieces, key=len, reverse=True) if rest == p or rest.startswith(p + " ")), None)
+        if not piece:
+            return None
+        parts.append(piece)
+        rest = rest[len(piece):].lstrip(" ")
+    return parts if len(parts) > 1 else None
 
 
 def main():
