@@ -294,7 +294,13 @@
      "chance": null,
      "level": null,
      "npc": "Creatures and bosses",
-     "zone": "Molten Core"
+     "zone": "Barrow Deeps"
+    },
+    {
+     "chance": null,
+     "level": null,
+     "npc": "Creatures and bosses",
+     "zone": "Hyjal Summit"
     }
    ],
    "from": [
@@ -307,7 +313,13 @@
      "chance": null,
      "level": null,
      "npc": "Creatures and bosses",
-     "zone": "Molten Core"
+     "zone": "Barrow Deeps"
+    },
+    {
+     "chance": null,
+     "level": null,
+     "npc": "Creatures and bosses",
+     "zone": "Hyjal Summit"
     }
    ],
    "from": [
@@ -320,7 +332,13 @@
      "chance": null,
      "level": null,
      "npc": "Creatures and bosses",
-     "zone": "Molten Core"
+     "zone": "Barrow Deeps"
+    },
+    {
+     "chance": null,
+     "level": null,
+     "npc": "Creatures and bosses",
+     "zone": "Hyjal Summit"
     }
    ],
    "from": [
@@ -333,7 +351,13 @@
      "chance": null,
      "level": null,
      "npc": "Creatures and bosses",
-     "zone": "Molten Core"
+     "zone": "Barrow Deeps"
+    },
+    {
+     "chance": null,
+     "level": null,
+     "npc": "Creatures and bosses",
+     "zone": "Hyjal Summit"
     }
    ],
    "from": [
@@ -372,7 +396,7 @@
      "chance": null,
      "level": null,
      "npc": "Creatures and bosses",
-     "zone": "Molten Core"
+     "zone": "Barrow Deeps"
     }
    ],
    "from": [

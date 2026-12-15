@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.7 - 2026-12-15
+
+- **Five Molten Core recipes drop in the new raids.** Enchant Weapon - **Spell Power** (+30) and **Healing
+  Power** (+55), Major Rejuvenation Potion and Elemental Sharpening Stone now name **Barrow Deeps and Hyjal
+  Summit**, Force Reactive Disk names **Barrow Deeps** - from Wowhead's counted drops there. Until now they
+  named Molten Core, which is not open. *Few drops are counted so far, so no chance is given.*
+
 ## 0.5.6 - 2026-12-15
 
 - **The recipes read again (2026-12-15): recipes without a source 47 -> 23, eleven new recipes, and the

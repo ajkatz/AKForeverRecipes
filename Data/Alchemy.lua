@@ -2054,9 +2054,9 @@ R({
     recipe = { id = 18257, name = "Recipe: Major Rejuvenation Potion" },
     via = "Wowhead",
     drops = {
-        { npc = "Creatures and bosses", zone = "Molten Core" },
+        { npc = "Creatures and bosses", zone = "Barrow Deeps" },
+        { npc = "Creatures and bosses", zone = "Hyjal Summit" },
     },
-    classic = true,
 })
 R({
     spell = 22430, item = 17967, name = "Refined Scale of Onyxia", icon = "inv_misc_monsterscales_07",

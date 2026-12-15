@@ -2358,7 +2358,8 @@ R({
     recipe = { id = 18260, name = "Formula: Enchant Weapon - Healing Power", bop = true },
     via = "Wowhead",
     drops = {
-        { npc = "Creatures and bosses", zone = "Molten Core" },
+        { npc = "Creatures and bosses", zone = "Barrow Deeps" },
+        { npc = "Creatures and bosses", zone = "Hyjal Summit" },
     },
 })
 R({
@@ -2399,7 +2400,8 @@ R({
     recipe = { id = 18259, name = "Formula: Enchant Weapon - Spell Power", bop = true },
     via = "Wowhead",
     drops = {
-        { npc = "Creatures and bosses", zone = "Molten Core" },
+        { npc = "Creatures and bosses", zone = "Barrow Deeps" },
+        { npc = "Creatures and bosses", zone = "Hyjal Summit" },
     },
 })
 R({

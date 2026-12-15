@@ -193,6 +193,10 @@ def extra_rows(key, rows):
     return result
 
 
+# raids that only Forever has: a drop counted there was counted in Forever
+FOREVER_RAIDS = {"Barrow Deeps", "Hyjal Summit"}
+
+
 def write_profession(prof, binds, today, totals, found):
     key, name, line, page, short, icon = prof
     rows, skipped = source.load(key, binds, found)
@@ -271,6 +275,8 @@ def write_profession(prof, binds, today, totals, found):
         # same vendors and its drop was counted on Forever)
         classic = (bool(over.get("classic")) or src.get("read") == "classic" or r["spell"] in CLASSIC_TEACHERS) and not on_wowhead
         if over.get("classic") is False:   # seen in Forever, whatever the page says
+            classic = False
+        if any(d.get("zone") in FOREVER_RAIDS for d in drops):   # no Classic source can name these
             classic = False
 
         w("R({")

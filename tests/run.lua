@@ -1508,6 +1508,33 @@ scenario("Wowhead's lists read again (2026-11-16): a recipe that is fished says 
     check(steak.any and not steak.unknown and steak.drops[1].npc == "Frostsaber Pride Watcher", "Swiftstrike Steak lost its drop")
 end)
 
+scenario("Molten Core's recipes that the new raids drop (the user, 2026-12-15: \"i saw the 1H +30 spell power on someone's weapon\"): they name Barrow Deeps and Hyjal Summit, not the raid that is closed, and are no 'as in Classic'; the ones nobody has seen there stay Molten Core's", function()
+    local ns = start()
+    local function zones(prof, name)
+        for _, recipe in ipairs(ns.Data.Recipes(prof)) do
+            if recipe.name == name then
+                local list = {}
+                for _, drop in ipairs(recipe.drops or {}) do
+                    list[#list + 1] = drop.zone
+                end
+                return table.concat(list, ", "), recipe.classic
+            end
+        end
+        error("no recipe " .. name)
+    end
+    for name, prof in pairs({ ["Enchant Weapon - Spell Power"] = "enchanting", ["Enchant Weapon - Healing Power"] = "enchanting",
+        ["Major Rejuvenation Potion"] = "alchemy", ["Elemental Sharpening Stone"] = "blacksmithing" }) do
+        local where, classic = zones(prof, name)
+        equal(where, "Barrow Deeps, Hyjal Summit", name); equal(classic, nil, name)
+    end
+    local where, classic = zones("engineering", "Force Reactive Disk")
+    equal(where, "Barrow Deeps"); equal(classic, nil)
+    for name, prof in pairs({ ["Core Marksman Rifle"] = "engineering", ["Core Armor Kit"] = "leatherworking", ["Flarecore Wraps"] = "tailoring" }) do
+        where, classic = zones(prof, name)
+        equal(where, "Molten Core", name); equal(classic, true, name)
+    end
+end)
+
 scenario("the holes filled on 2026-12-15 (the user: \"can we scour and fill even more holes ... also there may have been chnages to recipes\")", function()
     local ns = start({ faction = "Horde" }, function(state)
         state.skill = { level = 300, max = 300 }

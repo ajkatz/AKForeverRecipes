@@ -4,11 +4,11 @@
 #   type~id~zone area id~name   (type 1 = NPC, 5 = quest; no type = "somewhere in that zone")
 # A line with codes and no named source: Wowhead knows the kind but lists several sources (not read).
 13517|5|1~256629~616~Dala Fairmaw
-18257|2|~~2717~
+18257|2|~~16871~;~~16597~
 250368|2|1~3757~331~Xavian Hellcaller
 250981|5|
 12836|2|1~1844~28~Foreman Marcrid
-18264|2|~~2717~
+18264|2|~~16871~;~~16597~
 251350|2|
 251352|2|
 251353|2|
@@ -51,8 +51,8 @@
 250184|2|1~4357~15~Bloodfen Lashtail
 273101|2|1~258966~0~Slavecrusher Grox
 274415|5|1~256629~616~Dala Fairmaw
-18259|2|~~2717~
-18260|2|~~2717~
+18259|2|~~16871~;~~16597~
+18260|2|~~16871~;~~16597~
 20727|2|
 20728|2|
 20729|2|
@@ -66,7 +66,7 @@
 274424|5|1~256629~616~Dala Fairmaw
 289560|5|
 18290|2|~~2717~
-18291|2|~~2717~
+18291|2|~~16871~
 18292|2|~~2717~
 264207|2|1~4281~85~Scarlet Scout
 264208|2|1~1054~11~Dark Iron Demolitionist
@@ -218,3 +218,12 @@
 279297|2|~~16871~;~~16597~
 279312|2|~~16871~;~~16597~
 279320|2|~~16871~;~~16597~
+# Five recipes that were Molten Core's alone (18257, 18259, 18260, 18264, 18291; their lines above are corrected),
+# read 2026-12-15 after the user saw "Spell Power +30" on a weapon while Molten Core is closed. The drops-in-zone
+# filter names every recipe item counted in a zone: wowhead.com/forever/items/recipes?filter=16;<zone>;0 -
+# 16597 Hyjal Summit (50 rows), 16871 Barrow Deeps (62 rows). The first four are in both, 18291 in the Barrow
+# Deeps only. 18259's own page: eleven drops from nine ordinary creatures of the two raids (1 in 33 .. 2 in 596),
+# beside Molten Core's bosses, whose counts are Classic's. In neither list: 18252, 18265, 18290, 18292, 21371.
+# The same two lists bear out the raid patterns above: 20 of 279295-279322 in both raids, 8 in the Barrow
+# Deeps only - and 279307 (so far on a player's comment) is now a counted drop there.
+# 2159 (Onyxia's Lair), the same filter and day: no recipe item counted there.

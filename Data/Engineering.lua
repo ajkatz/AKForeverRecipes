@@ -2563,9 +2563,8 @@ R({
     recipe = { id = 18291, name = "Schematic: Force Reactive Disk", bop = true },
     via = "Wowhead",
     drops = {
-        { npc = "Creatures and bosses", zone = "Molten Core" },
+        { npc = "Creatures and bosses", zone = "Barrow Deeps" },
     },
-    classic = true,
 })
 R({
     spell = 1266937, item = 260824, name = "Gnomish Poultryizer", icon = "inv_misc_enggizmos_06",

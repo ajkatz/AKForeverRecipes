@@ -4683,9 +4683,9 @@ R({
     recipe = { id = 18264, name = "Plans: Elemental Sharpening Stone", bop = true },
     via = "Wowhead",
     drops = {
-        { npc = "Creatures and bosses", zone = "Molten Core" },
+        { npc = "Creatures and bosses", zone = "Barrow Deeps" },
+        { npc = "Creatures and bosses", zone = "Hyjal Summit" },
     },
-    classic = true,
 })
 R({
     spell = 16745, item = 12618, name = "Enchanted Thorium Breastplate", icon = "inv_chest_plate10",
