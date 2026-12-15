@@ -1,99 +1,9 @@
 [
  {
   "prof": "alchemy",
-  "item": 2554,
-  "name": "Deprecated Recipe: Elixir of Fortitude",
-  "learn": 50,
-  "new": false,
-  "bind": "none",
-  "in_questie": false
- },
- {
-  "prof": "alchemy",
   "item": 250991,
   "name": "Recipe: Greater Mender's Potion",
   "learn": 180,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "alchemy",
-  "item": 274277,
-  "name": "Recipe: Flask of Natural Accuracy",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "alchemy",
-  "item": 274278,
-  "name": "Recipe: Flask of Natural Aggression",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "alchemy",
-  "item": 274279,
-  "name": "Recipe: Flask of Natural Precision",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "alchemy",
-  "item": 274280,
-  "name": "Recipe: Flask of Natural Swiftness",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 251332,
-  "name": "Plans: Gemmed Copper Boots",
-  "learn": 35,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 251334,
-  "name": "Plans: Glowing Copper Boots",
-  "learn": 35,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 251333,
-  "name": "Plans: Strange Copper Boots",
-  "learn": 35,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "blacksmithing",
-  "item": 7994,
-  "name": "Plans: Orcish War Leggings",
-  "learn": 205,
-  "new": false,
-  "bind": "pickup",
-  "in_questie": false
- },
- {
-  "prof": "blacksmithing",
-  "item": 279312,
-  "name": "Plans: Depleted Thorium Sabatons",
-  "learn": 300,
   "new": true,
   "bind": "pickup",
   "in_questie": true
@@ -133,42 +43,6 @@
   "new": false,
   "bind": "pickup",
   "in_questie": false
- },
- {
-  "prof": "enchanting",
-  "item": 6345,
-  "name": "Formula: Imbue Cloak - Protection",
-  "learn": 90,
-  "new": false,
-  "bind": "none",
-  "in_questie": false
- },
- {
-  "prof": "enchanting",
-  "item": 6376,
-  "name": "Formula: Enchant Boots - Minor Stamina",
-  "learn": 125,
-  "new": false,
-  "bind": "none",
-  "in_questie": false
- },
- {
-  "prof": "enchanting",
-  "item": 279297,
-  "name": "Formula: Libram of Infusion",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "enchanting",
-  "item": 279296,
-  "name": "Formula: Steadfast Libram",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
  },
  {
   "prof": "engineering",
@@ -280,39 +154,12 @@
  },
  {
   "prof": "engineering",
-  "item": 274389,
-  "name": "Schematic: Swiftfeather Arrow",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
-  "item": 274390,
-  "name": "Schematic: Swiftstrike Shot",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "engineering",
   "item": 264239,
   "name": "Schematic: EZ-Thro Magnetic Displacer",
   "learn": 300,
   "new": true,
   "bind": "none",
   "in_questie": true
- },
- {
-  "prof": "engineering",
-  "item": 18235,
-  "name": "Schematic: Field Repair Bot 74A",
-  "learn": 300,
-  "new": false,
-  "bind": "none",
-  "in_questie": false
  },
  {
   "prof": "engineering",
@@ -342,73 +189,10 @@
   "in_questie": true
  },
  {
-  "prof": "leatherworking",
-  "item": 4295,
-  "name": "Pattern: Double-stitched Leather Gloves OLD",
-  "learn": 125,
-  "new": false,
-  "bind": "none",
-  "in_questie": false
- },
- {
-  "prof": "tailoring",
-  "item": 253886,
-  "name": "Pattern: Novice Arcanist's Sash",
-  "learn": 50,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 253888,
-  "name": "Pattern: Novice Ardent's Sash",
-  "learn": 50,
-  "new": true,
-  "bind": "none",
-  "in_questie": true
- },
- {
   "prof": "tailoring",
   "item": 254683,
   "name": "Pattern: Stormcloth Vest",
   "learn": 190,
-  "new": false,
-  "bind": "none",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 34261,
-  "name": "Pattern: Green Winter Clothes",
-  "learn": 250,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 34319,
-  "name": "Pattern: Red Winter Clothes",
-  "learn": 250,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "tailoring",
-  "item": 279320,
-  "name": "Pattern: Felblood Soul Bag",
-  "learn": 300,
-  "new": true,
-  "bind": "pickup",
-  "in_questie": true
- },
- {
-  "prof": "cooking",
-  "item": 7678,
-  "name": "Recipe: Thistle Tea",
-  "learn": 60,
   "new": false,
   "bind": "none",
   "in_questie": true

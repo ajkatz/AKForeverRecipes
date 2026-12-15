@@ -115,7 +115,9 @@ scenario("every profession's table holds each recipe once, in skill order, with 
                 check(not items[recipe.recipe.id] or items[recipe.recipe.id] == recipe.spell, where .. ": a recipe item shared with another spell")
                 items[recipe.recipe.id] = recipe.spell
             end
-            check(not (recipe.trainer and recipe.recipe), where .. ": taught by a trainer AND read from an item")
+            -- (four Leatherworking boots are both: their patterns are sold, and a trainer's own list had them too)
+            check(not (recipe.trainer and recipe.recipe) or (recipe.vendors and key == "leatherworking" and recipe.spell >= 1255143 and recipe.spell <= 1255146),
+                where .. ": taught by a trainer AND read from an item")
         end
     end
     check(total > 2000, "the tables hold " .. total .. " recipes")
@@ -1392,12 +1394,10 @@ scenario("sources the research found elsewhere say where they were found; a kind
         cardNamed(ns, name).click()
         return cardNamed(ns, name), Mock.rows()
     end
-    -- one named creature, from Wowhead's list
-    -- (Raptor Rouladen until the pages named its creature themselves, 2026-11-15; Frostguard until they
-    -- named Foreman Marcrid, 2026-12-10 - now a pattern of the raids opened 2026-12-09, which only
-    -- Wowhead's list has a source for)
+    -- a place whose creatures share it, from Wowhead's list: a pattern of the raids opened 2026-12-09 (its one
+    -- sighting of the first day was a Frost Elemental; by 2026-12-15 several creatures had dropped it)
     local frostguard, rows = open("blacksmithing", "Azerothium Legplates")
-    equal(Mock.plain(frostguard.right), "Drop: Frost Elemental, Barrow Deeps")
+    equal(Mock.plain(frostguard.right), "Drop: Creatures and bosses, Barrow Deeps")
     equal(Mock.plain(frostguard.tags), "Drop   BoP"); equal(frostguard.state, "now")
     check(has(rows, "(Source found in Wowhead, not on the profession's page.)"))
     -- Questie's database: a creature and a chest
@@ -1506,6 +1506,60 @@ scenario("Wowhead's lists read again (2026-11-16): a recipe that is fished says 
     -- the steak the tests used as "nobody knows" has its creature
     local steak = ns.Lookup.Sources(ns.Lookup.BySpell(1250149), "A")
     check(steak.any and not steak.unknown and steak.drops[1].npc == "Frostsaber Pride Watcher", "Swiftstrike Steak lost its drop")
+end)
+
+scenario("the holes filled on 2026-12-15 (the user: \"can we scour and fill even more holes ... also there may have been chnages to recipes\")", function()
+    local ns = start({ faction = "Horde" }, function(state)
+        state.skill = { level = 300, max = 300 }
+        for _, line in ipairs({ ALCHEMY, BLACKSMITHING, LEATHERWORKING, TAILORING, ENGINEERING }) do state.skills[line] = { level = 300, max = 300 } end
+    end)
+    ns.Lookup.BuildAll() -- Enchanting too, which nobody here has
+    local function of(spell, side) return ns.Lookup.Sources(ns.Lookup.BySpell(spell), side) end
+    local function names(list) local r = {} for i, e in ipairs(list) do r[i] = (e.npc or e.name) .. "@" .. (e.zone or "") end return table.concat(r, ", ") end
+    -- quests of Mount Hyjal: the four Natural flasks, the arrow and the shot
+    for _, spell in ipairs({ 1293559, 1293560, 1293561, 1293562 }) do equal(names(of(spell, "A").quests), "A Useful Concoction@Mount Hyjal") end
+    for _, spell in ipairs({ 1293849, 1293850 }) do equal(names(of(spell, "H").quests), "Choice Ammunition@Mount Hyjal") end
+    -- four enchants and a pair of boots the pages do not list: with the client's reagents and colours
+    for _, spell in ipairs({ 1219577, 1219578, 1219581, 1220623 }) do
+        local enchant = ns.Lookup.BySpell(spell)
+        check(enchant and enchant.prof == "enchanting" and enchant.recipe.bop and #enchant.reagents == 3, "an enchant of Dust to Dust is missing: " .. spell)
+        equal(table.concat({ enchant.learn, enchant.yellow, enchant.green, enchant.grey }, " "), "300 320 340 360")
+        equal(names(of(spell, "H").quests), "Dust to Dust@Mount Hyjal")
+    end
+    equal(names(of(44953, "H").vendors), "Nardstrum Copperpinch@Undercity"); equal(#of(44953, "A").vendors, 2)
+    -- Winter Veil: each side's own clothes from its own stall, the old recipes out of the gift and no longer Classic's
+    equal(names(of(44950, "H").vendors), "Nardstrum Copperpinch@Undercity"); equal(#of(44950, "A").vendors, 0)
+    equal(names(of(44958, "A").vendors), "Wulmort Jinglepocket@Ironforge, Khole Jinglepocket@Stormwind City")
+    for _, spell in ipairs({ 21923, 21913, 21943 }) do
+        equal(names(of(spell, "H").drops), "Smokywood Pastures Special Gift@"); check(not ns.Lookup.BySpell(spell).classic)
+    end
+    -- the six vessels of the healers' staff: a letter for each side
+    for _, spell in ipairs({ 1277779, 1277780, 1277781, 1277782, 1277783, 1277784 }) do
+        check(names(of(spell, "A").quests):find("^Letter of Recommendation: %a+@Redridge Mountains$"), names(of(spell, "A").quests))
+        check(names(of(spell, "H").quests):find("^Letter of Recommendation: %a+@The Barrens$"), names(of(spell, "H").quests))
+    end
+    -- recipe items the page had wrong, found by the right one's id (the recipe tooltip looks them up)
+    equal(ns.Lookup.ByRecipeItem(18160).spell, 9513); equal(names(of(9513, "H").quests), "Mission: Possible But Not Probable@")
+    equal(names(of(9513, "A").vendors), "Smudge Thunderwood@Alterac Mountains")
+    equal(ns.Lookup.ByRecipeItem(5974).spell, 7153); equal(ns.Lookup.BySpell(7153).learn, 160)
+    equal(names(of(9957, "H").quests), "The Old Ways@Orgrimmar"); equal(names(of(9957, "H").vendors), "Sumi@Orgrimmar")
+    -- taught by trainers all along: the recipe items of these come from nowhere
+    for _, spell in ipairs({ 2334, 7771, 7863, 1252229, 1252230, 1252231, 1257368, 1257369 }) do
+        local sources = of(spell, "H")
+        check(sources.trainer and not sources.unsure and sources.cost and not sources.unknown and not ns.Lookup.BySpell(spell).recipe, "not a trainer's recipe: " .. spell)
+    end
+    -- the raid patterns several creatures of both raids were seen dropping
+    for _, spell in ipairs({ 1306521, 1306545, 1306537 }) do equal(names(of(spell, "A").drops), "Creatures and bosses@Barrow Deeps, Creatures and bosses@Hyjal Summit") end
+    -- the hotfixes of December: fewer herbs
+    local titans = {}
+    for _, reagent in ipairs(ns.Lookup.BySpell(17635).reagents) do titans[reagent[1]] = reagent[2] end
+    equal(titans[8846], 20); equal(titans[13423], 6)
+    -- what is left
+    local unknown = 0
+    for _, key in ipairs(ns.Data.order) do
+        for _, recipe in ipairs(ns.Lookup.Recipes(key)) do if ns.Lookup.Sources(recipe, nil).unknown then unknown = unknown + 1 end end
+    end
+    equal(unknown, 23)
 end)
 
 scenario("an Alliance character sees its own faction's sources and no recipe only the Horde can get", function()
@@ -1719,10 +1773,10 @@ scenario("a recipe one faction's vendor sells and creatures drop is in the other
     Mock.slash("show all")
     ns.Window.widgets.tabs.leatherworking:Click()
     local card = cardNamed(ns, "Red Whelp Gloves")
-    equal(Mock.plain(card.right), "Drop: Dragonmaw Scout, Wetlands, 0.79%")
+    equal(Mock.plain(card.right), "Drop: Dragonmaw Scout, Wetlands, 0.75%")
     card.click()
     local rows = Mock.rows()
-    check(has(rows, "Drop: Dragonmaw Scout (19-20), Wetlands | 0.79%"), table.concat(rows, "\n", 1, 12))
+    check(has(rows, "Drop: Dragonmaw Scout (19-20), Wetlands | 0.75%"), table.concat(rows, "\n", 1, 12))
     check(not has(rows, "Wenna Silkbeard"), "the Alliance's vendor is shown to the Horde")
     check(not has(rows, "as in Classic"), "a drop counted on Forever reads as a Classic one")
     -- the Alliance has the vendor and the drop
@@ -1768,7 +1822,7 @@ scenario("a recipe opens onto its trainer, vendors with prices, quests and drops
     Mock.clickRow(Mock.rowIndex("Spiced Wolf Meat"))
     check(has(Mock.rows(), "Any Cooking trainer teaches it."))
     Mock.clickRow(Mock.rowIndex("Peace Tea"))
-    check(has(Mock.rows(), "Drop: Frostmane Seer, Dun Morogh | 7.12%"))
+    check(has(Mock.rows(), "Drop: Frostmane Seer, Dun Morogh | 6.7%"))
     Mock.clickRow(Mock.rowIndex("Venomous Smoothie"))
     check(has(Mock.rows(), "Vendor: Kalsey Sanden, Redridge Mountains | 30 Merchant's Favor"))
     Mock.clickRow(Mock.rowIndex("Goldthorn Tea"))
@@ -2092,14 +2146,14 @@ scenario("a card's tags say the kind of source and whether the recipe item is Bo
     for _, recipe in ipairs(ns.Lookup.Recipes("cooking")) do
         if recipe.recipe and recipe.recipe.bop then bop = bop + 1 end
     end
-    equal(bop, 46)
+    equal(bop, 47) -- Thistle Tea's real recipe (18160) binds; the dead one the page names (7678) did not
     ns.Window.open = {}
     ns.Window.widgets.search:SetText("bop")
     for _, row in ipairs(Mock.rows()) do
         check(row:find("BoP]", 1, true), "a card without the BoP tag matched 'bop': " .. row)
         matched = matched + 1
     end
-    check(matched > 20 and matched <= 46, "the BoP recipes this faction can get: " .. matched)
+    check(matched > 20 and matched <= bop, "the BoP recipes this faction can get: " .. matched)
     ns.Window.widgets.search:SetText("quest")
     check(#Mock.rows() >= 8)
     for _, row in ipairs(Mock.rows()) do

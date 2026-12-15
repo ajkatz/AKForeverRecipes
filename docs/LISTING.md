@@ -6,7 +6,7 @@
 
 **Recipes** - for WoW: Forever.
 
-Your profession windows list the recipes you already have. This is the rest: about 2,170 recipes of nine
+Your profession windows list the recipes you already have. This is the rest: about 2,190 recipes of nine
 professions - Alchemy, Blacksmithing, Enchanting, Engineering, Leatherworking, Tailoring, Cooking, First Aid
 and Mining - and where every one of them comes from.
 

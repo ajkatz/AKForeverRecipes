@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.5.6 - 2026-12-15
+
+- **The recipes read again (2026-12-15): recipes without a source 47 -> 23, eleven new recipes, and the
+  December changes.** The pages, the game's own tables (build 1.60.1.71427), Questie's database and
+  Wowhead's Forever lists, all read afresh.
+  - *Cheaper potions, longer elixirs.* 26 Alchemy recipes ask for less - the flasks 20 herbs instead of 30 and
+    6 of the second herb instead of 10, most elixirs one herb fewer, five a Crystal Vial instead of an
+    Imbued one - and seven Enchanting crafts (Radiant Staff, Dreamstaff, two totems, an idol and
+    two librams) fewer materials; Truesilver Conduit asks for one shard more. Elixirs that lasted 30
+    minutes last an hour. Every one of the 227 reagent changes the game's server has sent was checked
+    against the tables: all agree.
+  - *Eleven new recipes.* The six vessels of the healers' legendary staff (Blessed Moonwell Water, Dark
+    Iron Brazier, Wisplight Lantern, Moongazer's Lens, Drums of Glory, Shroud of Stars), each from the quest
+    line its "Letter of Recommendation" starts - Wowhead's walkthrough, parts of which are still datamined.
+    Enchant Off-Hand - Superior Intellect and Excellent Spirit, Enchant Shield - Excellent Stamina and
+    Critical Strike, from the quest Dust to Dust in Mount Hyjal. And Winter Boots.
+  - *Sources found.* The four Flasks of Natural ... (quest A Useful Concoction) and Swiftfeather Arrow /
+    Swiftstrike Shot (quest Choice Ammunition), all in Mount Hyjal; Orcish War Leggings (The Old Ways, or
+    Sumi in Orgrimmar once that is done); the last four raid patterns; Field Repair Bot 74A (the schematic
+    lying in Blackrock Depths, as in Classic).
+  - *Feast of Winter Veil.* Red Winter Clothes and Green Winter Clothes name the stalls that sell them, and
+    Elixir of Frost Power, Edge of Winter and Gloves of the Greatfather the Smokywood Pastures Special
+    Gift - they named one creature of Classic's with a 0.02% chance.
+  - *Wrong recipe items put right.* Thistle Tea (two rogue quests, or Smudge Thunderwood) and Guardian
+    Cloak (chests; it needs 160 skill, not 125) pointed at items nobody can get.
+  - *Taught by trainers all along:* Gemmed, Glowing and Strange Copper Boots, Novice Arcanist's and
+    Novice Ardent's Sash, Elixir of Minor Fortitude, Enchant Cloak - Minor Protection and Enchant Boots -
+    Minor Stamina said "source unknown". Four Leatherworking boots name the trainers beside their vendor.
+  - *The raid patterns no longer name a single creature.* Six days in, each has dropped from several
+    ordinary creatures, most of them in both raids: "Creatures and bosses, Barrow Deeps / Hyjal Summit".
+  - Pattern: Stormshroud Pants and Schematic: Gyrofreeze Ice Reflector now bind when picked up.
+  - Still without a source anywhere: the twelve purple, white and yellow rockets, Greater Mender's Potion,
+    Champion's Legplates, three Icebane pieces, Soaring Pamplona, Stormcloth Vest and four Engineering
+    schematics (one of which the game itself calls "NYI").
+
 ## 0.5.5 - 2026-12-10
 
 - **Wild Leather Armor Kit has a source.** "Drop: Creatures and bosses, Barrow Deeps" - on a player's

@@ -1458,7 +1458,7 @@
   "unique": false
  },
  "15741": {
-  "bind": "none",
+  "bind": "pickup",
   "name": "Pattern: Stormshroud Pants",
   "spell": 19067,
   "unique": false
@@ -2244,7 +2244,7 @@
   "unique": false
  },
  "18652": {
-  "bind": "none",
+  "bind": "pickup",
   "name": "Schematic: Gyrofreeze Ice Reflector",
   "spell": 23077,
   "unique": false
@@ -6964,6 +6964,42 @@
   "name": "Schematic: SAF-T Teleport",
   "spell": 1266943,
   "unique": false
+ },
+ "266132": {
+  "bind": "pickup",
+  "name": "Recipe: Blessed Moonwell Water",
+  "spell": 1277779,
+  "unique": true
+ },
+ "266133": {
+  "bind": "pickup",
+  "name": "Plans: Dark Iron Brazier",
+  "spell": 1277780,
+  "unique": true
+ },
+ "266134": {
+  "bind": "pickup",
+  "name": "Formula: Wisplight Lantern",
+  "spell": 1277781,
+  "unique": true
+ },
+ "266135": {
+  "bind": "pickup",
+  "name": "Schematic: Moongazer's Lens",
+  "spell": 1277782,
+  "unique": true
+ },
+ "266136": {
+  "bind": "pickup",
+  "name": "Pattern: Drums of Glory",
+  "spell": 1277783,
+  "unique": true
+ },
+ "266137": {
+  "bind": "pickup",
+  "name": "Pattern: Shroud of Stars",
+  "spell": 1277784,
+  "unique": true
  },
  "2697": {
   "bind": "none",

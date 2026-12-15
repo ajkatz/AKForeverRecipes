@@ -162,37 +162,59 @@
 # research.py EXTRA_AREAS). One day of uploads: a creature named here is the only one seen dropping it so
 # far, not proof that no other does. Without a source on Wowhead that day: 279296, 279297, 279307, 279312,
 # 279320, the four Flasks of Natural ... (274277-274280), 274389, 274390 and the rockets 286076-286087.
+# READ AGAIN 2026-12-15 (the lines below are that reading): six days of uploads on, 20 of the 28 have several
+# droppers in more than one zone - the list gives the kind alone - and 8 have several in the Barrow Deeps only.
+# The item pages of 279296 and 279320 name ordinary creatures of both raids again (Blackthorne Ranger,
+# Frostsaber, Druid of the Claw; Frost Elemental, Doomed Naturalist, Blackmaw Warrior, Legashi Spiritcaller;
+# 1-2 drops each, 1 in 54 .. 2 in 7066): six pages of six, so "no single zone" is written as the two raids.
+# The single creatures the 2026-12-10 reading named were one sighting each and are gone.
 # Four lines gave the kind alone (279299, 279306, 279308, 279318); their item pages, read the same day, each
 # list two to four ordinary creatures of BOTH raids with one drop apiece (Fungal Brute, Blackmaw Warrior,
 # Blackmaw Shaman, Ice Elemental, Doomed Naturalist, Forlorn Sentinel in the Barrow Deeps; Seeping Wretch,
 # Rotting Keeper, Frostsaber in Hyjal Summit) - written here as the two zones. So these patterns look like
 # drops shared by the raids' creatures; the single creatures named on the other lines are probably the
 # same thing seen once.
-279321|2|1~260451~16871~Forlorn Sentinel
-279302|2|1~263338~16597~Rotting Keeper
-279295|2|~~16871~
+279321|2|~~16871~
+279302|2|~~16871~;~~16597~
+279295|2|~~16871~;~~16597~
 279309|2|~~16871~
-279322|2|~~16871~
+279322|2|~~16871~;~~16597~
 279308|2|~~16871~;~~16597~
 279311|2|~~16871~
 279318|2|~~16871~;~~16597~
 279299|2|~~16871~;~~16597~
 279310|2|~~16871~
-279305|2|1~260152~16871~Frost Elemental
-279314|2|1~260152~16871~Frost Elemental
-279300|2|1~256502~16597~Frostsaber
-279303|2|1~260455~16871~Doomed Naturalist
+279305|2|~~16871~;~~16597~
+279314|2|~~16871~
+279300|2|~~16871~;~~16597~
+279303|2|~~16871~
 279306|2|~~16871~;~~16597~
-279313|2|1~260152~16871~Frost Elemental
+279313|2|~~16871~;~~16597~
 279298|2|~~16871~
-279304|2|~~16871~
-279301|2|~~16871~
-279315|2|1~265272~16597~Blackthorne Ranger
-279319|2|~~16871~
-279316|2|1~260152~16871~Frost Elemental
-279317|2|~~16597~
+279304|2|~~16871~;~~16597~
+279301|2|~~16871~;~~16597~
+279315|2|~~16871~;~~16597~
+279319|2|~~16871~;~~16597~
+279316|2|~~16871~;~~16597~
+279317|2|~~16871~;~~16597~
 # 279307 (Pattern: Wild Leather Armor Kit), read again 2026-12-10 evening: the item page still has no
 # "dropped by" list. Written here on a player's comment on that page, dated 2026-12-10 ("drop from trash in
 # barrow deeps"; one vote up) - a comment, not counted drops, so weaker than every line above. It fits its
 # 23 sibling patterns, and players in Trade were asking for the kit to be made that day.
 279307|2|~~16871~
+# Read 2026-12-15: wowhead.com/forever/items/recipes?filter=151:151;2:4;<from>:<to> for 265000-290000 (279
+# rows) and 250000-264999 (601 rows). New since 2026-12-10: two quests of Mount Hyjal that reward recipes
+# (96404, 96414; in neither Questie nor ForeverChanges yet), and "dropped" for the last four raid patterns
+# (at the end of this file). Still nothing for 250174, 250991, 251332-251334,
+# 251450, 253886, 253888, 254683, 264236, 264238-264240, 266132-266137, 280324 and 286076-286087.
+274277|4|5~96404~616~A Useful Concoction
+274278|4|5~96404~616~A Useful Concoction
+274279|4|5~96404~616~A Useful Concoction
+274280|4|5~96404~616~A Useful Concoction
+274389|4|5~96414~616~Choice Ammunition
+274390|4|5~96414~616~Choice Ammunition
+# The last four raid patterns, 2026-12-15 (see the raid lines above):
+279296|2|~~16871~;~~16597~
+279297|2|~~16871~;~~16597~
+279312|2|~~16871~;~~16597~
+279320|2|~~16871~;~~16597~

@@ -36,7 +36,7 @@ import source
 CACHE = os.path.join(source.PAGES, "research")
 BASE = "https://foreverchanges.pro"
 WAGO = "https://wago.tools/db2/%s/csv?build=%s"
-CLIENT_BUILD = "1.60.1.71346"
+CLIENT_BUILD = "1.60.1.71427"
 DECODER = json.JSONDecoder()
 ALLIANCE, HORDE = 77, 178          # race masks: human dwarf night-elf gnome / orc undead tauren troll
 MANY_DROPPERS = 25                 # an item more creatures than this drop is a world drop
@@ -172,6 +172,8 @@ def read_questie(store, item_id, zones):
             found["more_drops"] = max(0, len(entries) - 8)
     for obj in store.raw("Item", item_id, 3) or []:
         s = store.summary("Object", obj) or {}
+        if text_of(s.get(1)) == "Fishing Bobber":
+            continue   # its way of saying "fished": no place to go to, and no chest
         if s.get(1):
             found.setdefault("objects", []).append({"name": text_of(s[1]), "zone": zones.get(s.get(5))})
     for container in store.raw("Item", item_id, 4) or []:
@@ -194,8 +196,8 @@ def read_questie(store, item_id, zones):
 # ----------------------------------------------------------------------------------------------------
 # The client's own tables
 # ----------------------------------------------------------------------------------------------------
-# Zone ids Wowhead uses that the build's AreaTable has no row for: the raids opened 2026-12-09. The names
-# are Blizzard's own for the raids (Wowhead's zone pages say "The Barrow Deeps" and "Hyjal Summit").
+# The raids opened 2026-12-09, named as Blizzard's notes and the rest of our data name them. The client's
+# AreaTable had no row for them until build 71427, which says "The Barrow Deeps"; one spelling everywhere.
 EXTRA_AREAS = {16871: "Barrow Deeps", 16597: "Hyjal Summit"}
 
 
@@ -205,7 +207,7 @@ def read_areas():
     for r in csv.DictReader(io.StringIO(fetch(WAGO % ("AreaTable", CLIENT_BUILD), "AreaTable.csv"))):
         areas[int(r["ID"])] = r.get("AreaName_lang") or r.get("ZoneName")
     for area, name in EXTRA_AREAS.items():
-        areas.setdefault(area, name)
+        areas[area] = name
     return areas
 
 

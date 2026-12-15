@@ -1,0 +1,36 @@
+{
+ "about": [
+  "Recipes the profession pages do not list, though players have seen where they come from in WoW Forever.",
+  "gen_data.py adds each one whose spell the page lacks (the day a page has it, the page wins). Reagents and",
+  "the skill colours are the client's own (tools/client_facts.json); name, effect and source as 'read' says.",
+  "In the client but seen by nobody, so NOT here: the 'Adaptive' patterns (skill 285), Serrated Strap, the",
+  "Ironvine set, Shredder Autosalvage Unit, Dense Runecloth Bandage."
+ ],
+ "enchanting": [
+  {"spell": 1219577, "name": "Enchant Off-Hand - Superior Intellect", "effect": "Intellect +9",
+   "learn": 300, "formula": {"id": 274391, "name": "Formula: Enchant Off Hand - Superior Intellect"},
+   "quests": [{"name": "Dust to Dust", "zone": "Mount Hyjal"}],
+   "read": "Wowhead's Forever list 2026-12-15: quest 96422; the effect from ForeverChanges' item page"},
+  {"spell": 1219578, "name": "Enchant Off-Hand - Excellent Spirit", "effect": "Spirit +12",
+   "learn": 300, "formula": {"id": 274392, "name": "Formula: Enchant Off Hand - Excellent Spirit"},
+   "quests": [{"name": "Dust to Dust", "zone": "Mount Hyjal"}],
+   "read": "as 274391"},
+  {"spell": 1219581, "name": "Enchant Shield - Excellent Stamina", "effect": "Stamina +12",
+   "learn": 300, "formula": {"id": 274395, "name": "Formula: Enchant Shield - Excellent Stamina"},
+   "quests": [{"name": "Dust to Dust", "zone": "Mount Hyjal"}],
+   "read": "as 274391"},
+  {"spell": 1220623, "name": "Enchant Shield - Critical Strike", "effect": "Critical strike chance +1%",
+   "learn": 300, "formula": {"id": 274400, "name": "Formula: Enchant Shield - Critical Strike"},
+   "quests": [{"name": "Dust to Dust", "zone": "Mount Hyjal"}],
+   "read": "as 274391"}
+ ],
+ "leatherworking": [
+  {"spell": 44953, "item": 34086, "name": "Winter Boots", "icon": "inv_boots_christmas01", "kind": "Cosmetic feet",
+   "learn": 285, "formula": {"id": 34262, "name": "Pattern: Winter Boots"},
+   "vendors": [
+    {"npc": "Wulmort Jinglepocket", "zone": "Ironforge", "side": "a", "price": 5000},
+    {"npc": "Khole Jinglepocket", "zone": "Stormwind City", "side": "a", "price": 5000},
+    {"npc": "Nardstrum Copperpinch", "zone": "Undercity", "side": "h", "price": 5000}],
+   "read": "ForeverChanges /winter-veil and /item/34262, 2026-12-15 (seen on the feast's first day); the client has no skill colours for it (0 / 0)"}
+ ]
+}
